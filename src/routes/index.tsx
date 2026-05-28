@@ -58,6 +58,7 @@ const cidades = [
   "Salto de Pirapora",
   "Araçoiaba da Serra",
   "Piedade",
+  "Entre outros",
 ];
 
 const grandes = [
