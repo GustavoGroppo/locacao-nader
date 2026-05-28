@@ -58,6 +58,7 @@ const cidades = [
   "Salto de Pirapora",
   "Araçoiaba da Serra",
   "Piedade",
+  "Entre outros",
 ];
 
 const grandes = [
@@ -181,7 +182,7 @@ function Header() {
             <span className="font-display text-white text-lg sm:text-xl tracking-wide">
               NADER <span className="text-brand">ENGENHARIA</span>
             </span>
-            <span className="font-display text-[10px] sm:text-xs tracking-[0.2em] text-white/70 uppercase mt-1">
+            <span className="font-display text-[8px] sm:text-[9px] tracking-[0.25em] text-white/60 uppercase mt-0.5">
               Locação de Equipamentos
             </span>
           </span>
@@ -299,6 +300,18 @@ function Equipamentos() {
           title="O que você pode alugar"
           desc="Equipamentos pesados e ferramentas para obras de todos os portes."
         />
+
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {["Diária", "Semanal", "Mensal"].map((p) => (
+            <span
+              key={p}
+              className="inline-flex items-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm px-4 py-2"
+            >
+              <CheckIcon className="h-4 w-4" />
+              Locação {p}
+            </span>
+          ))}
+        </div>
 
         <h3 className="font-display text-2xl mt-12 mb-6 border-l-4 border-brand pl-3">
           Equipamentos Grandes
