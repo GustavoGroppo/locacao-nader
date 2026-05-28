@@ -319,7 +319,10 @@ function Hero() {
               Ligar Agora
             </a>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
+          <p className="mt-4 text-xs text-white/70">
+            Braço operacional da Nader Engenharia · Equipamentos revisados · Operadores certificados
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
             <Badge>Equipamentos revisados</Badge>
             <Badge>Operadores certificados</Badge>
             <Badge>Atendimento 24h</Badge>
