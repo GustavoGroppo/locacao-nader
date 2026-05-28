@@ -422,24 +422,35 @@ function Equipamentos() {
         <h3 className="font-display text-2xl mt-14 mb-6 border-l-4 border-brand pl-3">
           Equipamentos Pequenos
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {pequenos.map((e) => (
             <article
               key={e.nome}
-              className="border border-black/10 bg-white p-5 flex items-center justify-between gap-4 hover:border-brand transition"
+              className="group border border-black/10 bg-white overflow-hidden flex flex-col hover:border-brand transition"
             >
-              <div>
-                <h4 className="font-display text-lg">{e.nome}</h4>
-                <p className="text-sm text-ink-soft/85">{e.desc}</p>
+              <div className="aspect-[4/3] overflow-hidden bg-[#f2f2f2]">
+                <img
+                  src={e.img}
+                  alt={e.nome}
+                  loading="lazy"
+                  width={1024}
+                  height={1024}
+                  className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                />
               </div>
-              <a
-                href={waLink(e.nome)}
-                target="_blank"
-                rel="noopener"
-                className="shrink-0 bg-black text-white hover:bg-brand hover:text-black font-display uppercase text-xs tracking-wide px-3 py-2 transition"
-              >
-                Solicitar
-              </a>
+              <div className="p-5 flex-1 flex flex-col">
+                <h4 className="font-display text-lg">{e.nome}</h4>
+                <p className="text-sm text-ink-soft/85 flex-1">{e.desc}</p>
+                <a
+                  href={waLink(e.nome)}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-4 inline-flex items-center justify-center gap-2 bg-black text-white hover:bg-brand hover:text-black font-display uppercase text-xs tracking-wide px-3 py-2.5 transition"
+                >
+                  Solicitar
+                  <ArrowIcon className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </article>
           ))}
         </div>
