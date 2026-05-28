@@ -301,6 +301,18 @@ function Equipamentos() {
           desc="Equipamentos pesados e ferramentas para obras de todos os portes."
         />
 
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {["Diária", "Semanal", "Mensal"].map((p) => (
+            <span
+              key={p}
+              className="inline-flex items-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm px-4 py-2"
+            >
+              <CheckIcon className="h-4 w-4" />
+              Locação {p}
+            </span>
+          ))}
+        </div>
+
         <h3 className="font-display text-2xl mt-12 mb-6 border-l-4 border-brand pl-3">
           Equipamentos Grandes
         </h3>
