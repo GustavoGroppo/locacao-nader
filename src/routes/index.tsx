@@ -581,7 +581,7 @@ function Footer() {
           </p>
         </div>
         <div>
-          <h4 className="font-display text-white text-base mb-3">Cidades atendidas</h4>
+          <h3 className="font-display text-white text-base mb-3">Cidades atendidas</h3>
           <p className="text-sm leading-relaxed">{cidades.join(" · ")}</p>
         </div>
         <div>
