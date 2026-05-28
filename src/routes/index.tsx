@@ -505,17 +505,30 @@ function Cidades() {
           title="Atendemos toda a região de Sorocaba"
           desc="Entrega e suporte em todas as cidades abaixo."
         />
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {cidades.map((c) => (
-            <span
+            <div
               key={c}
-              className="inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-display uppercase tracking-wide hover:bg-black hover:text-white transition"
+              className="group flex items-center gap-3 border-2 border-black/10 bg-white px-4 py-4 hover:border-brand hover:bg-black hover:text-white transition"
             >
-              <PinIcon className="h-4 w-4 text-brand" />
-              {c}
-            </span>
+              <span className="shrink-0 h-9 w-9 bg-brand text-black flex items-center justify-center group-hover:bg-white transition">
+                <PinIcon className="h-5 w-5" />
+              </span>
+              <span className="font-display uppercase tracking-wide text-sm">{c}</span>
+            </div>
           ))}
         </div>
+        <p className="mt-8 text-center text-ink-soft/85">
+          Não encontrou sua cidade?{" "}
+          <a
+            href={WA_URL}
+            target="_blank"
+            rel="noopener"
+            className="font-display uppercase tracking-wide border-b-2 border-brand text-ink hover:text-brand transition"
+          >
+            Entre em contato — atendemos toda a região.
+          </a>
+        </p>
       </div>
     </section>
   );
