@@ -8,6 +8,12 @@ import picaoDemImg from "@/assets/picao-demolidor.jpg";
 import munckImg from "@/assets/munck.jpg";
 import basculanteImg from "@/assets/basculante.png";
 import equipImg from "@/assets/equipamentos.jpg";
+import betoneiraImg from "@/assets/betoneira.jpg";
+import rompedorImg from "@/assets/rompedor.jpg";
+import serraImg from "@/assets/serra-clipper.jpg";
+import andaimeImg from "@/assets/andaime.jpg";
+import escoramentoImg from "@/assets/escoramento.jpg";
+import outrosImg from "@/assets/outros-equipamentos.jpg";
 
 // TODO: substituir pelo telefone real da Nader Engenharia
 const PHONE = "5515999999999";
