@@ -182,7 +182,7 @@ function Header() {
             <span className="font-display text-white text-lg sm:text-xl tracking-wide">
               NADER <span className="text-brand">ENGENHARIA</span>
             </span>
-            <span className="font-display text-[10px] sm:text-xs tracking-[0.2em] text-white/70 uppercase mt-1">
+            <span className="font-display text-[8px] sm:text-[9px] tracking-[0.25em] text-white/60 uppercase mt-0.5">
               Locação de Equipamentos
             </span>
           </span>
