@@ -662,10 +662,35 @@ function FloatingWhats() {
       target="_blank"
       rel="noopener"
       aria-label="Falar no WhatsApp"
-      className="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white h-14 w-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white min-h-[56px] min-w-[56px] h-14 w-14 sm:h-16 sm:w-16 rounded-full shadow-[0_10px_30px_-5px_rgba(0,0,0,0.5)] ring-2 ring-white/30 flex items-center justify-center hover:scale-110 active:scale-95 transition"
     >
-      <WhatsIcon className="h-7 w-7" />
+      <WhatsIcon className="h-7 w-7 sm:h-8 sm:w-8" />
     </a>
+  );
+}
+
+function ProvaSocial() {
+  const items = [
+    "Braço operacional da Nader Engenharia",
+    "Operadores Certificados",
+    "Equipamentos com Laudo de Manutenção",
+  ];
+  return (
+    <section className="bg-brand text-black">
+      <div className="mx-auto max-w-7xl px-4 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {items.map((t) => (
+          <div key={t} className="flex items-center justify-center sm:justify-start gap-3 text-center sm:text-left">
+            <span className="shrink-0 h-8 w-8 bg-black text-brand flex items-center justify-center">
+              <CheckIcon className="h-4 w-4" />
+            </span>
+            <span className="font-display uppercase tracking-wide text-sm sm:text-base leading-tight">
+              {t}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
