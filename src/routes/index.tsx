@@ -29,24 +29,71 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title:
-          "Locação de Equipamentos para Construção Civil em Sorocaba | Nader Engenharia",
+        title: "Locação de Equipamentos em Sorocaba | Nader Engenharia",
       },
       {
         name: "description",
         content:
           "Locação de retroescavadeira, caminhão munck, basculante e equipamentos para construção civil em Sorocaba e região. Operadores certificados. Orçamento em 24h.",
       },
-      { property: "og:title", content: "Nader Engenharia — Locação de Equipamentos em Sorocaba" },
+      { property: "og:title", content: "Locação de Equipamentos em Sorocaba | Nader Engenharia" },
       {
         property: "og:description",
         content:
           "Equipamentos revisados, operadores certificados, atendimento ágil em Sorocaba e região.",
       },
+      { property: "og:url", content: "https://nader-engenharia.lovable.app" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://nader-engenharia.lovable.app" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "Nader Engenharia",
+          description:
+            "Locação de equipamentos para construção civil em Sorocaba e região.",
+          url: "https://nader-engenharia.lovable.app",
+          areaServed: [
+            "Sorocaba",
+            "Votorantim",
+            "Alumínio",
+            "Mairinque",
+            "São Roque",
+            "Araçariguama",
+            "Salto de Pirapora",
+            "Araçoiaba da Serra",
+            "Piedade",
+          ],
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Sorocaba",
+            addressRegion: "SP",
+            addressCountry: "BR",
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
     ],
   }),
   component: Landing,
 });
+
 
 const cidades = [
   "Sorocaba",
