@@ -261,7 +261,7 @@ function Hero() {
       <div className="absolute inset-0">
         <img
           src={heroImg}
-          alt="Retroescavadeira em obra em Sorocaba"
+          alt="Retroescavadeira amarela operando em obra de construção civil em Sorocaba"
           className="h-full w-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black" />
