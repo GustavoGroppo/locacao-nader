@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nader-engenharia.lovable.app/sitemap.xml
