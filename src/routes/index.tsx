@@ -450,7 +450,7 @@ function Diferenciais() {
               <div className="h-10 w-10 bg-brand text-black font-display flex items-center justify-center text-lg mb-4">
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <h4 className="font-display text-xl">{d.titulo}</h4>
+              <h3 className="font-display text-xl">{d.titulo}</h3>
               <p className="mt-2 text-white/75 text-sm leading-relaxed">{d.desc}</p>
             </div>
           ))}
