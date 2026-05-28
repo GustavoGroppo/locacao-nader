@@ -180,7 +180,7 @@ const faqs = [
   },
   {
     q: "É possível solicitar orçamento online?",
-    a: "Sim. Basta enviar uma mensagem pelo WhatsApp ou ligar. Respondemos em até 24h.",
+    a: "Sim. Você pode solicitar orçamento pelo WhatsApp ou telefone a qualquer hora. O atendimento operacional ocorre no local da obra.",
   },
   {
     q: "Os equipamentos têm manutenção preventiva?",
@@ -201,6 +201,18 @@ const faqs = [
   {
     q: "Os operadores são certificados?",
     a: "Sim. Toda a equipe operacional possui certificados e cursos em dia, conforme as normas do setor.",
+  },
+  {
+    q: "E se o equipamento apresentar problema durante a locação?",
+    a: "Nossa equipe oferece suporte técnico durante todo o período de locação. Em caso de falha, providenciamos reposição ou manutenção com agilidade para não parar sua obra.",
+  },
+  {
+    q: "É necessário operador para usar os equipamentos grandes?",
+    a: "Para equipamentos como retroescavadeira e caminhão munck, disponibilizamos operadores certificados e treinados. Consulte disponibilidade no momento do orçamento.",
+  },
+  {
+    q: "Vocês emitem nota fiscal?",
+    a: "Sim. Somos empresa regularmente constituída, CNPJ 10.633.547/0001-88, e emitimos nota fiscal para todos os serviços.",
   },
 ];
 
