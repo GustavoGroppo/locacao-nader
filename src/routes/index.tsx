@@ -177,8 +177,13 @@ function Header() {
             alt="Nader Engenharia"
             className="h-10 w-auto invert"
           />
-          <span className="font-display text-white text-lg sm:text-xl tracking-wide">
-            NADER <span className="text-brand">ENGENHARIA</span>
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-white text-lg sm:text-xl tracking-wide">
+              NADER <span className="text-brand">ENGENHARIA</span>
+            </span>
+            <span className="font-display text-[10px] sm:text-xs tracking-[0.2em] text-white/70 uppercase mt-1">
+              Locação de Equipamentos
+            </span>
           </span>
         </a>
         <div className="hidden sm:flex items-center gap-3">
