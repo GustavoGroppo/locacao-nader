@@ -229,7 +229,7 @@ function Header() {
             <span className="font-display text-white text-lg sm:text-xl tracking-wide">
               NADER <span className="text-brand">ENGENHARIA</span>
             </span>
-            <span className="font-display text-[8px] sm:text-[9px] tracking-[0.25em] text-white/60 uppercase mt-0.5">
+            <span className="font-display text-[8px] sm:text-[9px] tracking-[0.25em] text-white/80 uppercase mt-0.5">
               Locação de Equipamentos
             </span>
           </span>
@@ -405,7 +405,7 @@ function Equipamentos() {
             >
               <div>
                 <h4 className="font-display text-lg">{e.nome}</h4>
-                <p className="text-sm text-ink-soft/70">{e.desc}</p>
+                <p className="text-sm text-ink-soft/85">{e.desc}</p>
               </div>
               <a
                 href={waLink(e.nome)}
@@ -576,7 +576,7 @@ function Footer() {
           <p className="mt-4 text-sm">
             Locação de equipamentos para construção civil em Sorocaba e região.
           </p>
-          <p className="mt-3 text-xs text-white/60">
+          <p className="mt-3 text-xs text-white/80">
             CNPJ: 10.633.547/0001-88
           </p>
         </div>
@@ -599,7 +599,7 @@ function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/50">
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/70">
         © {new Date().getFullYear()} Nader Engenharia — Todos os direitos reservados.
       </div>
     </footer>
@@ -650,7 +650,7 @@ function SectionHead({
         {title}
       </h2>
       {desc && (
-        <p className={`mt-3 ${dark ? "text-white/75" : "text-ink-soft/70"}`}>
+        <p className={`mt-3 ${dark ? "text-white/75" : "text-ink-soft/85"}`}>
           {desc}
         </p>
       )}
