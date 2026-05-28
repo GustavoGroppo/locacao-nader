@@ -221,7 +221,7 @@ function Landing() {
     <div className="min-h-screen bg-white text-ink">
       <Header />
       <Hero />
-      <ProvaSocial />
+      
       <TrustBar />
       <Equipamentos />
       <Diferenciais />
