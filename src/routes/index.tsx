@@ -138,12 +138,12 @@ const grandes = [
 ];
 
 const pequenos = [
-  { nome: "Betoneiras", desc: "Para preparo de concreto em obra" },
-  { nome: "Rompedores", desc: "11 kg, 16 kg e 30 kg" },
-  { nome: "Serra Clipper", desc: "Corte de pisos e materiais" },
-  { nome: "Andaimes", desc: "Estrutura modular sob medida" },
-  { nome: "Escoramentos", desc: "Lajes e estruturas" },
-  { nome: "Outros equipamentos", desc: "Consulte disponibilidade" },
+  { nome: "Betoneiras", desc: "Para preparo de concreto em obra", img: betoneiraImg },
+  { nome: "Rompedores", desc: "11 kg, 16 kg e 30 kg", img: rompedorImg },
+  { nome: "Serra Clipper", desc: "Corte de pisos e materiais", img: serraImg },
+  { nome: "Andaimes", desc: "Estrutura modular sob medida", img: andaimeImg },
+  { nome: "Escoramentos", desc: "Lajes e estruturas", img: escoramentoImg },
+  { nome: "Outros equipamentos", desc: "Consulte disponibilidade", img: outrosImg },
 ];
 
 const diferenciais = [
