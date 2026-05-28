@@ -29,24 +29,71 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title:
-          "Locação de Equipamentos para Construção Civil em Sorocaba | Nader Engenharia",
+        title: "Locação de Equipamentos em Sorocaba | Nader Engenharia",
       },
       {
         name: "description",
         content:
           "Locação de retroescavadeira, caminhão munck, basculante e equipamentos para construção civil em Sorocaba e região. Operadores certificados. Orçamento em 24h.",
       },
-      { property: "og:title", content: "Nader Engenharia — Locação de Equipamentos em Sorocaba" },
+      { property: "og:title", content: "Locação de Equipamentos em Sorocaba | Nader Engenharia" },
       {
         property: "og:description",
         content:
           "Equipamentos revisados, operadores certificados, atendimento ágil em Sorocaba e região.",
       },
+      { property: "og:url", content: "https://nader-engenharia.lovable.app" },
+      { property: "og:type", content: "website" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://nader-engenharia.lovable.app" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "Nader Engenharia",
+          description:
+            "Locação de equipamentos para construção civil em Sorocaba e região.",
+          url: "https://nader-engenharia.lovable.app",
+          areaServed: [
+            "Sorocaba",
+            "Votorantim",
+            "Alumínio",
+            "Mairinque",
+            "São Roque",
+            "Araçariguama",
+            "Salto de Pirapora",
+            "Araçoiaba da Serra",
+            "Piedade",
+          ],
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Sorocaba",
+            addressRegion: "SP",
+            addressCountry: "BR",
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
     ],
   }),
   component: Landing,
 });
+
 
 const cidades = [
   "Sorocaba",
@@ -182,7 +229,7 @@ function Header() {
             <span className="font-display text-white text-lg sm:text-xl tracking-wide">
               NADER <span className="text-brand">ENGENHARIA</span>
             </span>
-            <span className="font-display text-[8px] sm:text-[9px] tracking-[0.25em] text-white/60 uppercase mt-0.5">
+            <span className="font-display text-[8px] sm:text-[9px] tracking-[0.25em] text-white/80 uppercase mt-0.5">
               Locação de Equipamentos
             </span>
           </span>
@@ -214,7 +261,7 @@ function Hero() {
       <div className="absolute inset-0">
         <img
           src={heroImg}
-          alt="Retroescavadeira em obra em Sorocaba"
+          alt="Retroescavadeira amarela operando em obra de construção civil em Sorocaba"
           className="h-full w-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black" />
@@ -358,7 +405,7 @@ function Equipamentos() {
             >
               <div>
                 <h4 className="font-display text-lg">{e.nome}</h4>
-                <p className="text-sm text-ink-soft/70">{e.desc}</p>
+                <p className="text-sm text-ink-soft/85">{e.desc}</p>
               </div>
               <a
                 href={waLink(e.nome)}
@@ -403,7 +450,7 @@ function Diferenciais() {
               <div className="h-10 w-10 bg-brand text-black font-display flex items-center justify-center text-lg mb-4">
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <h4 className="font-display text-xl">{d.titulo}</h4>
+              <h3 className="font-display text-xl">{d.titulo}</h3>
               <p className="mt-2 text-white/75 text-sm leading-relaxed">{d.desc}</p>
             </div>
           ))}
@@ -529,16 +576,16 @@ function Footer() {
           <p className="mt-4 text-sm">
             Locação de equipamentos para construção civil em Sorocaba e região.
           </p>
-          <p className="mt-3 text-xs text-white/60">
+          <p className="mt-3 text-xs text-white/80">
             CNPJ: 10.633.547/0001-88
           </p>
         </div>
         <div>
-          <h4 className="font-display text-white text-base mb-3">Cidades atendidas</h4>
+          <h3 className="font-display text-white text-base mb-3">Cidades atendidas</h3>
           <p className="text-sm leading-relaxed">{cidades.join(" · ")}</p>
         </div>
         <div>
-          <h4 className="font-display text-white text-base mb-3">Contato</h4>
+          <h3 className="font-display text-white text-base mb-3">Contato</h3>
           <div className="flex flex-col gap-2 text-sm">
             <a href={WA_URL} target="_blank" rel="noopener" className="hover:text-brand inline-flex items-center gap-2">
               <WhatsIcon className="h-4 w-4" /> WhatsApp {PHONE_DISPLAY}
@@ -552,7 +599,7 @@ function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/50">
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/70">
         © {new Date().getFullYear()} Nader Engenharia — Todos os direitos reservados.
       </div>
     </footer>
@@ -603,7 +650,7 @@ function SectionHead({
         {title}
       </h2>
       {desc && (
-        <p className={`mt-3 ${dark ? "text-white/75" : "text-ink-soft/70"}`}>
+        <p className={`mt-3 ${dark ? "text-white/75" : "text-ink-soft/85"}`}>
           {desc}
         </p>
       )}
