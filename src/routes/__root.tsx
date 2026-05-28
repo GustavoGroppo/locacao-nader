@@ -72,6 +72,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "color-scheme", content: "light only" },
+      { name: "theme-color", content: "#0a0a0a" },
       { title: "Nader Engenharia" },
       { name: "description", content: "Locação de equipamentos para construção civil em Sorocaba e região. Retroescavadeira, munck, basculante e mais." },
       { property: "og:site_name", content: "Nader Engenharia" },
