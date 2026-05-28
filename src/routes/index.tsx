@@ -1,29 +1,631 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import logo from "@/assets/logo.png";
+import heroImg from "@/assets/retroescavadeira.jpg";
+import retroImg from "@/assets/retroescavadeira.jpg";
+import picaoImg from "@/assets/picao.png";
+import picaoDemImg from "@/assets/picao-demolidor.jpg";
+import munckImg from "@/assets/munck.jpg";
+import basculanteImg from "@/assets/basculante.png";
+import equipImg from "@/assets/equipamentos.jpg";
+
+// TODO: substituir pelo telefone real da Nader Engenharia
+const PHONE = "5515999999999";
+const PHONE_DISPLAY = "(15) 99999-9999";
+const WA_MSG = encodeURIComponent(
+  "Olá, gostaria de um orçamento para locação de equipamentos.",
+);
+const WA_URL = `https://wa.me/${PHONE}?text=${WA_MSG}`;
+const TEL_URL = `tel:+${PHONE}`;
+
+function waLink(equip?: string) {
+  const msg = equip
+    ? `Olá, gostaria de um orçamento para locação de: ${equip}.`
+    : "Olá, gostaria de um orçamento para locação de equipamentos.";
+  return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      {
+        title:
+          "Locação de Equipamentos para Construção Civil em Sorocaba | Nader Engenharia",
+      },
+      {
+        name: "description",
+        content:
+          "Locação de retroescavadeira, caminhão munck, basculante e equipamentos para construção civil em Sorocaba e região. Operadores certificados. Orçamento em 24h.",
+      },
+      { property: "og:title", content: "Nader Engenharia — Locação de Equipamentos em Sorocaba" },
+      {
+        property: "og:description",
+        content:
+          "Equipamentos revisados, operadores certificados, atendimento ágil em Sorocaba e região.",
+      },
     ],
   }),
-  component: Index,
+  component: Landing,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const cidades = [
+  "Sorocaba",
+  "Votorantim",
+  "Alumínio",
+  "Mairinque",
+  "São Roque",
+  "Araçariguama",
+  "Salto de Pirapora",
+  "Araçoiaba da Serra",
+  "Piedade",
+];
+
+const grandes = [
+  {
+    nome: "Caminhão Munck",
+    desc: "Capacidade até 7,0T · lança de 17,0m",
+    img: munckImg,
+  },
+  {
+    nome: "Retroescavadeira",
+    desc: "Escavação e movimentação de terra",
+    img: retroImg,
+  },
+  {
+    nome: "Retroescavadeira com Picão",
+    desc: "Demolição de concreto · 3.500 kg",
+    img: picaoDemImg,
+  },
+  {
+    nome: "Caminhão Basculante",
+    desc: "Transporte de materiais e entulho",
+    img: basculanteImg,
+  },
+];
+
+const pequenos = [
+  { nome: "Betoneiras", desc: "Para preparo de concreto em obra" },
+  { nome: "Rompedores", desc: "11 kg, 16 kg e 30 kg" },
+  { nome: "Serra Clipper", desc: "Corte de pisos e materiais" },
+  { nome: "Andaimes", desc: "Estrutura modular sob medida" },
+  { nome: "Escoramentos", desc: "Lajes e estruturas" },
+  { nome: "Outros equipamentos", desc: "Consulte disponibilidade" },
+];
+
+const diferenciais = [
+  {
+    titulo: "Equipamentos sempre revisados",
+    desc: "Plano de manutenção preventiva em todos os equipamentos da frota.",
+  },
+  {
+    titulo: "Operadores certificados",
+    desc: "Equipe treinada com certificados e cursos em dia.",
+  },
+  {
+    titulo: "Atendimento ágil",
+    desc: "Entregamos rapidez para obras com urgência.",
+  },
+  {
+    titulo: "Flexibilidade de prazo",
+    desc: "Locação diária, semanal ou mensal conforme sua obra.",
+  },
+  {
+    titulo: "Cobertura regional",
+    desc: "Sorocaba, Votorantim, São Roque, Mairinque, Piedade e mais.",
+  },
+  {
+    titulo: "Orçamento em 24h",
+    desc: "Solicite pelo WhatsApp ou telefone a qualquer hora.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Vocês alugam equipamentos para pequenas obras?",
+    a: "Sim. Atendemos desde pequenas reformas até obras de grande porte, com locação diária, semanal ou mensal.",
+  },
+  {
+    q: "É possível solicitar orçamento online?",
+    a: "Sim. Basta enviar uma mensagem pelo WhatsApp ou ligar. Respondemos em até 24h.",
+  },
+  {
+    q: "Os equipamentos têm manutenção preventiva?",
+    a: "Todos os nossos equipamentos seguem um plano de manutenção preventiva para garantir desempenho e segurança em obra.",
+  },
+  {
+    q: "Vocês trabalham com locação diária?",
+    a: "Sim, oferecemos locação diária, semanal e mensal — com a flexibilidade que sua obra precisa.",
+  },
+  {
+    q: "Vocês atendem fora de Sorocaba?",
+    a: "Sim. Atendemos Sorocaba, Votorantim, Alumínio, Mairinque, São Roque, Araçariguama, Salto de Pirapora, Araçoiaba da Serra e Piedade.",
+  },
+  {
+    q: "Qual o prazo de entrega dos equipamentos?",
+    a: "Trabalhamos com atendimento ágil. O prazo depende da disponibilidade e da localização da obra — confirmamos no momento do orçamento.",
+  },
+  {
+    q: "Os operadores são certificados?",
+    a: "Sim. Toda a equipe operacional possui certificados e cursos em dia, conforme as normas do setor.",
+  },
+];
+
+function Landing() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-white text-ink">
+      <Header />
+      <Hero />
+      <TrustBar />
+      <Equipamentos />
+      <Diferenciais />
+      <Cidades />
+      <FAQ />
+      <FinalCTA />
+      <Footer />
+      <FloatingWhats />
     </div>
+  );
+}
+
+function Header() {
+  return (
+    <header className="sticky top-0 z-40 bg-black border-b border-black/40">
+      <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+        <a href="#" className="flex items-center gap-3">
+          <img
+            src={logo}
+            alt="Nader Engenharia"
+            className="h-10 w-auto invert"
+          />
+          <span className="font-display text-white text-lg sm:text-xl tracking-wide">
+            NADER <span className="text-brand">ENGENHARIA</span>
+          </span>
+        </a>
+        <div className="hidden sm:flex items-center gap-3">
+          <a
+            href={TEL_URL}
+            className="text-white font-display tracking-wide hover:text-brand transition"
+          >
+            {PHONE_DISPLAY}
+          </a>
+          <a
+            href={WA_URL}
+            target="_blank"
+            rel="noopener"
+            className="bg-brand text-black font-display uppercase tracking-wide px-4 py-2 hover:brightness-110 transition"
+          >
+            Orçamento
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative bg-black text-white">
+      <div className="absolute inset-0">
+        <img
+          src={heroImg}
+          alt="Retroescavadeira em obra em Sorocaba"
+          className="h-full w-full object-cover opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black" />
+      </div>
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-28 lg:py-36">
+        <div className="max-w-3xl">
+          <span className="inline-block bg-brand text-black px-3 py-1 font-display text-sm tracking-wide mb-5">
+            SOROCABA E REGIÃO
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] uppercase">
+            Locação de Equipamentos para{" "}
+            <span className="text-brand">Construção Civil</span> em Sorocaba
+          </h1>
+          <p className="mt-5 text-lg sm:text-xl text-white/85 max-w-2xl">
+            Retroescavadeira, Caminhão Munck, Basculante e muito mais.
+            Operadores certificados. Atendimento ágil. Orçamento em 24h.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
+            <a
+              href={WA_URL}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-lg px-7 py-4 hover:brightness-110 transition shadow-[0_0_0_4px_rgba(245,168,0,0.15)]"
+            >
+              <WhatsIcon className="h-5 w-5" />
+              Solicitar Orçamento Agora
+            </a>
+            <a
+              href={TEL_URL}
+              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-6 py-4 hover:bg-white hover:text-black transition"
+            >
+              <PhoneIcon className="h-5 w-5" />
+              Ligar Agora
+            </a>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
+            <Badge>Equipamentos revisados</Badge>
+            <Badge>Operadores certificados</Badge>
+            <Badge>Atendimento 24h</Badge>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Badge({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span className="h-2 w-2 bg-brand" />
+      <span className="font-medium">{children}</span>
+    </span>
+  );
+}
+
+function TrustBar() {
+  const items = [
+    "Equipamentos com manutenção preventiva",
+    "Operadores com certificados e cursos em dia",
+    "Locação diária, semanal e mensal",
+    "Atendimento em Sorocaba e região",
+  ];
+  return (
+    <section className="bg-[#1c1c1c] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {items.map((t) => (
+          <div key={t} className="flex items-start gap-3">
+            <CheckIcon className="h-5 w-5 text-brand shrink-0 mt-0.5" />
+            <span className="text-sm sm:text-base">{t}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Equipamentos() {
+  return (
+    <section id="equipamentos" className="py-20 bg-white">
+      <div className="mx-auto max-w-7xl px-4">
+        <SectionHead
+          eyebrow="Frota completa"
+          title="O que você pode alugar"
+          desc="Equipamentos pesados e ferramentas para obras de todos os portes."
+        />
+
+        <h3 className="font-display text-2xl mt-12 mb-6 border-l-4 border-brand pl-3">
+          Equipamentos Grandes
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {grandes.map((e) => (
+            <article
+              key={e.nome}
+              className="group bg-black text-white border border-black overflow-hidden flex flex-col"
+            >
+              <div className="aspect-[4/3] overflow-hidden bg-[#1c1c1c]">
+                <img
+                  src={e.img}
+                  alt={e.nome}
+                  loading="lazy"
+                  className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                />
+              </div>
+              <div className="p-5 flex-1 flex flex-col">
+                <h4 className="font-display text-xl">{e.nome}</h4>
+                <p className="mt-1 text-sm text-white/75 flex-1">{e.desc}</p>
+                <a
+                  href={waLink(e.nome)}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition"
+                >
+                  Solicitar
+                  <ArrowIcon className="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="font-display text-2xl mt-14 mb-6 border-l-4 border-brand pl-3">
+          Equipamentos Pequenos
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {pequenos.map((e) => (
+            <article
+              key={e.nome}
+              className="border border-black/10 bg-white p-5 flex items-center justify-between gap-4 hover:border-brand transition"
+            >
+              <div>
+                <h4 className="font-display text-lg">{e.nome}</h4>
+                <p className="text-sm text-ink-soft/70">{e.desc}</p>
+              </div>
+              <a
+                href={waLink(e.nome)}
+                target="_blank"
+                rel="noopener"
+                className="shrink-0 bg-black text-white hover:bg-brand hover:text-black font-display uppercase text-xs tracking-wide px-3 py-2 transition"
+              >
+                Solicitar
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Diferenciais() {
+  return (
+    <section className="py-20 bg-[#0a0a0a] text-white relative overflow-hidden">
+      <div
+        className="absolute inset-0 opacity-10"
+        style={{
+          backgroundImage: `url(${equipImg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-4">
+        <SectionHead
+          eyebrow="Por que escolher"
+          title="Por que a Nader Engenharia?"
+          desc="Solidez, experiência e agilidade que sua obra precisa."
+          dark
+        />
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {diferenciais.map((d, i) => (
+            <div
+              key={d.titulo}
+              className="border border-white/15 bg-black/60 backdrop-blur-sm p-6 hover:border-brand transition"
+            >
+              <div className="h-10 w-10 bg-brand text-black font-display flex items-center justify-center text-lg mb-4">
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <h4 className="font-display text-xl">{d.titulo}</h4>
+              <p className="mt-2 text-white/75 text-sm leading-relaxed">{d.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Cidades() {
+  return (
+    <section className="py-20 bg-white">
+      <div className="mx-auto max-w-7xl px-4">
+        <SectionHead
+          eyebrow="Cobertura"
+          title="Atendemos toda a região de Sorocaba"
+          desc="Entrega e suporte em todas as cidades abaixo."
+        />
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          {cidades.map((c) => (
+            <span
+              key={c}
+              className="inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-display uppercase tracking-wide hover:bg-black hover:text-white transition"
+            >
+              <PinIcon className="h-4 w-4 text-brand" />
+              {c}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FAQ() {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <section className="py-20 bg-[#f5f5f5]">
+      <div className="mx-auto max-w-4xl px-4">
+        <SectionHead
+          eyebrow="Dúvidas"
+          title="Perguntas Frequentes"
+        />
+        <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={f.q}>
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="w-full flex items-center justify-between gap-4 py-5 text-left"
+                >
+                  <span className="font-display text-lg uppercase tracking-wide">
+                    {f.q}
+                  </span>
+                  <span
+                    className={`h-8 w-8 shrink-0 flex items-center justify-center bg-brand text-black font-bold transition ${
+                      isOpen ? "rotate-45" : ""
+                    }`}
+                  >
+                    +
+                  </span>
+                </button>
+                {isOpen && (
+                  <div className="pb-5 text-ink-soft/80 leading-relaxed">
+                    {f.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FinalCTA() {
+  return (
+    <section className="bg-black text-white py-20 relative">
+      <div className="mx-auto max-w-4xl px-4 text-center">
+        <h2 className="font-display text-3xl sm:text-5xl uppercase leading-tight">
+          Precisa de equipamento para sua obra?{" "}
+          <span className="text-brand">Fale agora.</span>
+        </h2>
+        <p className="mt-4 text-lg text-white/80">
+          Orçamento rápido. Sem complicação. Atendemos Sorocaba e região.
+        </p>
+        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href={WA_URL}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-lg px-7 py-4 hover:brightness-110 transition"
+          >
+            <WhatsIcon className="h-5 w-5" />
+            Chamar no WhatsApp
+          </a>
+          <a
+            href={TEL_URL}
+            className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-7 py-4 hover:bg-white hover:text-black transition"
+          >
+            <PhoneIcon className="h-5 w-5" />
+            Ligar Agora
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-[#0a0a0a] text-white/80 border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-4 py-12 grid gap-8 md:grid-cols-3">
+        <div>
+          <div className="flex items-center gap-3">
+            <img src={logo} alt="Nader Engenharia" className="h-10 w-auto invert" />
+            <span className="font-display text-white text-lg">
+              NADER <span className="text-brand">ENGENHARIA</span>
+            </span>
+          </div>
+          <p className="mt-4 text-sm">
+            Locação de equipamentos para construção civil em Sorocaba e região.
+          </p>
+          <p className="mt-3 text-xs text-white/60">
+            CNPJ: 10.633.547/0001-88
+          </p>
+        </div>
+        <div>
+          <h4 className="font-display text-white text-base mb-3">Cidades atendidas</h4>
+          <p className="text-sm leading-relaxed">{cidades.join(" · ")}</p>
+        </div>
+        <div>
+          <h4 className="font-display text-white text-base mb-3">Contato</h4>
+          <div className="flex flex-col gap-2 text-sm">
+            <a href={WA_URL} target="_blank" rel="noopener" className="hover:text-brand inline-flex items-center gap-2">
+              <WhatsIcon className="h-4 w-4" /> WhatsApp {PHONE_DISPLAY}
+            </a>
+            <a href={TEL_URL} className="hover:text-brand inline-flex items-center gap-2">
+              <PhoneIcon className="h-4 w-4" /> Telefone {PHONE_DISPLAY}
+            </a>
+            <span className="inline-flex items-center gap-2">
+              <PinIcon className="h-4 w-4 text-brand" /> Sorocaba — SP
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/50">
+        © {new Date().getFullYear()} Nader Engenharia — Todos os direitos reservados.
+      </div>
+    </footer>
+  );
+}
+
+function FloatingWhats() {
+  return (
+    <a
+      href={WA_URL}
+      target="_blank"
+      rel="noopener"
+      aria-label="Falar no WhatsApp"
+      className="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white h-14 w-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition"
+    >
+      <WhatsIcon className="h-7 w-7" />
+    </a>
+  );
+}
+
+function SectionHead({
+  eyebrow,
+  title,
+  desc,
+  dark,
+}: {
+  eyebrow?: string;
+  title: string;
+  desc?: string;
+  dark?: boolean;
+}) {
+  return (
+    <div className="max-w-2xl">
+      {eyebrow && (
+        <span
+          className={`inline-block font-display text-xs tracking-[0.2em] uppercase ${
+            dark ? "text-brand" : "text-brand"
+          }`}
+        >
+          {eyebrow}
+        </span>
+      )}
+      <h2
+        className={`mt-2 font-display text-3xl sm:text-4xl uppercase ${
+          dark ? "text-white" : "text-ink"
+        }`}
+      >
+        {title}
+      </h2>
+      {desc && (
+        <p className={`mt-3 ${dark ? "text-white/75" : "text-ink-soft/70"}`}>
+          {desc}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ---------- icons ---------- */
+function WhatsIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.81 11.81 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.554-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z" />
+    </svg>
+  );
+}
+function PhoneIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden>
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
+}
+function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className={className} aria-hidden>
+      <path d="M5 12l5 5L20 7" />
+    </svg>
+  );
+}
+function ArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={className} aria-hidden>
+      <path d="M5 12h14M13 5l7 7-7 7" />
+    </svg>
+  );
+}
+function PinIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+    </svg>
   );
 }
