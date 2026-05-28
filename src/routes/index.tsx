@@ -585,7 +585,7 @@ function Footer() {
           <p className="text-sm leading-relaxed">{cidades.join(" · ")}</p>
         </div>
         <div>
-          <h4 className="font-display text-white text-base mb-3">Contato</h4>
+          <h3 className="font-display text-white text-base mb-3">Contato</h3>
           <div className="flex flex-col gap-2 text-sm">
             <a href={WA_URL} target="_blank" rel="noopener" className="hover:text-brand inline-flex items-center gap-2">
               <WhatsIcon className="h-4 w-4" /> WhatsApp {PHONE_DISPLAY}
