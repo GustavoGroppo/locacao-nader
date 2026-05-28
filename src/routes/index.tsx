@@ -8,6 +8,12 @@ import picaoDemImg from "@/assets/picao-demolidor.jpg";
 import munckImg from "@/assets/munck.jpg";
 import basculanteImg from "@/assets/basculante.png";
 import equipImg from "@/assets/equipamentos.jpg";
+import betoneiraImg from "@/assets/betoneira.jpg";
+import rompedorImg from "@/assets/rompedor.jpg";
+import serraImg from "@/assets/serra-clipper.jpg";
+import andaimeImg from "@/assets/andaime.jpg";
+import escoramentoImg from "@/assets/escoramento.jpg";
+import outrosImg from "@/assets/outros-equipamentos.jpg";
 
 // TODO: substituir pelo telefone real da Nader Engenharia
 const PHONE = "5515999999999";
@@ -132,12 +138,12 @@ const grandes = [
 ];
 
 const pequenos = [
-  { nome: "Betoneiras", desc: "Para preparo de concreto em obra" },
-  { nome: "Rompedores", desc: "11 kg, 16 kg e 30 kg" },
-  { nome: "Serra Clipper", desc: "Corte de pisos e materiais" },
-  { nome: "Andaimes", desc: "Estrutura modular sob medida" },
-  { nome: "Escoramentos", desc: "Lajes e estruturas" },
-  { nome: "Outros equipamentos", desc: "Consulte disponibilidade" },
+  { nome: "Betoneiras", desc: "Para preparo de concreto em obra", img: betoneiraImg },
+  { nome: "Rompedores", desc: "11 kg, 16 kg e 30 kg", img: rompedorImg },
+  { nome: "Serra Clipper", desc: "Corte de pisos e materiais", img: serraImg },
+  { nome: "Andaimes", desc: "Estrutura modular sob medida", img: andaimeImg },
+  { nome: "Escoramentos", desc: "Lajes e estruturas", img: escoramentoImg },
+  { nome: "Outros equipamentos", desc: "Consulte disponibilidade", img: outrosImg },
 ];
 
 const diferenciais = [
@@ -174,7 +180,7 @@ const faqs = [
   },
   {
     q: "É possível solicitar orçamento online?",
-    a: "Sim. Basta enviar uma mensagem pelo WhatsApp ou ligar. Respondemos em até 24h.",
+    a: "Sim. Você pode solicitar orçamento pelo WhatsApp ou telefone a qualquer hora. O atendimento operacional ocorre no local da obra.",
   },
   {
     q: "Os equipamentos têm manutenção preventiva?",
@@ -196,6 +202,18 @@ const faqs = [
     q: "Os operadores são certificados?",
     a: "Sim. Toda a equipe operacional possui certificados e cursos em dia, conforme as normas do setor.",
   },
+  {
+    q: "E se o equipamento apresentar problema durante a locação?",
+    a: "Nossa equipe oferece suporte técnico durante todo o período de locação. Em caso de falha, providenciamos reposição ou manutenção com agilidade para não parar sua obra.",
+  },
+  {
+    q: "É necessário operador para usar os equipamentos grandes?",
+    a: "Para equipamentos como retroescavadeira e caminhão munck, disponibilizamos operadores certificados e treinados. Consulte disponibilidade no momento do orçamento.",
+  },
+  {
+    q: "Vocês emitem nota fiscal?",
+    a: "Sim. Somos empresa regularmente constituída, CNPJ 10.633.547/0001-88, e emitimos nota fiscal para todos os serviços.",
+  },
 ];
 
 function Landing() {
@@ -203,6 +221,7 @@ function Landing() {
     <div className="min-h-screen bg-white text-ink">
       <Header />
       <Hero />
+      <ProvaSocial />
       <TrustBar />
       <Equipamentos />
       <Diferenciais />
@@ -300,7 +319,10 @@ function Hero() {
               Ligar Agora
             </a>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
+          <p className="mt-4 text-xs text-white/70">
+            Braço operacional da Nader Engenharia · Equipamentos revisados · Operadores certificados
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
             <Badge>Equipamentos revisados</Badge>
             <Badge>Operadores certificados</Badge>
             <Badge>Atendimento 24h</Badge>
@@ -400,24 +422,35 @@ function Equipamentos() {
         <h3 className="font-display text-2xl mt-14 mb-6 border-l-4 border-brand pl-3">
           Equipamentos Pequenos
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {pequenos.map((e) => (
             <article
               key={e.nome}
-              className="border border-black/10 bg-white p-5 flex items-center justify-between gap-4 hover:border-brand transition"
+              className="group border border-black/10 bg-white overflow-hidden flex flex-col hover:border-brand transition"
             >
-              <div>
-                <h4 className="font-display text-lg">{e.nome}</h4>
-                <p className="text-sm text-ink-soft/85">{e.desc}</p>
+              <div className="aspect-[4/3] overflow-hidden bg-[#f2f2f2]">
+                <img
+                  src={e.img}
+                  alt={e.nome}
+                  loading="lazy"
+                  width={1024}
+                  height={1024}
+                  className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                />
               </div>
-              <a
-                href={waLink(e.nome)}
-                target="_blank"
-                rel="noopener"
-                className="shrink-0 bg-black text-white hover:bg-brand hover:text-black font-display uppercase text-xs tracking-wide px-3 py-2 transition"
-              >
-                Solicitar
-              </a>
+              <div className="p-5 flex-1 flex flex-col">
+                <h4 className="font-display text-lg">{e.nome}</h4>
+                <p className="text-sm text-ink-soft/85 flex-1">{e.desc}</p>
+                <a
+                  href={waLink(e.nome)}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-4 inline-flex items-center justify-center gap-2 bg-black text-white hover:bg-brand hover:text-black font-display uppercase text-xs tracking-wide px-3 py-2.5 transition"
+                >
+                  Solicitar
+                  <ArrowIcon className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </article>
           ))}
         </div>
@@ -472,17 +505,30 @@ function Cidades() {
           title="Atendemos toda a região de Sorocaba"
           desc="Entrega e suporte em todas as cidades abaixo."
         />
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {cidades.map((c) => (
-            <span
+            <div
               key={c}
-              className="inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-display uppercase tracking-wide hover:bg-black hover:text-white transition"
+              className="group flex items-center gap-3 border-2 border-black/10 bg-white px-4 py-4 hover:border-brand hover:bg-black hover:text-white transition"
             >
-              <PinIcon className="h-4 w-4 text-brand" />
-              {c}
-            </span>
+              <span className="shrink-0 h-9 w-9 bg-brand text-black flex items-center justify-center group-hover:bg-white transition">
+                <PinIcon className="h-5 w-5" />
+              </span>
+              <span className="font-display uppercase tracking-wide text-sm">{c}</span>
+            </div>
           ))}
         </div>
+        <p className="mt-8 text-center text-ink-soft/85">
+          Não encontrou sua cidade?{" "}
+          <a
+            href={WA_URL}
+            target="_blank"
+            rel="noopener"
+            className="font-display uppercase tracking-wide border-b-2 border-brand text-ink hover:text-brand transition"
+          >
+            Entre em contato — atendemos toda a região.
+          </a>
+        </p>
       </div>
     </section>
   );
@@ -616,10 +662,35 @@ function FloatingWhats() {
       target="_blank"
       rel="noopener"
       aria-label="Falar no WhatsApp"
-      className="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white h-14 w-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white min-h-[56px] min-w-[56px] h-14 w-14 sm:h-16 sm:w-16 rounded-full shadow-[0_10px_30px_-5px_rgba(0,0,0,0.5)] ring-2 ring-white/30 flex items-center justify-center hover:scale-110 active:scale-95 transition"
     >
-      <WhatsIcon className="h-7 w-7" />
+      <WhatsIcon className="h-7 w-7 sm:h-8 sm:w-8" />
     </a>
+  );
+}
+
+function ProvaSocial() {
+  const items = [
+    "Braço operacional da Nader Engenharia",
+    "Operadores Certificados",
+    "Equipamentos com Laudo de Manutenção",
+  ];
+  return (
+    <section className="bg-brand text-black">
+      <div className="mx-auto max-w-7xl px-4 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {items.map((t) => (
+          <div key={t} className="flex items-center justify-center sm:justify-start gap-3 text-center sm:text-left">
+            <span className="shrink-0 h-8 w-8 bg-black text-brand flex items-center justify-center">
+              <CheckIcon className="h-4 w-4" />
+            </span>
+            <span className="font-display uppercase tracking-wide text-sm sm:text-base leading-tight">
+              {t}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
