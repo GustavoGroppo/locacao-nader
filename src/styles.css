@@ -22,6 +22,7 @@
 }
 
 :root {
+  color-scheme: light only;
   --background: #ffffff;
   --foreground: #0a0a0a;
   --brand: #f5a800;
