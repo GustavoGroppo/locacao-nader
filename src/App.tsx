@@ -1,11 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import logo from "@/assets/logo.png";
 import heroImg from "@/assets/retroescavadeira.jpg";
 import retroImg from "@/assets/retroescavadeira.jpg";
-import picaoImg from "@/assets/picao.png";
-import picaoDemImg from "@/assets/picao-demolidor.jpg";
 import munckImg from "@/assets/munck.jpg";
+import picaoDemImg from "@/assets/picao-demolidor.jpg";
 import basculanteImg from "@/assets/basculante.png";
 import equipImg from "@/assets/equipamentos.jpg";
 import betoneiraImg from "@/assets/betoneira.jpg";
@@ -30,76 +28,6 @@ function waLink(equip?: string) {
     : "Olá, gostaria de um orçamento para locação de equipamentos.";
   return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
 }
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      {
-        title: "Locação de Equipamentos em Sorocaba | Nader Engenharia",
-      },
-      {
-        name: "description",
-        content:
-          "Locação de retroescavadeira, caminhão munck, basculante e equipamentos para construção civil em Sorocaba e região. Operadores certificados. Orçamento em 24h.",
-      },
-      { property: "og:title", content: "Locação de Equipamentos em Sorocaba | Nader Engenharia" },
-      {
-        property: "og:description",
-        content:
-          "Equipamentos revisados, operadores certificados, atendimento ágil em Sorocaba e região.",
-      },
-      { property: "og:url", content: "https://nader-engenharia.lovable.app" },
-      { property: "og:type", content: "website" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://nader-engenharia.lovable.app" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: "Nader Engenharia",
-          description:
-            "Locação de equipamentos para construção civil em Sorocaba e região.",
-          url: "https://nader-engenharia.lovable.app",
-          areaServed: [
-            "Sorocaba",
-            "Votorantim",
-            "Alumínio",
-            "Mairinque",
-            "São Roque",
-            "Araçariguama",
-            "Salto de Pirapora",
-            "Araçoiaba da Serra",
-            "Piedade",
-          ],
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Sorocaba",
-            addressRegion: "SP",
-            addressCountry: "BR",
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }),
-      },
-    ],
-  }),
-  component: Landing,
-});
-
 
 const cidades = [
   "Sorocaba",
@@ -216,12 +144,11 @@ const faqs = [
   },
 ];
 
-function Landing() {
+export default function App() {
   return (
-    <div className="min-h-screen bg-white text-ink">
+    <div className="min-h-screen bg-white text-ink font-sans antialiased">
       <Header />
       <Hero />
-      
       <TrustBar />
       <Equipamentos />
       <Diferenciais />
@@ -263,7 +190,7 @@ function Header() {
           <a
             href={WA_URL}
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="bg-brand text-black font-display uppercase tracking-wide px-4 py-2 hover:brightness-110 transition"
           >
             Orçamento
@@ -305,7 +232,7 @@ function Hero() {
             <a
               href={WA_URL}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-lg px-7 py-4 hover:brightness-110 transition shadow-[0_0_0_4px_rgba(245,168,0,0.15)]"
             >
               <WhatsIcon className="h-5 w-5" />
@@ -385,7 +312,7 @@ function Equipamentos() {
           ))}
         </div>
 
-        <h3 className="font-display text-2xl mt-12 mb-6 border-l-4 border-brand pl-3">
+        <h3 className="font-display text-2xl mt-12 mb-6 border-l-4 border-brand pl-3 text-ink">
           Equipamentos Grandes
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -403,12 +330,12 @@ function Equipamentos() {
                 />
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <h4 className="font-display text-xl">{e.nome}</h4>
+                <h4 className="font-display text-xl text-white">{e.nome}</h4>
                 <p className="mt-1 text-sm text-white/75 flex-1">{e.desc}</p>
                 <a
                   href={waLink(e.nome)}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition"
                 >
                   Solicitar
@@ -419,7 +346,7 @@ function Equipamentos() {
           ))}
         </div>
 
-        <h3 className="font-display text-2xl mt-14 mb-6 border-l-4 border-brand pl-3">
+        <h3 className="font-display text-2xl mt-14 mb-6 border-l-4 border-brand pl-3 text-ink">
           Equipamentos Pequenos
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -439,12 +366,12 @@ function Equipamentos() {
                 />
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <h4 className="font-display text-lg">{e.nome}</h4>
+                <h4 className="font-display text-lg text-ink">{e.nome}</h4>
                 <p className="text-sm text-ink-soft/85 flex-1">{e.desc}</p>
                 <a
                   href={waLink(e.nome)}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center justify-center gap-2 bg-black text-white hover:bg-brand hover:text-black font-display uppercase text-xs tracking-wide px-3 py-2.5 transition"
                 >
                   Solicitar
@@ -486,7 +413,7 @@ function Diferenciais() {
               <div className="h-10 w-10 bg-brand text-black font-display flex items-center justify-center text-lg mb-4">
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <h3 className="font-display text-xl">{d.titulo}</h3>
+              <h3 className="font-display text-xl text-white">{d.titulo}</h3>
               <p className="mt-2 text-white/75 text-sm leading-relaxed">{d.desc}</p>
             </div>
           ))}
@@ -523,7 +450,7 @@ function Cidades() {
           <a
             href={WA_URL}
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="font-display uppercase tracking-wide border-b-2 border-brand text-ink hover:text-brand transition"
           >
             Entre em contato — atendemos toda a região.
@@ -550,7 +477,7 @@ function FAQ() {
               <div key={f.q}>
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 py-5 text-left"
+                  className="w-full flex items-center justify-between gap-4 py-5 text-left text-ink"
                 >
                   <span className="font-display text-lg uppercase tracking-wide">
                     {f.q}
@@ -581,7 +508,7 @@ function FinalCTA() {
   return (
     <section className="bg-black text-white py-20 relative">
       <div className="mx-auto max-w-4xl px-4 text-center">
-        <h2 className="font-display text-3xl sm:text-5xl uppercase leading-tight">
+        <h2 className="font-display text-3xl sm:text-5xl uppercase leading-tight text-white">
           Precisa de equipamento para sua obra?{" "}
           <span className="text-brand">Fale agora.</span>
         </h2>
@@ -592,7 +519,7 @@ function FinalCTA() {
           <a
             href={WA_URL}
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-lg px-7 py-4 hover:brightness-110 transition"
           >
             <WhatsIcon className="h-5 w-5" />
@@ -622,21 +549,21 @@ function Footer() {
               NADER <span className="text-brand">ENGENHARIA</span>
             </span>
           </div>
-          <p className="mt-4 text-sm">
+          <p className="mt-4 text-sm text-white/80">
             Locação de equipamentos para construção civil em Sorocaba e região.
           </p>
-          <p className="mt-3 text-xs text-white/80">
+          <p className="mt-3 text-xs text-white/60">
             CNPJ: 10.633.547/0001-88
           </p>
         </div>
         <div>
           <h3 className="font-display text-white text-base mb-3">Cidades atendidas</h3>
-          <p className="text-sm leading-relaxed">{cidades.join(" · ")}</p>
+          <p className="text-sm leading-relaxed text-white/80">{cidades.join(" · ")}</p>
         </div>
         <div>
           <h3 className="font-display text-white text-base mb-3">Contato</h3>
-          <div className="flex flex-col gap-2 text-sm">
-            <a href={WA_URL} target="_blank" rel="noopener" className="hover:text-brand inline-flex items-center gap-2">
+          <div className="flex flex-col gap-2 text-sm text-white/80">
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="hover:text-brand inline-flex items-center gap-2">
               <WhatsIcon className="h-4 w-4" /> WhatsApp {PHONE_DISPLAY}
             </a>
             <a href={TEL_URL} className="hover:text-brand inline-flex items-center gap-2">
@@ -660,37 +587,13 @@ function FloatingWhats() {
     <a
       href={WA_URL}
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       className="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white min-h-[56px] min-w-[56px] h-14 w-14 sm:h-16 sm:w-16 rounded-full shadow-[0_10px_30px_-5px_rgba(0,0,0,0.5)] ring-2 ring-white/30 flex items-center justify-center hover:scale-110 active:scale-95 transition"
     >
       <WhatsIcon className="h-7 w-7 sm:h-8 sm:w-8" />
     </a>
-  );
-}
-
-function ProvaSocial() {
-  const items = [
-    "Braço operacional da Nader Engenharia",
-    "Operadores Certificados",
-    "Equipamentos com Laudo de Manutenção",
-  ];
-  return (
-    <section className="bg-brand text-black">
-      <div className="mx-auto max-w-7xl px-4 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {items.map((t) => (
-          <div key={t} className="flex items-center justify-center sm:justify-start gap-3 text-center sm:text-left">
-            <span className="shrink-0 h-8 w-8 bg-black text-brand flex items-center justify-center">
-              <CheckIcon className="h-4 w-4" />
-            </span>
-            <span className="font-display uppercase tracking-wide text-sm sm:text-base leading-tight">
-              {t}
-            </span>
-          </div>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -709,9 +612,7 @@ function SectionHead({
     <div className="max-w-2xl">
       {eyebrow && (
         <span
-          className={`inline-block font-display text-xs tracking-[0.2em] uppercase ${
-            dark ? "text-brand" : "text-brand"
-          }`}
+          className="inline-block font-display text-xs tracking-[0.2em] uppercase text-brand"
         >
           {eyebrow}
         </span>
