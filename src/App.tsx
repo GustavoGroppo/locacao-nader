@@ -363,22 +363,22 @@ function Equipamentos() {
           {pequenos.map((e) => (
             <article
               key={e.nome}
-              className="group border border-black/10 bg-white overflow-hidden flex flex-col hover:border-brand transition"
+              className="group bg-black text-white border border-black overflow-hidden flex flex-col"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[#f2f2f2]">
+              <div className="aspect-[4/3] overflow-hidden bg-[#1c1c1c]">
                 <ImagePlaceholder label={e.nome} />
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <h4 className="font-display text-lg text-ink">{e.nome}</h4>
-                <p className="text-sm text-ink-soft/85 flex-1">{e.desc}</p>
+                <h4 className="font-display text-xl text-white">{e.nome}</h4>
+                <p className="mt-1 text-sm text-white/75 flex-1">{e.desc}</p>
                 <a
                   href={waLink(e.nome)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black hover:brightness-110 font-display uppercase text-xs tracking-wider px-3 py-2.5 transition w-full"
+                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition w-full"
                 >
                   Solicitar
-                  <ArrowIcon className="h-3.5 w-3.5" />
+                  <ArrowIcon className="h-4 w-4" />
                 </a>
               </div>
             </article>
