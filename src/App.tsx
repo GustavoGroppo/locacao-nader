@@ -359,7 +359,7 @@ function Equipamentos() {
         <h3 className="font-display text-2xl mt-14 mb-6 border-l-4 border-brand pl-3 text-ink">
           Equipamentos Pequenos
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {pequenos.map((e) => (
             <article
               key={e.nome}
