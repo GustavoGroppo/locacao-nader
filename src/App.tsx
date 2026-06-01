@@ -228,26 +228,26 @@ function Hero() {
             Retroescavadeira, Caminhão Munck, Basculante e muito mais.
             Operadores certificados. Atendimento ágil. Orçamento em 24h.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
-            <div className="flex flex-col items-center sm:items-start">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 items-stretch sm:items-center w-full sm:w-auto">
+            <div className="flex flex-col items-stretch sm:items-start w-full sm:w-auto">
               <a
                 href={WA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-lg px-7 py-4 hover:brightness-110 transition shadow-[0_0_0_4px_rgba(245,168,0,0.15)] w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-base sm:text-lg px-6 py-4 hover:brightness-110 transition shadow-[0_0_0_4px_rgba(245,168,0,0.15)] w-full sm:w-auto text-center"
               >
-                <WhatsIcon className="h-5 w-5" />
+                <WhatsIcon className="h-5 w-5 shrink-0" />
                 Solicitar orçamento agora
               </a>
-              <p className="mt-2.5 text-xs text-white/60 font-sans tracking-wide sm:pl-1">
+              <p className="mt-2.5 text-xs text-white/60 font-sans tracking-wide text-center sm:text-left sm:pl-1">
                 Resposta em até 24 horas • Sem compromisso
               </p>
             </div>
             <a
               href={TEL_URL}
-              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-6 py-4 hover:bg-white hover:text-black transition h-[60px]"
+              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-6 py-4 hover:bg-white hover:text-black transition h-[56px] sm:h-[60px] w-full sm:w-auto text-center"
             >
-              <PhoneIcon className="h-5 w-5" />
+              <PhoneIcon className="h-5 w-5 shrink-0" />
               Ligar Agora
             </a>
           </div>
@@ -589,21 +589,21 @@ function FinalCTA() {
         <p className="mt-4 text-lg text-white/80">
           Orçamento rápido. Sem complicação. Atendemos Sorocaba e região.
         </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center w-full max-w-md mx-auto sm:max-w-none">
           <a
             href={WA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-lg px-7 py-4 hover:brightness-110 transition"
+            className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-base sm:text-lg px-7 py-4 hover:brightness-110 transition w-full sm:w-auto text-center"
           >
-            <WhatsIcon className="h-5 w-5" />
+            <WhatsIcon className="h-5 w-5 shrink-0" />
             Chamar no WhatsApp
           </a>
           <a
             href={TEL_URL}
-            className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-7 py-4 hover:bg-white hover:text-black transition"
+            className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-7 py-4 hover:bg-white hover:text-black transition w-full sm:w-auto h-[56px] sm:h-[60px] text-center"
           >
-            <PhoneIcon className="h-5 w-5" />
+            <PhoneIcon className="h-5 w-5 shrink-0" />
             Ligar Agora
           </a>
         </div>

@@ -22,7 +22,8 @@
 }
 
 :root {
-  color-scheme: light only;
+  color-scheme: light;
+  supported-color-schemes: light;
   --background: #ffffff;
   --foreground: #0a0a0a;
   --brand: #f5a800;
