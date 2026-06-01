@@ -1,6 +1,6 @@
 import { useState } from "react";
 import logo from "@/assets/logo.png";
-import heroImg from "@/assets/retroescavadeira.jpg";
+import heroImg from "@/assets/retroescavadeira.png";
 import retroImg from "@/assets/retroescavadeira.jpg";
 import munckImg from "@/assets/munck.jpg";
 import picaoDemImg from "@/assets/picao-demolidor.jpg";
@@ -32,14 +32,14 @@ function waLink(equip?: string) {
 const cidades = [
   "Sorocaba",
   "Votorantim",
-  "Alumínio",
-  "Mairinque",
-  "São Roque",
-  "Araçariguama",
-  "Salto de Pirapora",
+  "Itu",
+  "Boituva",
+  "Pilar do Sul",
+  "Capela do Alto",
   "Araçoiaba da Serra",
-  "Piedade",
-  "Entre outros",
+  "Porto Feliz",
+  "Alumínio",
+  "São Roque",
 ];
 
 const grandes = [
@@ -76,28 +76,28 @@ const pequenos = [
 
 const diferenciais = [
   {
-    titulo: "Equipamentos sempre revisados",
-    desc: "Plano de manutenção preventiva em todos os equipamentos da frota.",
+    titulo: "Operadores com certificação NR-12",
+    desc: "Toda a equipe operacional possui certificações e cursos NR-12 em dia, garantindo total segurança e conformidade legal.",
   },
   {
-    titulo: "Operadores certificados",
-    desc: "Equipe treinada com certificados e cursos em dia.",
+    titulo: "Equipamentos revisados e segurados",
+    desc: "Frota moderna segurada e com plano rigoroso de manutenção preventiva para evitar imprevistos e atrasos na sua obra.",
   },
   {
-    titulo: "Atendimento ágil",
-    desc: "Entregamos rapidez para obras com urgência.",
+    titulo: "Atendimento em Sorocaba e região",
+    desc: "Suporte logístico rápido e eficiente cobrindo Sorocaba, Votorantim, Itu, Boituva, Porto Feliz e cidades próximas.",
   },
   {
-    titulo: "Flexibilidade de prazo",
-    desc: "Locação diária, semanal ou mensal conforme sua obra.",
+    titulo: "Orçamento sem compromisso em 24h",
+    desc: "Solicite cotações completas sem custo por telefone ou WhatsApp e receba os valores em até 24 horas.",
   },
   {
-    titulo: "Cobertura regional",
-    desc: "Sorocaba, Votorantim, São Roque, Mairinque, Piedade e mais.",
+    titulo: "Pontualidade garantida",
+    desc: "Comprometimento absoluto com cronogramas: equipamentos entregues e retirados estritamente nos prazos combinados.",
   },
   {
-    titulo: "Orçamento em 24h",
-    desc: "Solicite pelo WhatsApp ou telefone a qualquer hora.",
+    titulo: "Suporte direto via WhatsApp",
+    desc: "Canal operacional direto no WhatsApp para tirar dúvidas, solicitar manutenções de urgência ou novos equipamentos.",
   },
 ];
 
@@ -151,10 +151,12 @@ export default function App() {
       <Hero />
       <TrustBar />
       <Equipamentos />
+      <ComoFunciona />
       <Diferenciais />
       <Cidades />
       <FAQ />
       <FinalCTA />
+      <FormOrcamento />
       <Footer />
       <FloatingWhats />
     </div>
@@ -180,18 +182,16 @@ function Header() {
             </span>
           </span>
         </a>
-        <div className="hidden sm:flex items-center gap-3">
-          <a
-            href={TEL_URL}
-            className="text-white font-display tracking-wide hover:text-brand transition"
-          >
-            {PHONE_DISPLAY}
-          </a>
+        <div className="hidden sm:flex items-center gap-5">
+          <div className="hidden md:flex items-center gap-2 text-white/90 font-display tracking-wide hover:text-brand transition cursor-default">
+            <PhoneIcon className="h-4 w-4 text-brand" />
+            <span className="text-sm font-semibold tracking-wider">// TELEFONE</span>
+          </div>
           <a
             href={WA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-brand text-black font-display uppercase tracking-wide px-4 py-2 hover:brightness-110 transition"
+            className="bg-brand text-black font-display uppercase tracking-wide px-4 py-2 hover:brightness-110 transition text-sm font-bold"
           >
             Orçamento
           </a>
@@ -229,24 +229,29 @@ function Hero() {
             Operadores certificados. Atendimento ágil. Orçamento em 24h.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
-            <a
-              href={WA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-lg px-7 py-4 hover:brightness-110 transition shadow-[0_0_0_4px_rgba(245,168,0,0.15)]"
-            >
-              <WhatsIcon className="h-5 w-5" />
-              Solicitar Orçamento Agora
-            </a>
+            <div className="flex flex-col items-center sm:items-start">
+              <a
+                href={WA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-lg px-7 py-4 hover:brightness-110 transition shadow-[0_0_0_4px_rgba(245,168,0,0.15)] w-full sm:w-auto"
+              >
+                <WhatsIcon className="h-5 w-5" />
+                Solicitar orçamento agora
+              </a>
+              <p className="mt-2.5 text-xs text-white/60 font-sans tracking-wide sm:pl-1">
+                Resposta em até 24 horas • Sem compromisso
+              </p>
+            </div>
             <a
               href={TEL_URL}
-              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-6 py-4 hover:bg-white hover:text-black transition"
+              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-6 py-4 hover:bg-white hover:text-black transition h-[60px]"
             >
               <PhoneIcon className="h-5 w-5" />
               Ligar Agora
             </a>
           </div>
-          <p className="mt-4 text-xs text-white/70">
+          <p className="mt-5 text-xs text-white/70">
             Braço operacional da Nader Engenharia · Equipamentos revisados · Operadores certificados
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
@@ -290,6 +295,16 @@ function TrustBar() {
   );
 }
 
+function ImagePlaceholder({ label }: { label: string }) {
+  return (
+    <div className="w-full h-full bg-[#121212] flex flex-col items-center justify-center text-center p-6 min-h-[220px] border border-white/5 select-none aspect-[4/3]">
+      <span className="text-brand text-xs uppercase tracking-[0.2em] font-display font-medium mb-1.5 opacity-80">Nader Engenharia</span>
+      <span className="text-white text-base font-display uppercase tracking-wide font-bold max-w-[200px]">{label}</span>
+      <span className="text-white/40 text-[10px] uppercase tracking-widest mt-4 py-1 px-2.5 bg-white/5 rounded-full border border-white/5">Foto em breve</span>
+    </div>
+  );
+}
+
 function Equipamentos() {
   return (
     <section id="equipamentos" className="py-20 bg-white">
@@ -322,12 +337,7 @@ function Equipamentos() {
               className="group bg-black text-white border border-black overflow-hidden flex flex-col"
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#1c1c1c]">
-                <img
-                  src={e.img}
-                  alt={e.nome}
-                  loading="lazy"
-                  className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
-                />
+                <ImagePlaceholder label={e.nome} />
               </div>
               <div className="p-5 flex-1 flex flex-col">
                 <h4 className="font-display text-xl text-white">{e.nome}</h4>
@@ -336,7 +346,7 @@ function Equipamentos() {
                   href={waLink(e.nome)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition"
+                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition w-full"
                 >
                   Solicitar
                   <ArrowIcon className="h-4 w-4" />
@@ -356,14 +366,7 @@ function Equipamentos() {
               className="group border border-black/10 bg-white overflow-hidden flex flex-col hover:border-brand transition"
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#f2f2f2]">
-                <img
-                  src={e.img}
-                  alt={e.nome}
-                  loading="lazy"
-                  width={1024}
-                  height={1024}
-                  className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
-                />
+                <ImagePlaceholder label={e.nome} />
               </div>
               <div className="p-5 flex-1 flex flex-col">
                 <h4 className="font-display text-lg text-ink">{e.nome}</h4>
@@ -372,13 +375,84 @@ function Equipamentos() {
                   href={waLink(e.nome)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-2 bg-black text-white hover:bg-brand hover:text-black font-display uppercase text-xs tracking-wide px-3 py-2.5 transition"
+                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black hover:brightness-110 font-display uppercase text-xs tracking-wider px-3 py-2.5 transition w-full"
                 >
                   Solicitar
                   <ArrowIcon className="h-3.5 w-3.5" />
                 </a>
               </div>
             </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ComoFunciona() {
+  const passos = [
+    {
+      num: "01",
+      titulo: "Entre em contato",
+      desc: "Nos diga qual equipamento precisa e a data da obra.",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-10 h-10 text-brand">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      )
+    },
+    {
+      num: "02",
+      titulo: "Receba o orçamento",
+      desc: "Retornamos em até 24 horas com valores e disponibilidade.",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-10 h-10 text-brand">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+      )
+    },
+    {
+      num: "03",
+      titulo: "Equipamento na obra",
+      desc: "Entregamos com operador certificado, no prazo combinado.",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-10 h-10 text-brand">
+          <rect x="1" y="3" width="15" height="13" />
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+          <circle cx="5.5" cy="18.5" r="2.5" />
+          <circle cx="18.5" cy="18.5" r="2.5" />
+        </svg>
+      )
+    }
+  ];
+
+  return (
+    <section id="como-funciona" className="py-20 lg:py-24 bg-[#f9f9f9] border-y border-black/5">
+      <div className="mx-auto max-w-7xl px-4">
+        <SectionHead
+          eyebrow="Processo Simples"
+          title="Como Funciona"
+          desc="Locação sem burocracia do contato inicial até a entrega final na sua obra."
+        />
+        
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10">
+          {passos.map((p) => (
+            <div key={p.num} className="relative flex flex-col items-center md:items-start text-center md:text-left bg-white p-8 rounded-xl border border-black/5 shadow-sm hover:shadow-md transition">
+              {/* Número Indicador */}
+              <span className="absolute top-4 right-6 font-display text-4xl font-extrabold text-black/5">{p.num}</span>
+              
+              {/* Ícone */}
+              <div className="mb-6 p-4 bg-black rounded-lg inline-block">
+                {p.icon}
+              </div>
+              
+              {/* Conteúdo */}
+              <h3 className="font-display text-2xl uppercase mb-3 text-ink">{p.titulo}</h3>
+              <p className="text-ink-soft/85 text-sm sm:text-base leading-relaxed">{p.desc}</p>
+            </div>
           ))}
         </div>
       </div>
@@ -462,7 +536,7 @@ function Cidades() {
 }
 
 function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <section className="py-20 bg-[#f5f5f5]">
       <div className="mx-auto max-w-4xl px-4">
@@ -538,6 +612,114 @@ function FinalCTA() {
   );
 }
 
+function FormOrcamento() {
+  const [nome, setNome] = useState("");
+  const [whats, setWhats] = useState("");
+  const [equipamento, setEquipamento] = useState("Retroescavadeira");
+  const [dataObra, setDataObra] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!nome || !whats) {
+      alert("Por favor, preencha seu Nome e Telefone/WhatsApp!");
+      return;
+    }
+    alert(
+      `Olá, ${nome}! Sua solicitação de orçamento para ${equipamento} foi simulada com sucesso.\n\nRetornaremos o contato em breve no telefone: ${whats}.`
+    );
+    // Limpar campos
+    setNome("");
+    setWhats("");
+    setDataObra("");
+  };
+
+  return (
+    <section id="solicitar-orcamento" className="py-20 lg:py-24 bg-white">
+      <div className="mx-auto max-w-3xl px-4">
+        <div className="bg-[#0a0a0a] text-white p-8 sm:p-12 rounded-2xl shadow-xl relative overflow-hidden border border-white/5">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-32 h-32 bg-brand/10 rounded-full blur-3xl" />
+          
+          <div className="relative text-center mb-10">
+            <span className="text-brand text-xs uppercase tracking-[0.2em] font-display font-semibold">Orçamento Grátis</span>
+            <h2 className="text-3xl sm:text-4xl font-display uppercase mt-2">Solicitar Orçamento Rápido</h2>
+            <p className="text-white/60 text-sm mt-2 font-sans">Retornamos o contato em até 24 horas com os valores e disponibilidade.</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="relative space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="flex flex-col">
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Seu Nome *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Digite seu nome completo"
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
+                />
+              </div>
+              <div className="flex flex-col">
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Telefone / WhatsApp *</label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="(15) 99999-9999"
+                  value={whats}
+                  onChange={(e) => setWhats(e.target.value)}
+                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="flex flex-col">
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Qual equipamento precisa?</label>
+                <div className="relative">
+                  <select
+                    value={equipamento}
+                    onChange={(e) => setEquipamento(e.target.value)}
+                    className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans appearance-none cursor-pointer"
+                  >
+                    <option value="Retroescavadeira">Retroescavadeira</option>
+                    <option value="Caminhão Munck">Caminhão Munck</option>
+                    <option value="Basculante">Caminhão Basculante</option>
+                    <option value="Outro">Outro Equipamento</option>
+                  </select>
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white/40">
+                    <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                      <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Data prevista da obra</label>
+                <input
+                  type="text"
+                  placeholder="Ex: DD/MM/AAAA ou Imediato"
+                  value={dataObra}
+                  onChange={(e) => setDataObra(e.target.value)}
+                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
+                />
+              </div>
+            </div>
+
+            <div className="pt-4">
+              <button
+                type="submit"
+                className="w-full bg-brand text-black font-display font-bold uppercase tracking-wider text-base py-4 px-6 rounded-lg hover:brightness-110 active:scale-[0.99] transition shadow-[0_4px_14px_rgba(245,168,0,0.2)] cursor-pointer"
+              >
+                Enviar solicitação
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0a0a0a] text-white/80 border-t border-white/10">
@@ -562,13 +744,20 @@ function Footer() {
         </div>
         <div>
           <h3 className="font-display text-white text-base mb-3">Contato</h3>
-          <div className="flex flex-col gap-2 text-sm text-white/80">
+          <div className="flex flex-col gap-2.5 text-sm text-white/80">
             <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="hover:text-brand inline-flex items-center gap-2">
-              <WhatsIcon className="h-4 w-4" /> WhatsApp {PHONE_DISPLAY}
+              <WhatsIcon className="h-4 w-4" /> WhatsApp // WHATSAPP
             </a>
-            <a href={TEL_URL} className="hover:text-brand inline-flex items-center gap-2">
-              <PhoneIcon className="h-4 w-4" /> Telefone {PHONE_DISPLAY}
-            </a>
+            <div className="inline-flex items-center gap-2 text-white/80">
+              <PhoneIcon className="h-4 w-4 text-brand" /> Telefone // TELEFONE
+            </div>
+            <div className="inline-flex items-center gap-2 text-white/80">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-4 w-4 text-brand">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>E-mail // EMAIL</span>
+            </div>
             <span className="inline-flex items-center gap-2">
               <PinIcon className="h-4 w-4 text-brand" /> Sorocaba — SP
             </span>
@@ -576,23 +765,50 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-white/70">
-        © {new Date().getFullYear()} Nader Engenharia — Todos os direitos reservados.
+        © 2026 Nader Engenharia — Todos os direitos reservados.
       </div>
     </footer>
   );
 }
 
 function FloatingWhats() {
+  // NUMERO_WHATSAPP: Substitua pelo número do WhatsApp no formato DDI + DDD + número (ex: "5515999999999")
+  const NUMERO_WHATSAPP = ""; 
+  
+  const mensagem = "Olá, vim pelo site e gostaria de um orçamento para locação de equipamento.";
+  const waUrl = NUMERO_WHATSAPP 
+    ? `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`
+    : `https://wa.me/5515999999999?text=${encodeURIComponent(mensagem)}`; // Placeholder temporário
+
   return (
     <a
-      href={WA_URL}
+      href={waUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Falar no WhatsApp"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-      className="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white min-h-[56px] min-w-[56px] h-14 w-14 sm:h-16 sm:w-16 rounded-full shadow-[0_10px_30px_-5px_rgba(0,0,0,0.5)] ring-2 ring-white/30 flex items-center justify-center hover:scale-110 active:scale-95 transition"
+      aria-label="Chamar no WhatsApp"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group cursor-pointer select-none transition-all duration-300 active:scale-95"
     >
-      <WhatsIcon className="h-7 w-7 sm:h-8 sm:w-8" />
+      {/* Tooltip elegante à esquerda (visível em desktop no hover) */}
+      <div className="hidden md:flex items-center bg-white text-neutral-800 font-bold text-sm px-4 py-2.5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.15)] border border-zinc-100 opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none relative">
+        <span>Falar com Atendente</span>
+        <div className="absolute top-1/2 right-[-5px] -translate-y-1/2 w-2.5 h-2.5 bg-white border-t border-r border-zinc-100 rotate-45"></div>
+      </div>
+
+      {/* Botão FAB Redondo Pulsante */}
+      <div className="relative flex items-center justify-center w-16 h-16 rounded-full text-white shadow-[0_12px_30px_-5px_rgba(37,211,102,0.5)] hover:shadow-[0_16px_40px_-2px_rgba(37,211,102,0.7)] transition-all duration-300 group-hover:scale-110 bg-[#25D366] bg-gradient-to-br from-[#2bf074] via-[#25d366] to-[#128c7e]">
+        <WhatsIcon className="w-8 h-8 fill-current drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]" />
+        
+        {/* Indicador Online pulsante */}
+        <div className="absolute top-1 right-1 flex h-4 w-4">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-4 w-4 bg-white border-4 border-[#25D366] shadow-sm"></span>
+        </div>
+      </div>
+
+      {/* Legenda mobile */}
+      <span className="md:hidden absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-[#25D366] text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-md whitespace-nowrap border border-[#128C7E]/20 scale-105">
+        WhatsApp
+      </span>
     </a>
   );
 }
