@@ -154,7 +154,6 @@ export default function App() {
       <FormOrcamento />
       <ComoFunciona />
       <Diferenciais />
-      <Depoimentos />
       <Cidades />
       <FAQ />
       <FinalCTA />
@@ -546,86 +545,6 @@ function Diferenciais() {
               <p className="mt-2 text-white/75 text-sm leading-relaxed">{d.desc}</p>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const depoimentos = [
-  {
-    nome: "Carlos Silva",
-    cidade: "Sorocaba - SP",
-    texto: "Depoimento em breve...",
-  },
-  {
-    nome: "Mariana Costa",
-    cidade: "Votorantim - SP",
-    texto: "Depoimento em breve...",
-  },
-  {
-    nome: "Ricardo Santos",
-    cidade: "Itu - SP",
-    texto: "Depoimento em breve...",
-  },
-];
-
-function Depoimentos() {
-  return (
-    <section id="depoimentos" className="py-20 bg-[#f9f9f9] border-y border-black/5">
-      <div className="mx-auto max-w-7xl px-4">
-        <SectionHead
-          eyebrow="Depoimentos"
-          title="O que dizem nossos clientes"
-          desc="Veja a opinião de quem já alugou equipamentos conosco para suas obras."
-        />
-
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {depoimentos.map((d, i) => {
-            const inicial = d.nome.charAt(0);
-            return (
-              <div
-                key={i}
-                className="bg-white p-8 rounded-xl border border-black/5 shadow-sm hover:shadow-md transition flex flex-col justify-between"
-              >
-                <div>
-                  {/* Estrelas */}
-                  <div className="flex gap-1 text-[#f5a800] mb-4">
-                    {[...Array(5)].map((_, index) => (
-                      <svg
-                        key={index}
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="w-5 h-5"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.338 21.24c-1.001.608-2.237-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    ))}
-                  </div>
-                  {/* Texto */}
-                  <p className="text-ink-soft/85 text-sm sm:text-base italic leading-relaxed mb-6">
-                    "{d.texto}"
-                  </p>
-                </div>
-                {/* Info Cliente */}
-                <div className="flex items-center gap-4">
-                  {/* Avatar */}
-                  <div className="w-12 h-12 rounded-full bg-brand text-black font-display font-bold text-lg flex items-center justify-center shrink-0">
-                    {inicial}
-                  </div>
-                  <div>
-                    <h4 className="font-display text-base text-ink font-bold leading-none">{d.nome}</h4>
-                    <span className="text-xs text-ink-soft/60 mt-1 block">{d.cidade}</span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>
