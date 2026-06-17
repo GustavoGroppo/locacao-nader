@@ -1,31 +1,31 @@
 import { useState } from "react";
 import logo from "@/assets/logo.png";
-import heroImg from "@/assets/retroescavadeira.png";
-import retroImg from "@/assets/retroescavadeira.jpg";
-import munckImg from "@/assets/munck.jpg";
-import picaoDemImg from "@/assets/picao-demolidor.jpg";
-import basculanteImg from "@/assets/basculante.png";
+import heroImg from "@/assets/retroescavadeira-aluguel-construcao.png";
+import retroImg from "@/assets/retroescavadeira-para-locar.png";
+import munckImg from "@/assets/caminhao-munck.png";
+import picaoDemImg from "@/assets/retroescavadeira-com-picao.png";
+import basculanteImg from "@/assets/caminhao-basculante-locacao-sorocaba.png";
 import equipImg from "@/assets/equipamentos.jpg";
-import betoneiraImg from "@/assets/betoneira.jpg";
-import rompedorImg from "@/assets/rompedor.jpg";
-import serraImg from "@/assets/serra-clipper.jpg";
-import andaimeImg from "@/assets/andaime.jpg";
-import escoramentoImg from "@/assets/escoramento.jpg";
-import outrosImg from "@/assets/outros-equipamentos.jpg";
+import betoneiraImg from "@/assets/betoneira-aluguel.webp";
+import rompedorImg from "@/assets/rompedores-para-alugar.webp";
+import serraImg from "@/assets/serra-clipper-aluguel.jpg";
+import andaimeImg from "@/assets/andaime-para-locacao.jpg";
+import escoramentoImg from "@/assets/escoramentos-para-locar.png";
+import outrosImg from "@/assets/geral-locacao.jpg";
 
 // TODO: substituir pelo telefone real da Nader Engenharia
 const PHONE = "5515999999999";
 const PHONE_DISPLAY = "(15) 99999-9999";
 const WA_MSG = encodeURIComponent(
-  "Olá, gostaria de um orçamento para locação de equipamentos.",
+  "Olá! Acessei o site da Nader Engenharia e gostaria de tirar algumas dúvidas sobre a locação de equipamentos para construção civil.",
 );
 const WA_URL = `https://wa.me/${PHONE}?text=${WA_MSG}`;
 const TEL_URL = `tel:+${PHONE}`;
 
 function waLink(equip?: string) {
   const msg = equip
-    ? `Olá, gostaria de um orçamento para locação de: ${equip}.`
-    : "Olá, gostaria de um orçamento para locação de equipamentos.";
+    ? `Olá! Acessei o site da Nader Engenharia e gostaria de solicitar um orçamento para a locação de: *${equip}*. Vocês teriam disponibilidade para a minha região?`
+    : "Olá! Acessei o site da Nader Engenharia e gostaria de tirar algumas dúvidas sobre a locação de equipamentos para construção civil.";
   return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -146,7 +146,7 @@ const faqs = [
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-ink font-sans antialiased">
+    <div className="min-h-screen bg-white text-ink font-sans antialiased pb-20 sm:pb-0">
       <Header />
       <Hero />
       <TrustBar />
@@ -159,6 +159,7 @@ export default function App() {
       <FormOrcamento />
       <Footer />
       <FloatingWhats />
+      <MobileBottomBar />
     </div>
   );
 }
@@ -336,8 +337,17 @@ function Equipamentos() {
               key={e.nome}
               className="group bg-black text-white border border-black overflow-hidden flex flex-col"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[#1c1c1c]">
-                <ImagePlaceholder label={e.nome} />
+              <div className="aspect-[4/3] overflow-hidden bg-[#1c1c1c] flex items-center justify-center">
+                {e.img ? (
+                  <img
+                    src={e.img}
+                    alt={e.nome}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <ImagePlaceholder label={e.nome} />
+                )}
               </div>
               <div className="p-5 flex-1 flex flex-col">
                 <h4 className="font-display text-xl text-white">{e.nome}</h4>
@@ -360,29 +370,43 @@ function Equipamentos() {
           Equipamentos Pequenos
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {pequenos.map((e) => (
-            <article
-              key={e.nome}
-              className="group bg-black text-white border border-black overflow-hidden flex flex-col"
-            >
-              <div className="aspect-[4/3] overflow-hidden bg-[#1c1c1c]">
-                <ImagePlaceholder label={e.nome} />
-              </div>
-              <div className="p-5 flex-1 flex flex-col">
-                <h4 className="font-display text-xl text-white">{e.nome}</h4>
-                <p className="mt-1 text-sm text-white/75 flex-1">{e.desc}</p>
-                <a
-                  href={waLink(e.nome)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition w-full"
-                >
-                  Solicitar
-                  <ArrowIcon className="h-4 w-4" />
-                </a>
-              </div>
-            </article>
-          ))}
+          {pequenos.map((e) => {
+            const isEscoramento = e.nome === "Escoramentos";
+            return (
+              <article
+                key={e.nome}
+                className="group bg-white text-ink border border-neutral-200/80 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div className={`aspect-[4/3] overflow-hidden bg-white flex items-center justify-center border-b border-neutral-100 ${isEscoramento ? "p-0" : "p-4"}`}>
+                  {e.img ? (
+                    <img
+                      src={e.img}
+                      alt={e.nome}
+                      loading="lazy"
+                      className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                        isEscoramento ? "object-cover" : "object-contain"
+                      }`}
+                    />
+                  ) : (
+                    <ImagePlaceholder label={e.nome} />
+                  )}
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <h4 className="font-display text-xl text-ink font-bold">{e.nome}</h4>
+                  <p className="mt-1 text-sm text-ink-soft/85 flex-1">{e.desc}</p>
+                  <a
+                    href={waLink(e.nome)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition w-full"
+                  >
+                    Solicitar
+                    <ArrowIcon className="h-4 w-4" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -786,7 +810,7 @@ function FloatingWhats() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chamar no WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group cursor-pointer select-none transition-all duration-300 active:scale-95"
+      className="fixed bottom-6 right-6 z-50 hidden sm:flex items-center gap-3 group cursor-pointer select-none transition-all duration-300 active:scale-95"
     >
       {/* Tooltip elegante à esquerda (visível em desktop no hover) */}
       <div className="hidden md:flex items-center bg-white text-neutral-800 font-bold text-sm px-4 py-2.5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.15)] border border-zinc-100 opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none relative">
@@ -810,6 +834,29 @@ function FloatingWhats() {
         WhatsApp
       </span>
     </a>
+  );
+}
+
+function MobileBottomBar() {
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0af2] backdrop-blur-md border-t border-white/10 p-3 flex gap-3 sm:hidden shadow-[0_-8px_30px_rgba(0,0,0,0.5)]">
+      <a
+        href={TEL_URL}
+        className="flex-1 flex items-center justify-center gap-2 bg-[#1c1c1c] text-white border border-white/15 font-display uppercase tracking-wider text-xs py-3.5 font-bold rounded-lg active:scale-95 transition-transform"
+      >
+        <PhoneIcon className="h-4.5 w-4.5 text-brand shrink-0" />
+        Ligar Agora
+      </a>
+      <a
+        href={WA_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex-1 flex items-center justify-center gap-2 bg-[#25D366] text-black font-display uppercase tracking-wider text-xs py-3.5 font-bold rounded-lg active:scale-95 transition-transform"
+      >
+        <WhatsIcon className="h-4.5 w-4.5 shrink-0" />
+        WhatsApp
+      </a>
+    </div>
   );
 }
 
