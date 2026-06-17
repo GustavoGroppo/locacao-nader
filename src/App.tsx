@@ -1,17 +1,17 @@
-import { useState } from "react";
-import logo from "@/assets/logo.png";
-import heroImg from "@/assets/retroescavadeira-aluguel-construcao.png";
-import retroImg from "@/assets/retroescavadeira-para-locar.png";
-import munckImg from "@/assets/caminhao-munck.png";
-import picaoDemImg from "@/assets/retroescavadeira-com-picao.png";
-import basculanteImg from "@/assets/caminhao-basculante-locacao-sorocaba.png";
-import equipImg from "@/assets/equipamentos.jpg";
+import { useState, useEffect } from "react";
+import logo from "@/assets/logo.webp";
+import heroImg from "@/assets/retroescavadeira-aluguel-construcao.webp";
+import retroImg from "@/assets/retroescavadeira-para-locar.webp";
+import munckImg from "@/assets/caminhao-munck.webp";
+import picaoDemImg from "@/assets/retroescavadeira-com-picao.webp";
+import basculanteImg from "@/assets/caminhao-basculante-locacao-sorocaba.webp";
+import equipImg from "@/assets/equipamentos.webp";
 import betoneiraImg from "@/assets/betoneira-aluguel.webp";
 import rompedorImg from "@/assets/rompedores-para-alugar.webp";
-import serraImg from "@/assets/serra-clipper-aluguel.jpg";
-import andaimeImg from "@/assets/andaime-para-locacao.jpg";
-import escoramentoImg from "@/assets/escoramentos-para-locar.png";
-import outrosImg from "@/assets/geral-locacao.jpg";
+import serraImg from "@/assets/serra-clipper-aluguel.webp";
+import andaimeImg from "@/assets/andaime-para-locacao.webp";
+import escoramentoImg from "@/assets/escoramentos-para-locar.webp";
+import outrosImg from "@/assets/geral-locacao.webp";
 
 // TODO: substituir pelo telefone real da Nader Engenharia
 const PHONE = "5515999999999";
@@ -151,12 +151,13 @@ export default function App() {
       <Hero />
       <TrustBar />
       <Equipamentos />
+      <FormOrcamento />
       <ComoFunciona />
       <Diferenciais />
+      <Depoimentos />
       <Cidades />
       <FAQ />
       <FinalCTA />
-      <FormOrcamento />
       <Footer />
       <FloatingWhats />
       <MobileBottomBar />
@@ -172,6 +173,8 @@ function Header() {
           <img
             src={logo}
             alt="Nader Engenharia"
+            width={60}
+            height={40}
             className="h-10 w-auto invert"
           />
           <span className="flex flex-col leading-none">
@@ -209,6 +212,8 @@ function Hero() {
         <img
           src={heroImg}
           alt="Retroescavadeira amarela operando em obra de construção civil em Sorocaba"
+          width={1200}
+          height={760}
           className="h-full w-full object-cover opacity-80"
         />
         {/* Vertical wash to seat the hero into the page */}
@@ -259,6 +264,22 @@ function Hero() {
             <Badge>Equipamentos revisados</Badge>
             <Badge>Operadores certificados</Badge>
             <Badge>Atendimento 24h</Badge>
+          </div>
+          
+          {/* Métricas de Credibilidade */}
+          <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-3 gap-2 sm:gap-6">
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-display font-black text-brand">10+ Anos</span>
+              <span className="text-[10px] sm:text-xs text-white/70 uppercase font-display tracking-wider mt-1">De experiência</span>
+            </div>
+            <div className="border-l border-white/15 pl-3 sm:pl-6 flex flex-col">
+              <span className="text-2xl sm:text-3xl font-display font-black text-brand">Própria</span>
+              <span className="text-[10px] sm:text-xs text-white/70 uppercase font-display tracking-wider mt-1">Frota completa</span>
+            </div>
+            <div className="border-l border-white/15 pl-3 sm:pl-6 flex flex-col">
+              <span className="text-2xl sm:text-3xl font-display font-black text-brand">+10</span>
+              <span className="text-[10px] sm:text-xs text-white/70 uppercase font-display tracking-wider mt-1">Cidades atendidas</span>
+            </div>
           </div>
         </div>
       </div>
@@ -343,6 +364,8 @@ function Equipamentos() {
                     src={e.img}
                     alt={e.nome}
                     loading="lazy"
+                    width={400}
+                    height={300}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
@@ -351,7 +374,10 @@ function Equipamentos() {
               </div>
               <div className="p-5 flex-1 flex flex-col">
                 <h4 className="font-display text-xl text-white">{e.nome}</h4>
-                <p className="mt-1 text-sm text-white/75 flex-1">{e.desc}</p>
+                <span className="inline-block bg-brand/10 text-brand border border-brand/20 text-[10px] px-2 py-0.5 rounded-full mt-1.5 font-sans font-semibold w-fit uppercase tracking-wider">
+                  Consulte o valor
+                </span>
+                <p className="mt-2.5 text-sm text-white/75 flex-1">{e.desc}</p>
                 <a
                   href={waLink(e.nome)}
                   target="_blank"
@@ -383,6 +409,8 @@ function Equipamentos() {
                       src={e.img}
                       alt={e.nome}
                       loading="lazy"
+                      width={400}
+                      height={300}
                       className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
                         isEscoramento ? "object-cover" : "object-contain"
                       }`}
@@ -393,7 +421,10 @@ function Equipamentos() {
                 </div>
                 <div className="p-5 flex-1 flex flex-col">
                   <h4 className="font-display text-xl text-ink font-bold">{e.nome}</h4>
-                  <p className="mt-1 text-sm text-ink-soft/85 flex-1">{e.desc}</p>
+                  <span className="inline-block bg-brand/10 text-brand border border-brand/20 text-[10px] px-2 py-0.5 rounded-full mt-1.5 font-sans font-semibold w-fit uppercase tracking-wider">
+                    Consulte o valor
+                  </span>
+                  <p className="mt-2.5 text-sm text-ink-soft/85 flex-1">{e.desc}</p>
                   <a
                     href={waLink(e.nome)}
                     target="_blank"
@@ -521,6 +552,86 @@ function Diferenciais() {
   );
 }
 
+const depoimentos = [
+  {
+    nome: "Carlos Silva",
+    cidade: "Sorocaba - SP",
+    texto: "Alugamos a retroescavadeira para terraplanagem da nossa obra e fomos muito bem atendidos. O operador era experiente e o cronograma foi seguido à risca.",
+  },
+  {
+    nome: "Mariana Costa",
+    cidade: "Votorantim - SP",
+    texto: "Excelente atendimento! O caminhão munck chegou no horário combinado e a equipe técnica foi muito atenciosa. Recomendo para qualquer obra na região.",
+  },
+  {
+    nome: "Ricardo Santos",
+    cidade: "Itu - SP",
+    texto: "Locação de betoneiras e andaimes rápida e sem burocracia. Os equipamentos estavam novos e em ótimo estado de conservação. Com certeza faremos novos negócios.",
+  },
+];
+
+function Depoimentos() {
+  return (
+    <section id="depoimentos" className="py-20 bg-[#f9f9f9] border-y border-black/5">
+      <div className="mx-auto max-w-7xl px-4">
+        <SectionHead
+          eyebrow="Depoimentos"
+          title="O que dizem nossos clientes"
+          desc="Veja a opinião de quem já alugou equipamentos conosco para suas obras."
+        />
+
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {depoimentos.map((d, i) => {
+            const inicial = d.nome.charAt(0);
+            return (
+              <div
+                key={i}
+                className="bg-white p-8 rounded-xl border border-black/5 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  {/* Estrelas */}
+                  <div className="flex gap-1 text-[#f5a800] mb-4">
+                    {[...Array(5)].map((_, index) => (
+                      <svg
+                        key={index}
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="w-5 h-5"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.338 21.24c-1.001.608-2.237-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+                  {/* Texto */}
+                  <p className="text-ink-soft/85 text-sm sm:text-base italic leading-relaxed mb-6">
+                    "{d.texto}"
+                  </p>
+                </div>
+                {/* Info Cliente */}
+                <div className="flex items-center gap-4">
+                  {/* Avatar */}
+                  <div className="w-12 h-12 rounded-full bg-brand text-black font-display font-bold text-lg flex items-center justify-center shrink-0">
+                    {inicial}
+                  </div>
+                  <div>
+                    <h4 className="font-display text-base text-ink font-bold leading-none">{d.nome}</h4>
+                    <span className="text-xs text-ink-soft/60 mt-1 block">{d.cidade}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Cidades() {
   return (
     <section className="py-20 bg-white">
@@ -639,48 +750,63 @@ function FinalCTA() {
 function FormOrcamento() {
   const [nome, setNome] = useState("");
   const [whats, setWhats] = useState("");
-  const [equipamento, setEquipamento] = useState("Retroescavadeira");
-  const [dataObra, setDataObra] = useState("");
+  const [cidade, setCidade] = useState("");
+  const [equipamento, setEquipamento] = useState("Caminhão Munck");
+  const [periodo, setPeriodo] = useState("Diária");
+  const [mensagem, setMensagem] = useState("");
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value.replace(/\D/g, "");
+    if (value.length > 11) value = value.slice(0, 11);
+    
+    if (value.length > 6) {
+      value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
+    } else if (value.length > 2) {
+      value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
+    } else if (value.length > 0) {
+      value = `(${value}`;
+    }
+    setWhats(value);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!nome || !whats) {
-      alert("Por favor, preencha seu Nome e Telefone/WhatsApp!");
+    if (!nome || !whats || !cidade) {
+      alert("Por favor, preencha todos os campos obrigatórios (*).");
       return;
     }
-    alert(
-      `Olá, ${nome}! Sua solicitação de orçamento para ${equipamento} foi simulada com sucesso.\n\nRetornaremos o contato em breve no telefone: ${whats}.`
-    );
-    // Limpar campos
-    setNome("");
-    setWhats("");
-    setDataObra("");
+    
+    const obs = mensagem.trim() ? mensagem : "Nenhuma";
+    const formattedMsg = `Olá! Gostaria de um orçamento. Nome: ${nome} | Cidade: ${cidade} | Equipamento: ${equipamento} | Período: ${periodo} | Obs: ${obs}`;
+    const waUrl = `https://wa.me/${PHONE}?text=${encodeURIComponent(formattedMsg)}`;
+    
+    window.open(waUrl, "_blank");
   };
 
   return (
-    <section id="solicitar-orcamento" className="py-20 lg:py-24 bg-white">
+    <section id="solicite-seu-orcamento" className="py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-3xl px-4">
         <div className="bg-[#0a0a0a] text-white p-8 sm:p-12 rounded-2xl shadow-xl relative overflow-hidden border border-white/5">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-32 h-32 bg-brand/10 rounded-full blur-3xl" />
           
           <div className="relative text-center mb-10">
-            <span className="text-brand text-xs uppercase tracking-[0.2em] font-display font-semibold">Orçamento Grátis</span>
-            <h2 className="text-3xl sm:text-4xl font-display uppercase mt-2">Solicitar Orçamento Rápido</h2>
-            <p className="text-white/60 text-sm mt-2 font-sans">Retornamos o contato em até 24 horas com os valores e disponibilidade.</p>
+            <span className="text-brand text-xs uppercase tracking-[0.2em] font-display font-semibold">Orçamento Rápido</span>
+            <h2 className="text-3xl sm:text-4xl font-display uppercase mt-2">Solicite seu Orçamento</h2>
+            <p className="text-white/60 text-sm mt-2 font-sans">Preencha os dados abaixo e envie a solicitação diretamente no nosso WhatsApp.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="relative space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Seu Nome *</label>
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Nome Completo *</label>
                 <input
                   type="text"
                   required
-                  placeholder="Digite seu nome completo"
+                  placeholder="Seu nome completo"
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
-                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
+                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
                 />
               </div>
               <div className="flex flex-col">
@@ -690,24 +816,41 @@ function FormOrcamento() {
                   required
                   placeholder="(15) 99999-9999"
                   value={whats}
-                  onChange={(e) => setWhats(e.target.value)}
-                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
+                  onChange={handlePhoneChange}
+                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Qual equipamento precisa?</label>
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Cidade *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Ex: Sorocaba - SP"
+                  value={cidade}
+                  onChange={(e) => setCidade(e.target.value)}
+                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
+                />
+              </div>
+              <div className="flex flex-col">
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Equipamento desejado</label>
                 <div className="relative">
                   <select
                     value={equipamento}
                     onChange={(e) => setEquipamento(e.target.value)}
-                    className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans appearance-none cursor-pointer"
+                    className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans appearance-none cursor-pointer"
                   >
-                    <option value="Retroescavadeira">Retroescavadeira</option>
                     <option value="Caminhão Munck">Caminhão Munck</option>
-                    <option value="Basculante">Caminhão Basculante</option>
+                    <option value="Retroescavadeira">Retroescavadeira</option>
+                    <option value="Retroescavadeira com Picão">Retroescavadeira com Picão</option>
+                    <option value="Caminhão Basculante">Caminhão Basculante</option>
+                    <option value="Betoneiras">Betoneiras</option>
+                    <option value="Rompedores">Rompedores</option>
+                    <option value="Serra Clipper">Serra Clipper</option>
+                    <option value="Andaimes">Andaimes</option>
+                    <option value="Escoramentos">Escoramentos</option>
                     <option value="Outro">Outro Equipamento</option>
                   </select>
                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white/40">
@@ -717,14 +860,37 @@ function FormOrcamento() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Data prevista da obra</label>
-                <input
-                  type="text"
-                  placeholder="Ex: DD/MM/AAAA ou Imediato"
-                  value={dataObra}
-                  onChange={(e) => setDataObra(e.target.value)}
-                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Período estimado</label>
+                <div className="relative">
+                  <select
+                    value={periodo}
+                    onChange={(e) => setPeriodo(e.target.value)}
+                    className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans appearance-none cursor-pointer"
+                  >
+                    <option value="Diária">Diária</option>
+                    <option value="Semanal">Semanal</option>
+                    <option value="Mensal">Mensal</option>
+                    <option value="A definir">A definir</option>
+                  </select>
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white/40">
+                    <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                      <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Mensagem / Observação (Opcional)</label>
+                <textarea
+                  placeholder="Detalhes sobre a obra, local da entrega ou dúvidas"
+                  value={mensagem}
+                  onChange={(e) => setMensagem(e.target.value)}
+                  rows={1}
+                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans resize-none h-[48px]"
                 />
               </div>
             </div>
@@ -734,7 +900,7 @@ function FormOrcamento() {
                 type="submit"
                 className="w-full bg-brand text-black font-display font-bold uppercase tracking-wider text-base py-4 px-6 rounded-lg hover:brightness-110 active:scale-[0.99] transition shadow-[0_4px_14px_rgba(245,168,0,0.2)] cursor-pointer"
               >
-                Enviar solicitação
+                Solicitar orçamento via WhatsApp
               </button>
             </div>
           </form>
@@ -750,7 +916,13 @@ function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 grid gap-8 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <img src={logo} alt="Nader Engenharia" className="h-10 w-auto invert" />
+            <img
+              src={logo}
+              alt="Nader Engenharia"
+              width={60}
+              height={40}
+              className="h-10 w-auto invert"
+            />
             <span className="font-display text-white text-lg">
               NADER <span className="text-brand">ENGENHARIA</span>
             </span>
@@ -761,6 +933,22 @@ function Footer() {
           <p className="mt-3 text-xs text-white/60">
             CNPJ: 10.633.547/0001-88
           </p>
+          
+          {/* Selos de Confiança */}
+          <div className="mt-6 flex flex-col gap-2 border-t border-white/5 pt-4">
+            <span className="inline-flex items-center gap-2 text-xs text-white/70">
+              <span className="h-1.5 w-1.5 bg-brand rounded-full shrink-0" />
+              Empresa com CNPJ ativo
+            </span>
+            <span className="inline-flex items-center gap-2 text-xs text-white/70">
+              <span className="h-1.5 w-1.5 bg-brand rounded-full shrink-0" />
+              Emitimos Nota Fiscal
+            </span>
+            <span className="inline-flex items-center gap-2 text-xs text-white/70">
+              <span className="h-1.5 w-1.5 bg-brand rounded-full shrink-0" />
+              Operadores com certificação NR-12
+            </span>
+          </div>
         </div>
         <div>
           <h3 className="font-display text-white text-base mb-3">Cidades atendidas</h3>
@@ -796,13 +984,29 @@ function Footer() {
 }
 
 function FloatingWhats() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.scrollY > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+    window.addEventListener("scroll", toggleVisibility);
+    return () => window.removeEventListener("scroll", toggleVisibility);
+  }, []);
+
   // NUMERO_WHATSAPP: Substitua pelo número do WhatsApp no formato DDI + DDD + número (ex: "5515999999999")
   const NUMERO_WHATSAPP = ""; 
   
-  const mensagem = "Olá, vim pelo site e gostaria de um orçamento para locação de equipamento.";
+  const mensagem = "Olá! Acessei o site da Nader Engenharia e gostaria de tirar algumas dúvidas.";
   const waUrl = NUMERO_WHATSAPP 
     ? `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`
     : `https://wa.me/5515999999999?text=${encodeURIComponent(mensagem)}`; // Placeholder temporário
+
+  if (!isVisible) return null;
 
   return (
     <a

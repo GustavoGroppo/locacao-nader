@@ -1,8 +1,8 @@
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
-
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+@source "../src";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -47,4 +47,12 @@
     letter-spacing: -0.01em;
     text-transform: uppercase;
   }
+}
+
+/* Ocultar completamente o badge do Lovable */
+[id*="lovable"], [class*="lovable"], lovable-badge, #lovable-badge, .lovable-badge {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
