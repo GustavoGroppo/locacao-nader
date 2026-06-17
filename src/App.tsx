@@ -556,17 +556,17 @@ const depoimentos = [
   {
     nome: "Carlos Silva",
     cidade: "Sorocaba - SP",
-    texto: "Alugamos a retroescavadeira para terraplanagem da nossa obra e fomos muito bem atendidos. O operador era experiente e o cronograma foi seguido à risca.",
+    texto: "Depoimento em breve...",
   },
   {
     nome: "Mariana Costa",
     cidade: "Votorantim - SP",
-    texto: "Excelente atendimento! O caminhão munck chegou no horário combinado e a equipe técnica foi muito atenciosa. Recomendo para qualquer obra na região.",
+    texto: "Depoimento em breve...",
   },
   {
     nome: "Ricardo Santos",
     cidade: "Itu - SP",
-    texto: "Locação de betoneiras e andaimes rápida e sem burocracia. Os equipamentos estavam novos e em ótimo estado de conservação. Com certeza faremos novos negócios.",
+    texto: "Depoimento em breve...",
   },
 ];
 
