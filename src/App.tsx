@@ -132,58 +132,61 @@ function Hero({
 
   return (
     <section className="relative bg-[#0a0a0a] text-white overflow-hidden border-b border-white/10">
-      {/* Metade Direita: 1 foto por vez alternando a cada 4s, sem nome e com degradê suave */}
-      <div className="relative aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[58%] overflow-hidden bg-[#0a0a0a]">
-        {HERO_SLIDES.map((slide, idx) => (
-          <img
-            key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            width={380}
-            height={285}
-            fetchPriority={idx === 0 ? "high" : "auto"}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
-              idx === slideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          />
-        ))}
+      <div className="relative mx-auto max-w-7xl">
+        {/* Metade Direita: 1 foto por vez alternando a cada 4s, sem nome e com degradê suave */}
+        <div className="relative aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%] overflow-hidden bg-[#0a0a0a]">
+          {HERO_SLIDES.map((slide, idx) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              width={900}
+              height={650}
+              fetchPriority={idx === 0 ? "high" : "auto"}
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
+                idx === slideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            />
+          ))}
 
-        {/* Degradê contínuo entre o texto (#0a0a0a) e a imagem */}
-        <div className="hidden lg:block absolute inset-y-0 left-0 w-48 xl:w-64 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent pointer-events-none z-10" />
-        <div className="lg:hidden absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/65 to-transparent pointer-events-none z-10" />
-      </div>
+          {/* Degradê contínuo entre o texto (#0a0a0a) e as bordas da imagem */}
+          <div className="hidden lg:block absolute inset-y-0 left-0 w-44 xl:w-56 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent pointer-events-none z-10" />
+          <div className="hidden lg:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0a0a0a] via-[#0a0a0a]/45 to-transparent pointer-events-none z-10" />
+          <div className="lg:hidden absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/65 to-transparent pointer-events-none z-10" />
+        </div>
 
-      {/* Conteúdo à esquerda */}
-      <div className="relative z-20 mx-auto max-w-6xl px-4 py-12 sm:py-16 lg:py-24 pointer-events-none">
-        <div className="max-w-lg lg:max-w-[46%] pointer-events-auto">
-          <p className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-brand font-semibold">
-            Alumínio, Sorocaba e Região
-          </p>
-          <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[50px] leading-[1.06] uppercase">
-            Locação de Equipamentos para <span className="text-brand">Construção Civil</span>
-          </h1>
-          <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed">
-            Caminhão Munck 8T (lança 17m e cesto aéreo), Retroescavadeira com concha/picão e
-            Caminhão Basculante 12m³ com operadores NR-12 e Nota Fiscal.
-          </p>
+        {/* Conteúdo à esquerda */}
+        <div className="relative z-20 mx-auto max-w-6xl px-4 py-12 sm:py-16 lg:py-24 pointer-events-none">
+          <div className="max-w-lg lg:max-w-[46%] pointer-events-auto">
+            <p className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-brand font-semibold">
+              Alumínio, Sorocaba e Região
+            </p>
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[50px] leading-[1.06] uppercase">
+              Locação de Equipamentos para <span className="text-brand">Construção Civil</span>
+            </h1>
+            <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed">
+              Caminhão Munck 8T (lança 17m e cesto aéreo), Retroescavadeira com concha/picão e
+              Caminhão Basculante 12m³ com operadores NR-12 e Nota Fiscal.
+            </p>
 
-          <div className="mt-7 flex flex-col sm:flex-row gap-3">
-            <button
-              type="button"
-              onClick={onRequestQuote}
-              className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm px-6 py-3.5 rounded-lg hover:brightness-110 transition font-bold cursor-pointer"
-            >
-              <MessageSquare className="h-4.5 w-4.5 shrink-0" />
-              Solicitar Orçamento
-            </button>
-            <button
-              type="button"
-              onClick={onRequestCall}
-              className="inline-flex items-center justify-center gap-2 border border-white/25 bg-black/50 backdrop-blur-sm text-white font-display uppercase tracking-wider text-sm px-6 py-3.5 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
-            >
-              <Phone className="h-4.5 w-4.5 shrink-0" />
-              Ligar Agora
-            </button>
+            <div className="mt-7 flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                onClick={onRequestQuote}
+                className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm px-6 py-3.5 rounded-lg hover:brightness-110 transition font-bold cursor-pointer"
+              >
+                <MessageSquare className="h-4.5 w-4.5 shrink-0" />
+                Solicitar Orçamento
+              </button>
+              <button
+                type="button"
+                onClick={onRequestCall}
+                className="inline-flex items-center justify-center gap-2 border border-white/25 bg-black/50 backdrop-blur-sm text-white font-display uppercase tracking-wider text-sm px-6 py-3.5 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
+              >
+                <Phone className="h-4.5 w-4.5 shrink-0" />
+                Ligar Agora
+              </button>
+            </div>
           </div>
         </div>
       </div>
