@@ -1,14 +1,42 @@
+import heroMunckImg from "@/assets/hero-munck-frota-real.webp";
+import heroRetroImg from "@/assets/hero-retroescavadeira-frota-real.webp";
+import heroBasculanteImg from "@/assets/hero-basculante-frota-real.webp";
+import heroMunckLatImg from "@/assets/hero-munck-lateral-frota-real.webp";
+
 import munckImg from "@/assets/caminhao-munck-locacao-sorocaba-frota-real.webp";
 import retroImg from "@/assets/retroescavadeira-locacao-sorocaba-frota-real.webp";
-import picaoImg from "@/assets/retroescavadeira-picao-demolidor-sorocaba.webp";
+import picaoImg from "@/assets/picao.webp";
 import basculanteImg from "@/assets/caminhao-basculante-locacao-sorocaba-frota-real.webp";
 
 import betoneiraImg from "@/assets/betoneira-aluguel.webp";
-import rompedorImg from "@/assets/rompedor-eletrico-locacao-sorocaba.webp";
-import serraImg from "@/assets/serra-clipper-corte-piso-sorocaba.webp";
+import rompedorImg from "@/assets/rompedores-para-alugar.webp";
+import serraImg from "@/assets/serra-clipper-aluguel.webp";
 import andaimeImg from "@/assets/andaime.webp";
 import escoramentoImg from "@/assets/escoramentos-para-locar.webp";
-import outrosImg from "@/assets/compactador-gerador-vibrador-locacao.webp";
+import outrosImg from "@/assets/geral-locacao.webp";
+
+export const HERO_SLIDES = [
+  {
+    src: heroMunckImg,
+    alt: "Caminhão Munck vermelho da frota real Nader Engenharia disponível para locação em Sorocaba e Alumínio",
+    label: "Caminhão Munck · Frota Própria",
+  },
+  {
+    src: heroRetroImg,
+    alt: "Retroescavadeira amarela CAT 416 da frota real Nader Engenharia para locação em Sorocaba e região",
+    label: "Retroescavadeira · Frota Própria",
+  },
+  {
+    src: heroBasculanteImg,
+    alt: "Caminhão Basculante Volkswagen da frota real Nader Engenharia para transporte em obras",
+    label: "Caminhão Basculante · Frota Própria",
+  },
+  {
+    src: heroMunckLatImg,
+    alt: "Vista lateral do Caminhão Munck com lança articulada da Nader Engenharia",
+    label: "Caminhão Munck · Lança 17,0m",
+  },
+];
 
 export const COMPANY = {
   razaoSocial: "Nader Engenharia e Construção Ltda",

@@ -15,7 +15,6 @@ import {
   Loader2,
 } from "lucide-react";
 import logo from "@/assets/logo.webp";
-import heroImg from "@/assets/locacao-equipamentos-construcao-civil-sorocaba-hero.webp";
 import {
   ALL_EQUIPAMENTOS,
   buildWhatsAppUrl,
@@ -24,6 +23,7 @@ import {
   EQUIPAMENTOS_COMPACTOS,
   EQUIPAMENTOS_PESADOS,
   formatPhoneBR,
+  HERO_SLIDES,
 } from "@/data/company";
 import { LeadCaptureModal, type LeadModalRequest } from "@/components/LeadCaptureModal";
 import { LegalModal, type LegalDocType } from "@/components/LegalModals";
@@ -197,18 +197,32 @@ function Hero({
   onRequestQuote: () => void;
   onRequestCall: () => void;
 }) {
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section className="relative bg-black text-white overflow-hidden">
       <div className="absolute inset-0">
-        <img
-          src={heroImg}
-          alt="Caminhão Munck e Retroescavadeira para locação em obra de construção civil em Sorocaba e Alumínio"
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          className="h-full w-full object-cover object-center opacity-85"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/70 to-black/20" />
+        {HERO_SLIDES.map((slide, idx) => (
+          <img
+            key={slide.label}
+            src={slide.src}
+            alt={slide.alt}
+            width={1280}
+            height={720}
+            fetchPriority={idx === 0 ? "high" : "auto"}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
+              idx === slideIdx ? "opacity-85" : "opacity-0"
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/72 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35" />
       </div>
 
@@ -251,6 +265,27 @@ function Hero({
             <span aria-hidden>·</span>
             <span>Emissão de Nota Fiscal</span>
           </p>
+        </div>
+
+        {/* Indicador discreto das fotos reais da frota */}
+        <div className="mt-8 sm:mt-0 sm:absolute sm:bottom-6 sm:right-4 flex items-center gap-3">
+          <span className="text-[11px] uppercase tracking-wider text-white/75 font-medium">
+            {HERO_SLIDES[slideIdx].label}
+          </span>
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Fotos da frota">
+            {HERO_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.label}
+                type="button"
+                aria-label={`Ver ${slide.label}`}
+                aria-selected={idx === slideIdx}
+                onClick={() => setSlideIdx(idx)}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  idx === slideIdx ? "w-6 bg-brand" : "w-2 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
