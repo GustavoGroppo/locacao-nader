@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2, Lock, Mail, MessageSquare, Phone } from "lucide-react";
+import { ArrowRight, Lock, MessageSquare, Phone } from "lucide-react";
 import logo from "@/assets/logo.webp";
-import { COMPANY, EQUIPAMENTOS_COMPACTOS, EQUIPAMENTOS_PESADOS, HERO_SLIDES } from "@/data/company";
+import munckHeroImg from "@/assets/caminhao-munck-locacao-sorocaba-frota-real.webp";
+import { COMPANY, EQUIPAMENTOS_COMPACTOS, EQUIPAMENTOS_PESADOS } from "@/data/company";
 import { LeadCaptureModal, type LeadModalRequest } from "@/components/LeadCaptureModal";
 import { LegalModal, type LegalDocType } from "@/components/LegalModals";
 import { CookieBanner } from "@/components/CookieBanner";
@@ -96,12 +97,6 @@ function Header({ onRequestQuote }: { onRequestQuote: () => void }) {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm text-white/80 font-medium">
-          <a href="#frota" className="hover:text-brand transition">
-            Equipamentos
-          </a>
-        </nav>
-
         <button
           type="button"
           onClick={onRequestQuote}
@@ -121,33 +116,19 @@ function Hero({
   onRequestQuote: () => void;
   onRequestCall: () => void;
 }) {
-  const [slideIdx, setSlideIdx] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 4000);
-    return () => window.clearInterval(timer);
-  }, []);
-
   return (
     <section className="relative bg-[#0a0a0a] text-white overflow-hidden border-b border-white/10">
       <div className="relative mx-auto max-w-7xl">
-        {/* Metade Direita: 1 foto por vez alternando a cada 4s, sem nome e com degradê suave */}
+        {/* Metade Direita: Somente a foto do Munck vermelho com degradê suave */}
         <div className="relative aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%] overflow-hidden bg-[#0a0a0a]">
-          {HERO_SLIDES.map((slide, idx) => (
-            <img
-              key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              width={900}
-              height={650}
-              fetchPriority={idx === 0 ? "high" : "auto"}
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
-                idx === slideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
-              }`}
-            />
-          ))}
+          <img
+            src={munckHeroImg}
+            alt="Caminhão Munck vermelho Cap. 8T com lança de 17m e cesto aéreo da Nader Engenharia"
+            width={950}
+            height={655}
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
 
           {/* Degradê contínuo entre o texto (#0a0a0a) e as bordas da imagem */}
           <div className="hidden lg:block absolute inset-y-0 left-0 w-44 xl:w-56 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent pointer-events-none z-10" />
@@ -287,15 +268,6 @@ function FrotaSection({ onSelectEquipment }: { onSelectEquipment: (nome: string)
             );
           })}
         </div>
-
-        {/* Transparência na Oferta + Condições */}
-        <p className="mt-6 text-xs text-neutral-600 flex items-center gap-2 bg-neutral-50 border border-neutral-200/80 rounded-lg px-4 py-3">
-          <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-          <span>
-            <strong>Transparência na Oferta:</strong> locação diária, semanal ou mensal sob
-            consulta, com valores, frete e operador informados previamente sem taxas ocultas.
-          </span>
-        </p>
       </div>
     </section>
   );
@@ -353,21 +325,6 @@ function Footer({
               <MessageSquare className="h-4 w-4 text-brand shrink-0" />
               WhatsApp: {COMPANY.whatsappDisplay}
             </button>
-            <button
-              type="button"
-              onClick={() => onRequestQuote("telefone")}
-              className="inline-flex items-center gap-2 hover:text-brand transition cursor-pointer"
-            >
-              <Phone className="h-4 w-4 text-brand shrink-0" />
-              Telefone: {COMPANY.phoneDisplay}
-            </button>
-            <a
-              href={`mailto:${COMPANY.email}`}
-              className="inline-flex items-center gap-2 hover:text-brand transition break-all"
-            >
-              <Mail className="h-4 w-4 text-brand shrink-0" />
-              {COMPANY.email}
-            </a>
           </div>
         </div>
 
