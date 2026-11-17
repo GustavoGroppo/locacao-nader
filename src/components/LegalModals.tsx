@@ -140,8 +140,7 @@ function PrivacidadeContent() {
       <p>
         A qualquer momento você pode solicitar confirmação de tratamento, acesso, correção,
         anonimização, revogação do consentimento ou eliminação dos seus dados enviando solicitação
-        para: <strong>{COMPANY.email}</strong> ou pelo telefone{" "}
-        <strong>{COMPANY.phoneDisplay}</strong>.
+        pelo WhatsApp: <strong>{COMPANY.whatsappDisplay}</strong>.
       </p>
     </>
   );
@@ -245,9 +244,8 @@ function ReembolsoContent() {
 
       <h5 className="font-bold text-ink">4. Canal de Suporte e Cancelamentos</h5>
       <p>
-        Solicitações de suporte ou cancelamento devem ser encaminhadas para{" "}
-        <strong>{COMPANY.email}</strong> ou pelos contatos diretos {COMPANY.phoneDisplay} /{" "}
-        {COMPANY.whatsappDisplay}.
+        Solicitações de suporte ou cancelamento devem ser encaminhadas diretamente pelo WhatsApp{" "}
+        <strong>{COMPANY.whatsappDisplay}</strong>.
       </p>
     </>
   );

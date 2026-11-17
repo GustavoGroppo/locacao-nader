@@ -56,11 +56,10 @@ export const COMPANY = {
   cnpj: "10.633.547/0001-88",
   fundacao: "05/02/2009",
   endereco: "Rua Goiás, nº 67 — Vila Pedágio — Alumínio / SP — CEP 18.125-000",
-  email: "cristiano.nader@naderengenharia.com.br",
   whatsapp: (import.meta.env.VITE_WHATSAPP_NUMBER || "5515997559787").replace(/\D/g, ""),
   whatsappDisplay: import.meta.env.VITE_WHATSAPP_DISPLAY || "(15) 99755-9787",
-  phone: (import.meta.env.VITE_PHONE_NUMBER || "551533292808").replace(/\D/g, ""),
-  phoneDisplay: import.meta.env.VITE_PHONE_DISPLAY || "(15) 3329-2808",
+  phone: (import.meta.env.VITE_PHONE_NUMBER || "5515997559787").replace(/\D/g, ""),
+  phoneDisplay: import.meta.env.VITE_PHONE_DISPLAY || "(15) 99755-9787",
   horario: "Segunda a Sexta, 07h às 18h · Sábado, 07h às 12h",
 };
 
