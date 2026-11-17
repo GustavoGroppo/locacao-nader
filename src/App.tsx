@@ -1,24 +1,9 @@
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  CheckCircle2,
-  FileCheck2,
-  Lock,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Phone,
-  Plus,
-  ShieldCheck,
-  Truck,
-  Wrench,
-  Loader2,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Lock, Mail, MessageSquare, Phone } from "lucide-react";
 import logo from "@/assets/logo.webp";
 import {
   ALL_EQUIPAMENTOS,
   buildWhatsAppUrl,
-  CIDADES_ATENDIDAS,
   COMPANY,
   EQUIPAMENTOS_COMPACTOS,
   EQUIPAMENTOS_PESADOS,
@@ -29,48 +14,6 @@ import { LeadCaptureModal, type LeadModalRequest } from "@/components/LeadCaptur
 import { LegalModal, type LegalDocType } from "@/components/LegalModals";
 import { CookieBanner } from "@/components/CookieBanner";
 import { saveLeadToSupabase } from "@/lib/supabase";
-
-const PILARES = [
-  {
-    icon: ShieldCheck,
-    titulo: "Operadores Certificados NR-12",
-    desc: "Equipe treinada e habilitada para operação segura de munck e retroescavadeira.",
-  },
-  {
-    icon: Wrench,
-    titulo: "Manutenção e Garantia Operacional",
-    desc: "Frota revisada preventivamente, com reposição ágil em caso de falha técnica.",
-  },
-  {
-    icon: Truck,
-    titulo: "Entrega Pontual na Região",
-    desc: "Base estratégica em Alumínio/SP atendendo Sorocaba e cidades vizinhas.",
-  },
-  {
-    icon: FileCheck2,
-    titulo: "Empresa Ativa desde 2009 + NF",
-    desc: "Contrato transparente, emissão de Nota Fiscal e cancelamento justo.",
-  },
-];
-
-const FAQS_ESSENCIAIS = [
-  {
-    q: "Como funcionam os prazos e modalidades de locação?",
-    a: "Trabalhamos com locação diária, semanal e mensal, conforme a necessidade da sua obra. Os valores são informados de forma transparente antes da contratação, considerando equipamento, prazo, frete e operador.",
-  },
-  {
-    q: "Qual a garantia se o equipamento apresentar problema?",
-    a: "Todos os equipamentos passam por manutenção preventiva. Em caso de falha técnica não causada por mau uso, garantimos suporte prioritário ou substituição ágil sem cobrança pelas horas/dias parados.",
-  },
-  {
-    q: "Como funciona o cancelamento ou reembolso?",
-    a: "Cancelamentos solicitados antes da saída do equipamento da base são gratuitos, com reembolso integral de eventual sinal. Após a mobilização, cobram-se apenas custos efetivos de deslocamento e diárias utilizadas.",
-  },
-  {
-    q: "Vocês atendem pequenas obras e emitem Nota Fiscal?",
-    a: "Sim. Atendemos desde pequenas reformas residenciais até obras industriais e comerciais, com emissão de Nota Fiscal pela Nader Engenharia e Construção Ltda (CNPJ 10.633.547/0001-88).",
-  },
-];
 
 export default function App() {
   const [modalReq, setModalReq] = useState<LeadModalRequest>({
@@ -111,8 +54,6 @@ export default function App() {
         <FrotaSection
           onSelectEquipment={(nome) => openLeadModal({ equipamento: nome, origem: `card_${nome}` })}
         />
-
-        <DiferenciaisCoberturaSection />
 
         <OrcamentoInlineSection onOpenLegal={setLegalDoc} />
       </main>
@@ -171,10 +112,7 @@ function Header({ onRequestQuote }: { onRequestQuote: () => void }) {
 
         <nav className="hidden md:flex items-center gap-7 text-sm text-white/80 font-medium">
           <a href="#frota" className="hover:text-brand transition">
-            Frota e Equipamentos
-          </a>
-          <a href="#diferenciais" className="hover:text-brand transition">
-            Diferenciais
+            Equipamentos
           </a>
           <a href="#orcamento" className="hover:text-brand transition">
             Orçamento
@@ -213,88 +151,82 @@ function Hero({
 
   return (
     <section className="relative bg-[#0a0a0a] text-white overflow-hidden border-b border-white/10">
-      <div className="lg:grid lg:grid-cols-2 lg:items-center">
-        {/* Metade Esquerda: Conteúdo e CTAs */}
-        <div className="relative z-10 flex items-center justify-end px-4 sm:px-6 lg:pl-8 lg:pr-10 py-12 sm:py-16 lg:py-20">
-          <div className="w-full max-w-xl">
-            <p className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-brand font-semibold">
-              Alumínio, Sorocaba e Região
-            </p>
-            <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[52px] leading-[1.06] uppercase">
-              Locação de Equipamentos para <span className="text-brand">Construção Civil</span>
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed max-w-lg">
-              Caminhão Munck, Retroescavadeira, Caminhão Basculante e equipamentos para obra com
-              frota própria, revisão preventiva e operadores certificados NR-12.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
+      {/* Metade Direita em fundo integrado com montagem 2x2 e degradê contínuo para a esquerda */}
+      <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[58%] order-2">
+        <div className="grid grid-cols-2 gap-0 h-full w-full">
+          {[0, 1, 2, 3].map((slotIdx) => {
+            const activeTile = HERO_MONTAGE_SETS[setIdx][slotIdx];
+            return (
               <button
+                key={slotIdx}
                 type="button"
-                onClick={onRequestQuote}
-                className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:brightness-110 transition font-bold cursor-pointer"
+                onClick={() => onSelectEquipment(activeTile.equipamento)}
+                aria-label={`Solicitar orçamento para ${activeTile.equipamento}`}
+                className="group relative aspect-[4/3] lg:aspect-auto lg:h-full w-full overflow-hidden bg-[#0a0a0a] text-left cursor-pointer focus:outline-none"
               >
-                <MessageSquare className="h-5 w-5 shrink-0" />
-                Solicitar Orçamento
+                {HERO_MONTAGE_SETS.map((montageSet, sIdx) => {
+                  const tile = montageSet[slotIdx];
+                  return (
+                    <img
+                      key={`${sIdx}-${tile.label}`}
+                      src={tile.src}
+                      alt={tile.alt}
+                      width={380}
+                      height={285}
+                      fetchPriority={sIdx === 0 && slotIdx < 2 ? "high" : "auto"}
+                      className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 group-hover:scale-105 ${
+                        sIdx === setIdx ? "opacity-100" : "opacity-0 pointer-events-none"
+                      }`}
+                    />
+                  );
+                })}
+                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
+                <span className="relative z-10 flex h-full items-end p-2.5 sm:p-3">
+                  <span className="font-display text-[11px] sm:text-xs uppercase tracking-wider text-white/95 drop-shadow">
+                    {activeTile.label}
+                  </span>
+                </span>
               </button>
-              <button
-                type="button"
-                onClick={onRequestCall}
-                className="inline-flex items-center justify-center gap-2 border border-white/25 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
-              >
-                <Phone className="h-5 w-5 shrink-0" />
-                Ligar Agora
-              </button>
-            </div>
-
-            <p className="mt-6 text-xs sm:text-sm text-white/65 flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span>Desde 2009</span>
-              <span aria-hidden>·</span>
-              <span>Frota própria segurada</span>
-              <span aria-hidden>·</span>
-              <span>Emissão de Nota Fiscal</span>
-            </p>
-          </div>
+            );
+          })}
         </div>
 
-        {/* Metade Direita: Montagem 2x2 com fotos reais da frota alternando a cada 4 segundos */}
-        <div className="relative w-full bg-[#0a0a0a] p-1.5 sm:p-2 lg:py-3 lg:pr-3 lg:pl-0">
-          <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
-            {[0, 1, 2, 3].map((slotIdx) => {
-              const activeTile = HERO_MONTAGE_SETS[setIdx][slotIdx];
-              return (
-                <button
-                  key={slotIdx}
-                  type="button"
-                  onClick={() => onSelectEquipment(activeTile.equipamento)}
-                  aria-label={`Solicitar orçamento para ${activeTile.equipamento}`}
-                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#141414] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand"
-                >
-                  {HERO_MONTAGE_SETS.map((montageSet, sIdx) => {
-                    const tile = montageSet[slotIdx];
-                    return (
-                      <img
-                        key={`${sIdx}-${tile.label}`}
-                        src={tile.src}
-                        alt={tile.alt}
-                        width={380}
-                        height={285}
-                        fetchPriority={sIdx === 0 && slotIdx < 2 ? "high" : "auto"}
-                        className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 group-hover:scale-105 ${
-                          sIdx === setIdx ? "opacity-100" : "opacity-0 pointer-events-none"
-                        }`}
-                      />
-                    );
-                  })}
-                  <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
-                  <span className="relative z-10 flex h-full items-end p-2.5 sm:p-3">
-                    <span className="font-display text-[11px] sm:text-xs uppercase tracking-wider text-white/95 drop-shadow">
-                      {activeTile.label}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
+        {/* Degradê suave entre o texto (#0a0a0a) e a montagem de imagens, sem linha de separação */}
+        <div className="hidden lg:block absolute inset-y-0 left-0 w-48 xl:w-64 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent pointer-events-none z-10" />
+        <div className="lg:hidden absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/65 to-transparent pointer-events-none z-10" />
+      </div>
+
+      {/* Conteúdo sobreposto à esquerda com transição suave */}
+      <div className="relative z-20 mx-auto max-w-6xl px-4 py-12 sm:py-16 lg:py-24 pointer-events-none">
+        <div className="max-w-lg lg:max-w-[46%] pointer-events-auto">
+          <p className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-brand font-semibold">
+            Alumínio, Sorocaba e Região
+          </p>
+          <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[50px] leading-[1.06] uppercase">
+            Locação de Equipamentos para <span className="text-brand">Construção Civil</span>
+          </h1>
+          <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed">
+            Caminhão Munck, Retroescavadeira e Caminhão Basculante com frota própria, operadores
+            certificados NR-12 e Nota Fiscal.
+          </p>
+
+          <div className="mt-7 flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onClick={onRequestQuote}
+              className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm px-6 py-3.5 rounded-lg hover:brightness-110 transition font-bold cursor-pointer"
+            >
+              <MessageSquare className="h-4.5 w-4.5 shrink-0" />
+              Solicitar Orçamento
+            </button>
+            <button
+              type="button"
+              onClick={onRequestCall}
+              className="inline-flex items-center justify-center gap-2 border border-white/25 bg-black/50 backdrop-blur-sm text-white font-display uppercase tracking-wider text-sm px-6 py-3.5 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
+            >
+              <Phone className="h-4.5 w-4.5 shrink-0" />
+              Ligar Agora
+            </button>
           </div>
         </div>
       </div>
@@ -304,26 +236,24 @@ function Hero({
 
 function FrotaSection({ onSelectEquipment }: { onSelectEquipment: (nome: string) => void }) {
   return (
-    <section id="frota" className="py-16 sm:py-20 bg-white">
+    <section id="frota" className="py-12 sm:py-16 bg-white">
       <div className="mx-auto max-w-6xl px-4">
-        <div className="max-w-2xl">
-          <span className="font-display text-xs tracking-[0.2em] uppercase text-brand font-semibold">
-            Frota &amp; Equipamentos
-          </span>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl uppercase text-ink">
-            Máquinas Pesadas e Compactas
-          </h2>
-          <p className="mt-2.5 text-neutral-600 text-sm sm:text-base">
-            Fotos reais da nossa linha pesada em operação. Escolha o equipamento e solicite seu
-            orçamento em segundos.
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <span className="font-display text-xs tracking-[0.2em] uppercase text-brand font-semibold">
+              Frota Própria
+            </span>
+            <h2 className="mt-1 font-display text-3xl uppercase text-ink">
+              Equipamentos para Locação
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-neutral-500">
+            Atendimento em Sorocaba, Alumínio, Votorantim, São Roque, Itu e região.
           </p>
         </div>
 
         {/* Linha Pesada */}
-        <h3 className="font-display text-xl sm:text-2xl mt-10 mb-5 border-l-4 border-brand pl-3 text-ink">
-          Linha Pesada — Frota Própria
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-7">
           {EQUIPAMENTOS_PESADOS.map((item) => (
             <article
               key={item.nome}
@@ -339,19 +269,20 @@ function FrotaSection({ onSelectEquipment }: { onSelectEquipment: (nome: string)
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 {item.realFleetPhoto && (
-                  <span className="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">
-                    Foto Real da Frota
+                  <span className="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-white/15">
+                    Frota Real
                   </span>
                 )}
               </div>
-              <div className="p-5 flex-1 flex flex-col">
-                <h4 className="font-display text-xl text-white">{item.nome}</h4>
-                <p className="mt-2 text-sm text-white/75 flex-1 leading-relaxed">{item.desc}</p>
-                <p className="mt-3 text-[11px] text-brand/90 font-medium">{item.condicao}</p>
+              <div className="p-4 flex-1 flex flex-col">
+                <h3 className="font-display text-lg text-white">{item.nome}</h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-white/75 flex-1 leading-relaxed">
+                  {item.desc}
+                </p>
                 <button
                   type="button"
                   onClick={() => onSelectEquipment(item.nome)}
-                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 rounded-lg hover:brightness-110 transition w-full font-bold cursor-pointer"
+                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-xs sm:text-sm px-4 py-2.5 rounded-lg hover:brightness-110 transition w-full font-bold cursor-pointer"
                 >
                   Cotar {item.nome.split(" ")[0]}
                   <ArrowRight className="h-4 w-4" />
@@ -361,162 +292,55 @@ function FrotaSection({ onSelectEquipment }: { onSelectEquipment: (nome: string)
           ))}
         </div>
 
-        {/* Linha Compacta */}
-        <h3 className="font-display text-xl sm:text-2xl mt-12 mb-5 border-l-4 border-brand pl-3 text-ink">
-          Equipamentos para Canteiro
+        {/* Linha Compacta enxuta em 1 linha */}
+        <h3 className="font-display text-base sm:text-lg mt-10 mb-3.5 text-ink uppercase tracking-wide">
+          Também Locamos para Canteiro
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {EQUIPAMENTOS_COMPACTOS.map((item) => {
             const isCover = item.nome === "Andaimes" || item.nome === "Escoramentos";
             return (
-              <article
+              <button
                 key={item.nome}
-                className="group bg-white border border-neutral-200 rounded-xl overflow-hidden flex flex-col hover:shadow-md transition-shadow"
+                type="button"
+                onClick={() => onSelectEquipment(item.nome)}
+                className="group bg-white border border-neutral-200 rounded-xl overflow-hidden flex flex-col hover:border-brand hover:shadow-sm transition text-left cursor-pointer"
               >
                 <div
-                  className={`aspect-[16/10] overflow-hidden bg-white border-b border-neutral-100 flex items-center justify-center ${
-                    isCover ? "p-0" : "p-4"
+                  className={`aspect-[4/3] w-full overflow-hidden bg-white border-b border-neutral-100 flex items-center justify-center ${
+                    isCover ? "p-0" : "p-2.5"
                   }`}
                 >
                   <img
                     src={item.img}
                     alt={item.alt}
                     loading="lazy"
-                    width={640}
-                    height={400}
+                    width={300}
+                    height={225}
                     className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${
                       isCover ? "object-cover" : "object-contain"
                     }`}
                   />
                 </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h4 className="font-display text-lg text-ink font-bold">{item.nome}</h4>
-                    <span className="text-[11px] font-medium text-neutral-500">Sob consulta</span>
-                  </div>
-                  <p className="mt-1.5 text-sm text-neutral-600 flex-1">{item.desc}</p>
-                  <p className="mt-2.5 text-[11px] text-neutral-500">{item.condicao}</p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectEquipment(item.nome)}
-                    className="mt-4 inline-flex items-center justify-center gap-2 bg-neutral-900 text-white font-display uppercase tracking-wide text-xs px-4 py-2.5 rounded-lg hover:bg-brand hover:text-black transition w-full font-bold cursor-pointer"
-                  >
-                    Solicitar Orçamento
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                <div className="p-2.5 w-full flex items-center justify-between gap-1">
+                  <span className="font-display text-xs text-ink font-bold truncate">
+                    {item.nome}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-brand shrink-0" />
                 </div>
-              </article>
+              </button>
             );
           })}
         </div>
 
-        {/* Transparência na Oferta */}
-        <div className="mt-10 rounded-xl bg-neutral-50 border border-neutral-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 text-xs sm:text-sm text-neutral-700">
-          <CheckCircle2 className="h-5 w-5 text-brand shrink-0" />
-          <p>
-            <strong>Transparência na Oferta:</strong> os valores variam conforme o equipamento,
-            modalidade (diária, semanal ou mensal), distância da obra e necessidade de operador
-            certificado. Todas as condições e fretes são detalhados na proposta antes do fechamento,
-            sem taxas ocultas.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function DiferenciaisCoberturaSection() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  return (
-    <section
-      id="diferenciais"
-      className="py-16 sm:py-20 bg-neutral-50 border-y border-neutral-200/80"
-    >
-      <div className="mx-auto max-w-6xl px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-        {/* Coluna Esquerda: Diferenciais + Cobertura */}
-        <div className="lg:col-span-6 space-y-6">
-          <div>
-            <span className="font-display text-xs tracking-[0.2em] uppercase text-brand font-semibold">
-              Segurança &amp; Agilidade
-            </span>
-            <h2 className="mt-2 font-display text-3xl uppercase text-ink">
-              Por que escolher a Nader
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {PILARES.map((p) => {
-              const Icon = p.icon;
-              return (
-                <div
-                  key={p.titulo}
-                  className="bg-white border border-neutral-200/90 rounded-xl p-4"
-                >
-                  <div className="h-9 w-9 rounded-lg bg-black text-brand flex items-center justify-center mb-3">
-                    <Icon className="h-4.5 w-4.5" />
-                  </div>
-                  <h3 className="font-display text-base uppercase text-ink">{p.titulo}</h3>
-                  <p className="mt-1 text-xs text-neutral-600 leading-relaxed">{p.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="pt-2">
-            <p className="text-xs font-display uppercase tracking-wider text-neutral-500 mb-2.5 flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-brand" />
-              Cidades Atendidas em Sorocaba e Região
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {CIDADES_ATENDIDAS.map((cidade) => (
-                <span
-                  key={cidade}
-                  className="text-xs bg-white border border-neutral-200 text-neutral-700 px-2.5 py-1 rounded-md"
-                >
-                  {cidade}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Coluna Direita: Dúvidas Essenciais & Garantias */}
-        <div className="lg:col-span-6">
-          <span className="font-display text-xs tracking-[0.2em] uppercase text-brand font-semibold">
-            Condições &amp; Garantias
+        {/* Transparência na Oferta + Condições */}
+        <p className="mt-6 text-xs text-neutral-600 flex items-center gap-2 bg-neutral-50 border border-neutral-200/80 rounded-lg px-4 py-3">
+          <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
+          <span>
+            <strong>Transparência na Oferta:</strong> locação diária, semanal ou mensal sob
+            consulta, com valores, frete e operador informados previamente sem taxas ocultas.
           </span>
-          <h2 className="mt-2 font-display text-3xl uppercase text-ink">Perguntas Frequentes</h2>
-
-          <div className="mt-6 bg-white border border-neutral-200 rounded-xl divide-y divide-neutral-200">
-            {FAQS_ESSENCIAIS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
-                  >
-                    <span className="font-display text-sm sm:text-base uppercase tracking-wide text-ink">
-                      {item.q}
-                    </span>
-                    <Plus
-                      className={`h-4 w-4 shrink-0 text-neutral-500 transition-transform ${
-                        isOpen ? "rotate-45 text-brand" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        </p>
       </div>
     </section>
   );
@@ -526,7 +350,6 @@ function OrcamentoInlineSection({ onOpenLegal }: { onOpenLegal: (doc: LegalDocTy
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [equipamento, setEquipamento] = useState("Caminhão Munck");
-  const [cidade, setCidade] = useState("");
   const [consentimento, setConsentimento] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -558,7 +381,7 @@ function OrcamentoInlineSection({ onOpenLegal }: { onOpenLegal: (doc: LegalDocTy
       nome: cleanName,
       whatsapp,
       equipamento,
-      cidade: cidade.trim() || "Não informada",
+      cidade: "Não informada",
       tipo_contato: "whatsapp",
       origem: "formulario_pagina",
       lgpd_consentimento: true,
@@ -568,7 +391,6 @@ function OrcamentoInlineSection({ onOpenLegal }: { onOpenLegal: (doc: LegalDocTy
       nome: cleanName,
       whatsapp,
       equipamento,
-      cidade: cidade.trim() || undefined,
     });
 
     setSubmitting(false);
@@ -577,35 +399,30 @@ function OrcamentoInlineSection({ onOpenLegal }: { onOpenLegal: (doc: LegalDocTy
   };
 
   return (
-    <section id="orcamento" className="py-16 sm:py-20 bg-white">
-      <div className="mx-auto max-w-3xl px-4">
-        <div className="bg-[#0e0e0e] text-white rounded-2xl p-6 sm:p-10 shadow-xl border border-black/10">
-          <div className="text-center max-w-lg mx-auto">
-            <span className="text-brand text-xs uppercase tracking-[0.2em] font-display font-semibold">
-              Cotação Direta
-            </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl uppercase">
-              Solicite seu Orçamento
+    <section id="orcamento" className="py-10 sm:py-14 bg-neutral-50 border-t border-neutral-200/80">
+      <div className="mx-auto max-w-2xl px-4">
+        <div className="bg-[#0e0e0e] text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-black/10">
+          <div className="text-center">
+            <h2 className="font-display text-2xl sm:text-3xl uppercase">
+              Solicite seu <span className="text-brand">Orçamento</span>
             </h2>
-            <p className="mt-2 text-sm text-white/70">
-              Preencha seu nome e WhatsApp abaixo para iniciar o atendimento imediato com nossa
-              equipe técnica.
+            <p className="mt-1.5 text-xs sm:text-sm text-white/70">
+              Informe seu nome e WhatsApp para atendimento imediato.
             </p>
           </div>
 
           {successUrl ? (
-            <div className="mt-8 bg-white/5 border border-white/10 rounded-xl p-6 text-center space-y-4">
-              <CheckCircle2 className="h-10 w-10 text-[#25D366] mx-auto" />
+            <div className="mt-6 bg-white/5 border border-white/10 rounded-xl p-5 text-center space-y-3">
+              <CheckCircle2 className="h-9 w-9 text-[#25D366] mx-auto" />
               <p className="text-sm text-white/85">
-                Cadastro recebido, <strong>{nome}</strong>! Clique abaixo caso a janela do WhatsApp
-                não tenha aberto automaticamente.
+                Cadastro recebido, <strong>{nome}</strong>! Clique abaixo para falar no WhatsApp.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <a
                   href={successUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#25D366] text-black font-display uppercase tracking-wider text-sm px-6 py-3 rounded-lg font-bold hover:brightness-110 transition"
+                  className="inline-flex items-center gap-2 bg-[#25D366] text-black font-display uppercase tracking-wider text-xs sm:text-sm px-5 py-2.5 rounded-lg font-bold hover:brightness-110 transition"
                 >
                   <MessageSquare className="h-4 w-4" />
                   Abrir WhatsApp
@@ -616,101 +433,60 @@ function OrcamentoInlineSection({ onOpenLegal }: { onOpenLegal: (doc: LegalDocTy
                     setSuccessUrl(null);
                     setConsentimento(false);
                   }}
-                  className="inline-flex items-center gap-2 bg-white/10 text-white font-display uppercase tracking-wider text-xs px-4 py-3 rounded-lg hover:bg-white/20 transition cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-white/10 text-white font-display uppercase tracking-wider text-xs px-4 py-2.5 rounded-lg hover:bg-white/20 transition cursor-pointer"
                 >
                   Novo Orçamento
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-3.5">
               {errorMsg && (
-                <div className="bg-red-500/15 border border-red-500/40 text-red-200 text-xs px-4 py-2.5 rounded-lg">
+                <div className="bg-red-500/15 border border-red-500/40 text-red-200 text-xs px-4 py-2 rounded-lg">
                   {errorMsg}
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label
-                    htmlFor="form-nome"
-                    className="block text-xs uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
-                  >
-                    Nome Completo *
-                  </label>
-                  <input
-                    id="form-nome"
-                    type="text"
-                    required
-                    maxLength={120}
-                    placeholder="Seu nome completo"
-                    value={nome}
-                    onChange={(e) => setNome(e.target.value)}
-                    className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="form-whatsapp"
-                    className="block text-xs uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
-                  >
-                    WhatsApp com DDD *
-                  </label>
-                  <input
-                    id="form-whatsapp"
-                    type="tel"
-                    required
-                    placeholder="(15) 99999-9999"
-                    value={whatsapp}
-                    onChange={(e) => setWhatsapp(formatPhoneBR(e.target.value))}
-                    className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label
-                    htmlFor="form-equip"
-                    className="block text-xs uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
-                  >
-                    Equipamento
-                  </label>
-                  <select
-                    id="form-equip"
-                    value={equipamento}
-                    onChange={(e) => setEquipamento(e.target.value)}
-                    className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition"
-                  >
-                    {ALL_EQUIPAMENTOS.map((item) => (
-                      <option key={item.nome} value={item.nome}>
-                        {item.nome}
-                      </option>
-                    ))}
-                    <option value="Orçamento Geral">Orçamento Geral</option>
-                  </select>
-                </div>
-                <div>
-                  <label
-                    htmlFor="form-cidade"
-                    className="block text-xs uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
-                  >
-                    Cidade da Obra
-                  </label>
-                  <input
-                    id="form-cidade"
-                    type="text"
-                    maxLength={80}
-                    placeholder="Ex: Sorocaba - SP"
-                    value={cidade}
-                    onChange={(e) => setCidade(e.target.value)}
-                    className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition"
-                  />
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input
+                  id="form-nome"
+                  type="text"
+                  required
+                  maxLength={120}
+                  aria-label="Nome completo"
+                  placeholder="Seu nome *"
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  className="w-full bg-[#181818] border border-white/15 rounded-lg py-2.5 px-3.5 text-white text-sm focus:outline-none focus:border-brand transition"
+                />
+                <input
+                  id="form-whatsapp"
+                  type="tel"
+                  required
+                  aria-label="WhatsApp com DDD"
+                  placeholder="WhatsApp (DDD) *"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(formatPhoneBR(e.target.value))}
+                  className="w-full bg-[#181818] border border-white/15 rounded-lg py-2.5 px-3.5 text-white text-sm focus:outline-none focus:border-brand transition"
+                />
+                <select
+                  id="form-equip"
+                  aria-label="Equipamento"
+                  value={equipamento}
+                  onChange={(e) => setEquipamento(e.target.value)}
+                  className="w-full bg-[#181818] border border-white/15 rounded-lg py-2.5 px-3.5 text-white text-sm focus:outline-none focus:border-brand transition"
+                >
+                  {ALL_EQUIPAMENTOS.map((item) => (
+                    <option key={item.nome} value={item.nome}>
+                      {item.nome}
+                    </option>
+                  ))}
+                  <option value="Orçamento Geral">Orçamento Geral</option>
+                </select>
               </div>
 
               {/* Checkbox obrigatório desmarcado por padrão */}
-              <label className="flex items-start gap-2.5 text-xs text-white/75 cursor-pointer select-none pt-1">
+              <label className="flex items-start gap-2 text-[11px] text-white/75 cursor-pointer select-none pt-0.5">
                 <input
                   type="checkbox"
                   checked={consentimento}
@@ -727,7 +503,7 @@ function OrcamentoInlineSection({ onOpenLegal }: { onOpenLegal: (doc: LegalDocTy
                   >
                     Política de Privacidade
                   </button>
-                  , os{" "}
+                  ,{" "}
                   <button
                     type="button"
                     onClick={() => onOpenLegal("termos")}
@@ -735,27 +511,27 @@ function OrcamentoInlineSection({ onOpenLegal }: { onOpenLegal: (doc: LegalDocTy
                   >
                     Termos de Uso
                   </button>{" "}
-                  e a{" "}
+                  e{" "}
                   <button
                     type="button"
                     onClick={() => onOpenLegal("reembolso")}
                     className="text-brand underline hover:brightness-110 cursor-pointer"
                   >
-                    Política de Garantia e Cancelamento
+                    Garantia e Cancelamento
                   </button>
-                  , autorizando o contato comercial via WhatsApp (LGPD). *
+                  , autorizando contato comercial (LGPD). *
                 </span>
               </label>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 bg-brand text-black font-display font-bold uppercase tracking-wider text-sm sm:text-base py-4 px-6 rounded-lg hover:brightness-110 disabled:opacity-60 transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-brand text-black font-display font-bold uppercase tracking-wider text-sm py-3.5 px-6 rounded-lg hover:brightness-110 disabled:opacity-60 transition cursor-pointer"
               >
                 {submitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Salvando e redirecionando...
+                    Salvando...
                   </>
                 ) : (
                   <>
