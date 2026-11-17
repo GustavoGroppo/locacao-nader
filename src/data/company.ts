@@ -1,8 +1,11 @@
 import munckImg from "@/assets/caminhao-munck-locacao-sorocaba-frota-real.webp";
 import munckLatImg from "@/assets/caminhao-munck-lateral-frota-real.webp";
+import munckOpImg from "@/assets/caminhao-munck-operacao-frota-real.webp";
 import retroImg from "@/assets/retroescavadeira-locacao-sorocaba-frota-real.webp";
+import retroRampaImg from "@/assets/retroescavadeira-rampa-frota-real.webp";
 import picaoImg from "@/assets/picao.webp";
 import basculanteImg from "@/assets/caminhao-basculante-locacao-sorocaba-frota-real.webp";
+import basculanteTraseiraImg from "@/assets/caminhao-basculante-traseira-frota-real.webp";
 
 import betoneiraImg from "@/assets/betoneira-aluguel.webp";
 import rompedorImg from "@/assets/rompedores-para-alugar.webp";
@@ -11,31 +14,66 @@ import andaimeImg from "@/assets/andaime.webp";
 import escoramentoImg from "@/assets/escoramentos-para-locar.webp";
 import outrosImg from "@/assets/geral-locacao.webp";
 
-export const HERO_SLIDES = [
-  {
-    src: munckImg,
-    alt: "Caminhão Munck vermelho da frota real Nader Engenharia disponível para locação em Sorocaba e Alumínio",
-    label: "Caminhão Munck · Frota Própria",
-    portrait: false,
-  },
-  {
-    src: retroImg,
-    alt: "Retroescavadeira amarela CAT da frota real Nader Engenharia para locação em Sorocaba e região",
-    label: "Retroescavadeira · Frota Própria",
-    portrait: true,
-  },
-  {
-    src: basculanteImg,
-    alt: "Caminhão Basculante Volkswagen da frota real Nader Engenharia para transporte em obras",
-    label: "Caminhão Basculante · Frota Própria",
-    portrait: false,
-  },
-  {
-    src: munckLatImg,
-    alt: "Vista lateral do Caminhão Munck com lança articulada da Nader Engenharia",
-    label: "Caminhão Munck · Lança 17,0m",
-    portrait: false,
-  },
+export interface HeroMontageTile {
+  src: string;
+  alt: string;
+  label: string;
+  equipamento: string;
+}
+
+export const HERO_MONTAGE_SETS: HeroMontageTile[][] = [
+  [
+    {
+      src: munckImg,
+      alt: "Caminhão Munck vermelho da frota real Nader Engenharia disponível para locação em Sorocaba e Alumínio",
+      label: "Caminhão Munck",
+      equipamento: "Caminhão Munck",
+    },
+    {
+      src: retroImg,
+      alt: "Retroescavadeira amarela CAT 416 da frota real Nader Engenharia operando em obra",
+      label: "Retroescavadeira",
+      equipamento: "Retroescavadeira",
+    },
+    {
+      src: basculanteImg,
+      alt: "Caminhão Basculante Volkswagen da frota real Nader Engenharia para transporte em obras",
+      label: "Caminhão Basculante",
+      equipamento: "Caminhão Basculante",
+    },
+    {
+      src: munckLatImg,
+      alt: "Vista lateral do Caminhão Munck com lança articulada de 17 metros da Nader Engenharia",
+      label: "Munck · Lança 17m",
+      equipamento: "Caminhão Munck",
+    },
+  ],
+  [
+    {
+      src: munckOpImg,
+      alt: "Caminhão Munck da Nader Engenharia em operação de içamento de carga",
+      label: "Munck em Operação",
+      equipamento: "Caminhão Munck",
+    },
+    {
+      src: retroRampaImg,
+      alt: "Retroescavadeira CAT 416 da frota própria Nader Engenharia pronta para mobilização",
+      label: "Retroescavadeira CAT",
+      equipamento: "Retroescavadeira",
+    },
+    {
+      src: basculanteTraseiraImg,
+      alt: "Caminhão Basculante trucado da frota real Nader Engenharia para retirada de entulho e terra",
+      label: "Basculante Trucado",
+      equipamento: "Caminhão Basculante",
+    },
+    {
+      src: picaoImg,
+      alt: "Equipamento com picão demolidor hidráulico para rompimento de concreto e rochas",
+      label: "Picão Demolidor",
+      equipamento: "Retroescavadeira com Picão",
+    },
+  ],
 ];
 
 export const COMPANY = {
@@ -96,7 +134,6 @@ export interface EquipmentItem {
   img: string;
   alt: string;
   realFleetPhoto?: boolean;
-  portrait?: boolean;
 }
 
 export const EQUIPAMENTOS_PESADOS: EquipmentItem[] = [
@@ -115,9 +152,8 @@ export const EQUIPAMENTOS_PESADOS: EquipmentItem[] = [
     desc: "Escavação, terraplanagem, valas e carregamento de materiais em obra.",
     condicao: "Diária, semanal ou mensal · Com operador certificado NR-12",
     img: retroImg,
-    alt: "Retroescavadeira amarela da frota real Nader Engenharia operando em obra em Sorocaba e região",
+    alt: "Retroescavadeira amarela CAT 416 da frota real Nader Engenharia operando em obra em Sorocaba e região",
     realFleetPhoto: true,
-    portrait: true,
   },
   {
     nome: "Retroescavadeira com Picão",

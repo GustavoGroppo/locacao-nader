@@ -23,7 +23,7 @@ import {
   EQUIPAMENTOS_COMPACTOS,
   EQUIPAMENTOS_PESADOS,
   formatPhoneBR,
-  HERO_SLIDES,
+  HERO_MONTAGE_SETS,
 } from "@/data/company";
 import { LeadCaptureModal, type LeadModalRequest } from "@/components/LeadCaptureModal";
 import { LegalModal, type LegalDocType } from "@/components/LegalModals";
@@ -103,6 +103,9 @@ export default function App() {
         <Hero
           onRequestQuote={() => openLeadModal({ origem: "hero_whatsapp" })}
           onRequestCall={() => openLeadModal({ intent: "telefone", origem: "hero_telefone" })}
+          onSelectEquipment={(nome) =>
+            openLeadModal({ equipamento: nome, origem: `hero_montagem_${nome}` })
+          }
         />
 
         <FrotaSection
@@ -193,118 +196,105 @@ function Header({ onRequestQuote }: { onRequestQuote: () => void }) {
 function Hero({
   onRequestQuote,
   onRequestCall,
+  onSelectEquipment,
 }: {
   onRequestQuote: () => void;
   onRequestCall: () => void;
+  onSelectEquipment: (nome: string) => void;
 }) {
-  const [slideIdx, setSlideIdx] = useState(0);
+  const [setIdx, setSetIdx] = useState(0);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+      setSetIdx((prev) => (prev + 1) % HERO_MONTAGE_SETS.length);
     }, 4000);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <section className="bg-[#0a0a0a] text-white border-b border-white/10">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Texto e CTAs */}
-        <div className="lg:col-span-7">
-          <p className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-brand font-semibold">
-            Alumínio, Sorocaba e Região
-          </p>
-          <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] uppercase">
-            Locação de Equipamentos para <span className="text-brand">Construção Civil</span>
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
-            Caminhão Munck, Retroescavadeira, Caminhão Basculante e equipamentos para obra com frota
-            própria, revisão preventiva e operadores certificados NR-12.
-          </p>
+    <section className="relative bg-[#0a0a0a] text-white overflow-hidden border-b border-white/10">
+      <div className="lg:grid lg:grid-cols-2 lg:items-center">
+        {/* Metade Esquerda: Conteúdo e CTAs */}
+        <div className="relative z-10 flex items-center justify-end px-4 sm:px-6 lg:pl-8 lg:pr-10 py-12 sm:py-16 lg:py-20">
+          <div className="w-full max-w-xl">
+            <p className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-brand font-semibold">
+              Alumínio, Sorocaba e Região
+            </p>
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[52px] leading-[1.06] uppercase">
+              Locação de Equipamentos para <span className="text-brand">Construção Civil</span>
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed max-w-lg">
+              Caminhão Munck, Retroescavadeira, Caminhão Basculante e equipamentos para obra com
+              frota própria, revisão preventiva e operadores certificados NR-12.
+            </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
-            <button
-              type="button"
-              onClick={onRequestQuote}
-              className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:brightness-110 transition font-bold cursor-pointer"
-            >
-              <MessageSquare className="h-5 w-5 shrink-0" />
-              Solicitar Orçamento
-            </button>
-            <button
-              type="button"
-              onClick={onRequestCall}
-              className="inline-flex items-center justify-center gap-2 border border-white/25 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
-            >
-              <Phone className="h-5 w-5 shrink-0" />
-              Ligar Agora
-            </button>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
+              <button
+                type="button"
+                onClick={onRequestQuote}
+                className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:brightness-110 transition font-bold cursor-pointer"
+              >
+                <MessageSquare className="h-5 w-5 shrink-0" />
+                Solicitar Orçamento
+              </button>
+              <button
+                type="button"
+                onClick={onRequestCall}
+                className="inline-flex items-center justify-center gap-2 border border-white/25 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
+              >
+                <Phone className="h-5 w-5 shrink-0" />
+                Ligar Agora
+              </button>
+            </div>
+
+            <p className="mt-6 text-xs sm:text-sm text-white/65 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>Desde 2009</span>
+              <span aria-hidden>·</span>
+              <span>Frota própria segurada</span>
+              <span aria-hidden>·</span>
+              <span>Emissão de Nota Fiscal</span>
+            </p>
           </div>
-
-          <p className="mt-6 text-xs sm:text-sm text-white/65 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>Desde 2009</span>
-            <span aria-hidden>·</span>
-            <span>Frota própria segurada</span>
-            <span aria-hidden>·</span>
-            <span>Emissão de Nota Fiscal</span>
-          </p>
         </div>
 
-        {/* Vitrine da Frota Real (4 segundos) - evita esticar fotos originais em tela cheia */}
-        <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
-          <div className="w-full max-w-[430px] rounded-2xl overflow-hidden bg-[#141414] border border-white/15 shadow-2xl">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
-              {HERO_SLIDES.map((slide, idx) => (
-                <div
-                  key={slide.label}
-                  className={`absolute inset-0 transition-opacity duration-700 ${
-                    idx === slideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
-                  }`}
+        {/* Metade Direita: Montagem 2x2 com fotos reais da frota alternando a cada 4 segundos */}
+        <div className="relative w-full bg-[#0a0a0a] p-1.5 sm:p-2 lg:py-3 lg:pr-3 lg:pl-0">
+          <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            {[0, 1, 2, 3].map((slotIdx) => {
+              const activeTile = HERO_MONTAGE_SETS[setIdx][slotIdx];
+              return (
+                <button
+                  key={slotIdx}
+                  type="button"
+                  onClick={() => onSelectEquipment(activeTile.equipamento)}
+                  aria-label={`Solicitar orçamento para ${activeTile.equipamento}`}
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#141414] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand"
                 >
-                  {slide.portrait && (
-                    <img
-                      src={slide.src}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110"
-                    />
-                  )}
-                  <img
-                    src={slide.src}
-                    alt={slide.alt}
-                    width={380}
-                    height={285}
-                    fetchPriority={idx === 0 ? "high" : "auto"}
-                    className={`relative h-full w-full ${
-                      slide.portrait ? "object-contain" : "object-cover object-center"
-                    }`}
-                  />
-                </div>
-              ))}
-              <span className="absolute top-3 left-3 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">
-                Foto Real da Frota
-              </span>
-            </div>
-
-            <div className="px-4 py-3 flex items-center justify-between gap-3 bg-[#121212] border-t border-white/10">
-              <span className="text-xs font-display uppercase tracking-wider text-white/90">
-                {HERO_SLIDES[slideIdx].label}
-              </span>
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Fotos da frota">
-                {HERO_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.label}
-                    type="button"
-                    aria-label={`Ver ${slide.label}`}
-                    aria-selected={idx === slideIdx}
-                    onClick={() => setSlideIdx(idx)}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === slideIdx ? "w-5 bg-brand" : "w-1.5 bg-white/35 hover:bg-white/65"
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
+                  {HERO_MONTAGE_SETS.map((montageSet, sIdx) => {
+                    const tile = montageSet[slotIdx];
+                    return (
+                      <img
+                        key={`${sIdx}-${tile.label}`}
+                        src={tile.src}
+                        alt={tile.alt}
+                        width={380}
+                        height={285}
+                        fetchPriority={sIdx === 0 && slotIdx < 2 ? "high" : "auto"}
+                        className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 group-hover:scale-105 ${
+                          sIdx === setIdx ? "opacity-100" : "opacity-0 pointer-events-none"
+                        }`}
+                      />
+                    );
+                  })}
+                  <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
+                  <span className="relative z-10 flex h-full items-end p-2.5 sm:p-3">
+                    <span className="font-display text-[11px] sm:text-xs uppercase tracking-wider text-white/95 drop-shadow">
+                      {activeTile.label}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -339,24 +329,14 @@ function FrotaSection({ onSelectEquipment }: { onSelectEquipment: (nome: string)
               key={item.nome}
               className="group bg-[#0e0e0e] text-white rounded-xl overflow-hidden border border-black/10 shadow-sm flex flex-col"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[#1a1a1a] relative">
-                {item.portrait && (
-                  <img
-                    src={item.img}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110"
-                  />
-                )}
+              <div className="aspect-[4/3] overflow-hidden bg-[#141414] relative">
                 <img
                   src={item.img}
                   alt={item.alt}
                   loading="lazy"
                   width={380}
                   height={285}
-                  className={`relative w-full h-full group-hover:scale-105 transition-transform duration-500 ${
-                    item.portrait ? "object-contain" : "object-cover object-center"
-                  }`}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 {item.realFleetPhoto && (
                   <span className="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">
