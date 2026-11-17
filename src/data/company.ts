@@ -1,9 +1,5 @@
-import heroMunckImg from "@/assets/hero-munck-frota-real.webp";
-import heroRetroImg from "@/assets/hero-retroescavadeira-frota-real.webp";
-import heroBasculanteImg from "@/assets/hero-basculante-frota-real.webp";
-import heroMunckLatImg from "@/assets/hero-munck-lateral-frota-real.webp";
-
 import munckImg from "@/assets/caminhao-munck-locacao-sorocaba-frota-real.webp";
+import munckLatImg from "@/assets/caminhao-munck-lateral-frota-real.webp";
 import retroImg from "@/assets/retroescavadeira-locacao-sorocaba-frota-real.webp";
 import picaoImg from "@/assets/picao.webp";
 import basculanteImg from "@/assets/caminhao-basculante-locacao-sorocaba-frota-real.webp";
@@ -17,22 +13,22 @@ import outrosImg from "@/assets/geral-locacao.webp";
 
 export const HERO_SLIDES = [
   {
-    src: heroMunckImg,
+    src: munckImg,
     alt: "Caminhão Munck vermelho da frota real Nader Engenharia disponível para locação em Sorocaba e Alumínio",
     label: "Caminhão Munck · Frota Própria",
   },
   {
-    src: heroRetroImg,
+    src: retroImg,
     alt: "Retroescavadeira amarela CAT 416 da frota real Nader Engenharia para locação em Sorocaba e região",
     label: "Retroescavadeira · Frota Própria",
   },
   {
-    src: heroBasculanteImg,
+    src: basculanteImg,
     alt: "Caminhão Basculante Volkswagen da frota real Nader Engenharia para transporte em obras",
     label: "Caminhão Basculante · Frota Própria",
   },
   {
-    src: heroMunckLatImg,
+    src: munckLatImg,
     alt: "Vista lateral do Caminhão Munck com lança articulada da Nader Engenharia",
     label: "Caminhão Munck · Lança 17,0m",
   },
