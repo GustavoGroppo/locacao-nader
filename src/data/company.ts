@@ -14,66 +14,40 @@ import andaimeImg from "@/assets/andaime.webp";
 import escoramentoImg from "@/assets/escoramentos-para-locar.webp";
 import outrosImg from "@/assets/geral-locacao.webp";
 
-export interface HeroMontageTile {
+export interface HeroSlide {
   src: string;
   alt: string;
-  label: string;
-  equipamento: string;
 }
 
-export const HERO_MONTAGE_SETS: HeroMontageTile[][] = [
-  [
-    {
-      src: munckImg,
-      alt: "Caminhão Munck vermelho da frota real Nader Engenharia disponível para locação em Sorocaba e Alumínio",
-      label: "Caminhão Munck",
-      equipamento: "Caminhão Munck",
-    },
-    {
-      src: retroImg,
-      alt: "Retroescavadeira amarela CAT 416 da frota real Nader Engenharia operando em obra",
-      label: "Retroescavadeira",
-      equipamento: "Retroescavadeira",
-    },
-    {
-      src: basculanteImg,
-      alt: "Caminhão Basculante Volkswagen da frota real Nader Engenharia para transporte em obras",
-      label: "Caminhão Basculante",
-      equipamento: "Caminhão Basculante",
-    },
-    {
-      src: munckLatImg,
-      alt: "Vista lateral do Caminhão Munck com lança articulada de 17 metros da Nader Engenharia",
-      label: "Munck · Lança 17m",
-      equipamento: "Caminhão Munck",
-    },
-  ],
-  [
-    {
-      src: munckOpImg,
-      alt: "Caminhão Munck da Nader Engenharia em operação de içamento de carga",
-      label: "Munck em Operação",
-      equipamento: "Caminhão Munck",
-    },
-    {
-      src: retroRampaImg,
-      alt: "Retroescavadeira CAT 416 da frota própria Nader Engenharia pronta para mobilização",
-      label: "Retroescavadeira CAT",
-      equipamento: "Retroescavadeira",
-    },
-    {
-      src: basculanteTraseiraImg,
-      alt: "Caminhão Basculante trucado da frota real Nader Engenharia para retirada de entulho e terra",
-      label: "Basculante Trucado",
-      equipamento: "Caminhão Basculante",
-    },
-    {
-      src: picaoImg,
-      alt: "Equipamento com picão demolidor hidráulico para rompimento de concreto e rochas",
-      label: "Picão Demolidor",
-      equipamento: "Retroescavadeira com Picão",
-    },
-  ],
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: munckImg,
+    alt: "Caminhão Munck Cap. 8T com lança de 17m e cesto aéreo da Nader Engenharia",
+  },
+  {
+    src: retroImg,
+    alt: "Retroescavadeira com concha e picão demolidor da Nader Engenharia",
+  },
+  {
+    src: basculanteImg,
+    alt: "Caminhão Basculante 12m³ da Nader Engenharia",
+  },
+  {
+    src: munckOpImg,
+    alt: "Caminhão Munck da Nader Engenharia em operação de içamento",
+  },
+  {
+    src: retroRampaImg,
+    alt: "Retroescavadeira CAT 416 da Nader Engenharia pronta para mobilização",
+  },
+  {
+    src: basculanteTraseiraImg,
+    alt: "Caminhão Basculante 12m³ trucado da Nader Engenharia",
+  },
+  {
+    src: munckLatImg,
+    alt: "Vista lateral do Caminhão Munck com lança de 17m da Nader Engenharia",
+  },
 ];
 
 export const COMPANY = {
@@ -133,44 +107,40 @@ export interface EquipmentItem {
   condicao: string;
   img: string;
   alt: string;
-  realFleetPhoto?: boolean;
 }
 
 export const EQUIPAMENTOS_PESADOS: EquipmentItem[] = [
   {
     nome: "Caminhão Munck",
     categoria: "pesados",
-    desc: "Içamento e transporte de cargas · Capacidade até 7,0T e lança de 17,0m.",
+    desc: "Capacidade 8T, lança de 17m e cesto aéreo para içamento, transporte e altura.",
     condicao: "Diária, semanal ou mensal · Com operador certificado NR-12",
     img: munckImg,
-    alt: "Caminhão Munck vermelho da frota real Nader Engenharia disponível para locação em Sorocaba e Alumínio",
-    realFleetPhoto: true,
+    alt: "Caminhão Munck Cap. 8T com lança de 17m e cesto aéreo da Nader Engenharia",
   },
   {
     nome: "Retroescavadeira",
     categoria: "pesados",
-    desc: "Escavação, terraplanagem, valas e carregamento de materiais em obra.",
+    desc: "Com concha ou picão demolidor para escavação, terraplanagem e demolição.",
     condicao: "Diária, semanal ou mensal · Com operador certificado NR-12",
     img: retroImg,
-    alt: "Retroescavadeira amarela CAT 416 da frota real Nader Engenharia operando em obra em Sorocaba e região",
-    realFleetPhoto: true,
+    alt: "Retroescavadeira com concha e picão demolidor da Nader Engenharia",
   },
   {
     nome: "Retroescavadeira com Picão",
     categoria: "pesados",
-    desc: "Rompimento hidráulico de concreto, pisos industriais e rochas.",
+    desc: "Picão demolidor hidráulico para rompimento de concreto, pisos e rochas.",
     condicao: "Diária, semanal ou mensal · Com operador certificado NR-12",
     img: picaoImg,
-    alt: "Retroescavadeira equipada com picão demolidor hidráulico em obra de construção civil",
+    alt: "Retroescavadeira equipada com picão demolidor hidráulico em obra",
   },
   {
-    nome: "Caminhão Basculante",
+    nome: "Caminhão Basculante 12m³",
     categoria: "pesados",
-    desc: "Transporte de terra, pedra, areia e retirada de entulho de obra.",
+    desc: "Caçamba de 12m³ para transporte de terra, pedra, areia e retirada de entulho.",
     condicao: "Diária, semanal ou mensal · Frota revisada e segurada",
     img: basculanteImg,
-    alt: "Caminhão Basculante branco e vermelho da frota real Nader Engenharia para locação em Sorocaba",
-    realFleetPhoto: true,
+    alt: "Caminhão Basculante 12m³ da Nader Engenharia para locação em Sorocaba e região",
   },
 ];
 
