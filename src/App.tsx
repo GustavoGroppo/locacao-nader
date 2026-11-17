@@ -1,1057 +1,910 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  FileCheck2,
+  Lock,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Plus,
+  ShieldCheck,
+  Truck,
+  Wrench,
+  Loader2,
+} from "lucide-react";
 import logo from "@/assets/logo.webp";
-import heroImg from "@/assets/retroescavadeira-aluguel-construcao.webp";
-import retroImg from "@/assets/retroescavadeira-para-locar.webp";
-import munckImg from "@/assets/caminhao-munck.webp";
-import picaoDemImg from "@/assets/retroescavadeira-com-picao.webp";
-import basculanteImg from "@/assets/caminhao-basculante-locacao-sorocaba.webp";
-import equipImg from "@/assets/equipamentos.webp";
-import betoneiraImg from "@/assets/betoneira-aluguel.webp";
-import rompedorImg from "@/assets/rompedores-para-alugar.webp";
-import serraImg from "@/assets/serra-clipper-aluguel.webp";
-import andaimeImg from "@/assets/andaime-para-locacao.webp";
-import escoramentoImg from "@/assets/escoramentos-para-locar.webp";
-import outrosImg from "@/assets/geral-locacao.webp";
+import heroImg from "@/assets/locacao-equipamentos-construcao-civil-sorocaba-hero.webp";
+import {
+  ALL_EQUIPAMENTOS,
+  buildWhatsAppUrl,
+  CIDADES_ATENDIDAS,
+  COMPANY,
+  EQUIPAMENTOS_COMPACTOS,
+  EQUIPAMENTOS_PESADOS,
+  formatPhoneBR,
+} from "@/data/company";
+import { LeadCaptureModal, type LeadModalRequest } from "@/components/LeadCaptureModal";
+import { LegalModal, type LegalDocType } from "@/components/LegalModals";
+import { CookieBanner } from "@/components/CookieBanner";
+import { saveLeadToSupabase } from "@/lib/supabase";
 
-// TODO: substituir pelo telefone real da Nader Engenharia
-const PHONE = "5515999999999";
-const PHONE_DISPLAY = "(15) 99999-9999";
-const WA_MSG = encodeURIComponent(
-  "Olá! Acessei o site da Nader Engenharia e gostaria de tirar algumas dúvidas sobre a locação de equipamentos para construção civil.",
-);
-const WA_URL = `https://wa.me/${PHONE}?text=${WA_MSG}`;
-const TEL_URL = `tel:+${PHONE}`;
-
-function waLink(equip?: string) {
-  const msg = equip
-    ? `Olá! Acessei o site da Nader Engenharia e gostaria de solicitar um orçamento para a locação de: *${equip}*. Vocês teriam disponibilidade para a minha região?`
-    : "Olá! Acessei o site da Nader Engenharia e gostaria de tirar algumas dúvidas sobre a locação de equipamentos para construção civil.";
-  return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
-}
-
-const cidades = [
-  "Sorocaba",
-  "Votorantim",
-  "Itu",
-  "Boituva",
-  "Pilar do Sul",
-  "Capela do Alto",
-  "Araçoiaba da Serra",
-  "Porto Feliz",
-  "Alumínio",
-  "São Roque",
-];
-
-const grandes = [
+const PILARES = [
   {
-    nome: "Caminhão Munck",
-    desc: "Capacidade até 7,0T · lança de 17,0m",
-    img: munckImg,
+    icon: ShieldCheck,
+    titulo: "Operadores Certificados NR-12",
+    desc: "Equipe treinada e habilitada para operação segura de munck e retroescavadeira.",
   },
   {
-    nome: "Retroescavadeira",
-    desc: "Escavação e movimentação de terra",
-    img: retroImg,
+    icon: Wrench,
+    titulo: "Manutenção e Garantia Operacional",
+    desc: "Frota revisada preventivamente, com reposição ágil em caso de falha técnica.",
   },
   {
-    nome: "Retroescavadeira com Picão",
-    desc: "Demolição de concreto · 3.500 kg",
-    img: picaoDemImg,
+    icon: Truck,
+    titulo: "Entrega Pontual na Região",
+    desc: "Base estratégica em Alumínio/SP atendendo Sorocaba e cidades vizinhas.",
   },
   {
-    nome: "Caminhão Basculante",
-    desc: "Transporte de materiais e entulho",
-    img: basculanteImg,
+    icon: FileCheck2,
+    titulo: "Empresa Ativa desde 2009 + NF",
+    desc: "Contrato transparente, emissão de Nota Fiscal e cancelamento justo.",
   },
 ];
 
-const pequenos = [
-  { nome: "Betoneiras", desc: "Para preparo de concreto em obra", img: betoneiraImg },
-  { nome: "Rompedores", desc: "11 kg, 16 kg e 30 kg", img: rompedorImg },
-  { nome: "Serra Clipper", desc: "Corte de pisos e materiais", img: serraImg },
-  { nome: "Andaimes", desc: "Estrutura modular sob medida", img: andaimeImg },
-  { nome: "Escoramentos", desc: "Lajes e estruturas", img: escoramentoImg },
-  { nome: "Outros equipamentos", desc: "Consulte disponibilidade", img: outrosImg },
-];
-
-const diferenciais = [
+const FAQS_ESSENCIAIS = [
   {
-    titulo: "Operadores com certificação NR-12",
-    desc: "Toda a equipe operacional possui certificações e cursos NR-12 em dia, garantindo total segurança e conformidade legal.",
+    q: "Como funcionam os prazos e modalidades de locação?",
+    a: "Trabalhamos com locação diária, semanal e mensal, conforme a necessidade da sua obra. Os valores são informados de forma transparente antes da contratação, considerando equipamento, prazo, frete e operador.",
   },
   {
-    titulo: "Equipamentos revisados e segurados",
-    desc: "Frota moderna segurada e com plano rigoroso de manutenção preventiva para evitar imprevistos e atrasos na sua obra.",
+    q: "Qual a garantia se o equipamento apresentar problema?",
+    a: "Todos os equipamentos passam por manutenção preventiva. Em caso de falha técnica não causada por mau uso, garantimos suporte prioritário ou substituição ágil sem cobrança pelas horas/dias parados.",
   },
   {
-    titulo: "Atendimento em Sorocaba e região",
-    desc: "Suporte logístico rápido e eficiente cobrindo Sorocaba, Votorantim, Itu, Boituva, Porto Feliz e cidades próximas.",
+    q: "Como funciona o cancelamento ou reembolso?",
+    a: "Cancelamentos solicitados antes da saída do equipamento da base são gratuitos, com reembolso integral de eventual sinal. Após a mobilização, cobram-se apenas custos efetivos de deslocamento e diárias utilizadas.",
   },
   {
-    titulo: "Orçamento sem compromisso em 24h",
-    desc: "Solicite cotações completas sem custo por telefone ou WhatsApp e receba os valores em até 24 horas.",
-  },
-  {
-    titulo: "Pontualidade garantida",
-    desc: "Comprometimento absoluto com cronogramas: equipamentos entregues e retirados estritamente nos prazos combinados.",
-  },
-  {
-    titulo: "Suporte direto via WhatsApp",
-    desc: "Canal operacional direto no WhatsApp para tirar dúvidas, solicitar manutenções de urgência ou novos equipamentos.",
-  },
-];
-
-const faqs = [
-  {
-    q: "Vocês alugam equipamentos para pequenas obras?",
-    a: "Sim. Atendemos desde pequenas reformas até obras de grande porte, com locação diária, semanal ou mensal.",
-  },
-  {
-    q: "É possível solicitar orçamento online?",
-    a: "Sim. Você pode solicitar orçamento pelo WhatsApp ou telefone a qualquer hora. O atendimento operacional ocorre no local da obra.",
-  },
-  {
-    q: "Os equipamentos têm manutenção preventiva?",
-    a: "Todos os nossos equipamentos seguem um plano de manutenção preventiva para garantir desempenho e segurança em obra.",
-  },
-  {
-    q: "Vocês trabalham com locação diária?",
-    a: "Sim, oferecemos locação diária, semanal e mensal — com a flexibilidade que sua obra precisa.",
-  },
-  {
-    q: "Vocês atendem fora de Sorocaba?",
-    a: "Sim. Atendemos Sorocaba, Votorantim, Alumínio, Mairinque, São Roque, Araçariguama, Salto de Pirapora, Araçoiaba da Serra e Piedade.",
-  },
-  {
-    q: "Qual o prazo de entrega dos equipamentos?",
-    a: "Trabalhamos com atendimento ágil. O prazo depende da disponibilidade e da localização da obra — confirmamos no momento do orçamento.",
-  },
-  {
-    q: "Os operadores são certificados?",
-    a: "Sim. Toda a equipe operacional possui certificados e cursos em dia, conforme as normas do setor.",
-  },
-  {
-    q: "E se o equipamento apresentar problema durante a locação?",
-    a: "Nossa equipe oferece suporte técnico durante todo o período de locação. Em caso de falha, providenciamos reposição ou manutenção com agilidade para não parar sua obra.",
-  },
-  {
-    q: "É necessário operador para usar os equipamentos grandes?",
-    a: "Para equipamentos como retroescavadeira e caminhão munck, disponibilizamos operadores certificados e treinados. Consulte disponibilidade no momento do orçamento.",
-  },
-  {
-    q: "Vocês emitem nota fiscal?",
-    a: "Sim. Somos empresa regularmente constituída, CNPJ 10.633.547/0001-88, e emitimos nota fiscal para todos os serviços.",
+    q: "Vocês atendem pequenas obras e emitem Nota Fiscal?",
+    a: "Sim. Atendemos desde pequenas reformas residenciais até obras industriais e comerciais, com emissão de Nota Fiscal pela Nader Engenharia e Construção Ltda (CNPJ 10.633.547/0001-88).",
   },
 ];
 
 export default function App() {
+  const [modalReq, setModalReq] = useState<LeadModalRequest>({
+    open: false,
+    equipamento: "Caminhão Munck",
+    intent: "whatsapp",
+    origem: "hero",
+  });
+  const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
+  const [forceCookieBanner, setForceCookieBanner] = useState(false);
+
+  const openLeadModal = (opts: {
+    equipamento?: string;
+    intent?: "whatsapp" | "telefone";
+    origem: string;
+  }) => {
+    setModalReq({
+      open: true,
+      equipamento: opts.equipamento || "Caminhão Munck",
+      intent: opts.intent || "whatsapp",
+      origem: opts.origem,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-white text-ink font-sans antialiased pb-20 sm:pb-0">
-      <Header />
-      <Hero />
-      <TrustBar />
-      <Equipamentos />
-      <FormOrcamento />
-      <ComoFunciona />
-      <Diferenciais />
-      <Cidades />
-      <FAQ />
-      <FinalCTA />
-      <Footer />
-      <FloatingWhats />
-      <MobileBottomBar />
+      <Header onRequestQuote={() => openLeadModal({ origem: "header_orcamento" })} />
+
+      <main>
+        <Hero
+          onRequestQuote={() => openLeadModal({ origem: "hero_whatsapp" })}
+          onRequestCall={() => openLeadModal({ intent: "telefone", origem: "hero_telefone" })}
+        />
+
+        <FrotaSection
+          onSelectEquipment={(nome) => openLeadModal({ equipamento: nome, origem: `card_${nome}` })}
+        />
+
+        <DiferenciaisCoberturaSection />
+
+        <OrcamentoInlineSection onOpenLegal={setLegalDoc} />
+      </main>
+
+      <Footer
+        onRequestQuote={(intent) => openLeadModal({ intent, origem: `footer_${intent}` })}
+        onOpenLegal={setLegalDoc}
+        onOpenCookies={() => setForceCookieBanner(true)}
+      />
+
+      <FloatingWhatsButton onClick={() => openLeadModal({ origem: "botao_flutuante_whatsapp" })} />
+
+      <MobileBottomBar
+        onCall={() => openLeadModal({ intent: "telefone", origem: "mobile_bar_telefone" })}
+        onWhats={() => openLeadModal({ origem: "mobile_bar_whatsapp" })}
+      />
+
+      <LeadCaptureModal
+        request={modalReq}
+        onClose={() => setModalReq((prev) => ({ ...prev, open: false }))}
+        onOpenLegal={setLegalDoc}
+      />
+
+      <LegalModal doc={legalDoc} onSelectDoc={setLegalDoc} onClose={() => setLegalDoc(null)} />
+
+      <CookieBanner
+        forceOpen={forceCookieBanner}
+        onCloseForce={() => setForceCookieBanner(false)}
+        onOpenLegal={setLegalDoc}
+      />
     </div>
   );
 }
 
-function Header() {
+function Header({ onRequestQuote }: { onRequestQuote: () => void }) {
   return (
-    <header className="sticky top-0 z-40 bg-black border-b border-black/40">
-      <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-3">
+    <header className="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-white/10">
+      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+        <a href="#" className="flex items-center gap-3 shrink-0">
           <img
             src={logo}
-            alt="Nader Engenharia"
-            width={60}
-            height={40}
-            className="h-10 w-auto invert"
+            alt="Logo Nader Engenharia"
+            width={52}
+            height={36}
+            className="h-9 w-auto invert"
           />
           <span className="flex flex-col leading-none">
             <span className="font-display text-white text-lg sm:text-xl tracking-wide">
               NADER <span className="text-brand">ENGENHARIA</span>
             </span>
-            <span className="font-display text-[8px] sm:text-[9px] tracking-[0.25em] text-white/80 uppercase mt-0.5">
+            <span className="font-sans text-[10px] tracking-[0.18em] text-white/65 uppercase mt-0.5">
               Locação de Equipamentos
             </span>
           </span>
         </a>
-        <div className="hidden sm:flex items-center gap-5">
-          <div className="hidden md:flex items-center gap-2 text-white/90 font-display tracking-wide hover:text-brand transition cursor-default">
-            <PhoneIcon className="h-4 w-4 text-brand" />
-            <span className="text-sm font-semibold tracking-wider">// TELEFONE</span>
-          </div>
-          <a
-            href={WA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-brand text-black font-display uppercase tracking-wide px-4 py-2 hover:brightness-110 transition text-sm font-bold"
-          >
+
+        <nav className="hidden md:flex items-center gap-7 text-sm text-white/80 font-medium">
+          <a href="#frota" className="hover:text-brand transition">
+            Frota e Equipamentos
+          </a>
+          <a href="#diferenciais" className="hover:text-brand transition">
+            Diferenciais
+          </a>
+          <a href="#orcamento" className="hover:text-brand transition">
             Orçamento
           </a>
-        </div>
+        </nav>
+
+        <button
+          type="button"
+          onClick={onRequestQuote}
+          className="bg-brand text-black font-display uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-lg hover:brightness-110 transition text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          Solicitar Orçamento
+        </button>
       </div>
     </header>
   );
 }
 
-function Hero() {
+function Hero({
+  onRequestQuote,
+  onRequestCall,
+}: {
+  onRequestQuote: () => void;
+  onRequestCall: () => void;
+}) {
   return (
-    <section className="relative bg-black text-white">
+    <section className="relative bg-black text-white overflow-hidden">
       <div className="absolute inset-0">
         <img
           src={heroImg}
-          alt="Retroescavadeira amarela operando em obra de construção civil em Sorocaba"
-          width={1200}
-          height={760}
-          className="h-full w-full object-cover opacity-80"
+          alt="Caminhão Munck e Retroescavadeira para locação em obra de construção civil em Sorocaba e Alumínio"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          className="h-full w-full object-cover object-center opacity-85"
         />
-        {/* Vertical wash to seat the hero into the page */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/90" />
-        {/* Left-side darken behind the text for contrast & legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/70 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35" />
       </div>
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-28 lg:py-36">
-        <div className="max-w-3xl">
-          <span className="inline-block bg-brand text-black px-3 py-1 font-display text-sm tracking-wide mb-5">
-            SOROCABA E REGIÃO
-          </span>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] uppercase">
-            Locação de Equipamentos para{" "}
-            <span className="text-brand">Construção Civil</span> em Sorocaba
+
+      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-28 lg:py-32">
+        <div className="max-w-2xl">
+          <p className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-brand font-semibold">
+            Alumínio, Sorocaba e Região
+          </p>
+          <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.06] uppercase">
+            Locação de Equipamentos para <span className="text-brand">Construção Civil</span>
           </h1>
-          <p className="mt-5 text-lg sm:text-xl text-white/85 max-w-2xl">
-            Retroescavadeira, Caminhão Munck, Basculante e muito mais.
-            Operadores certificados. Atendimento ágil. Orçamento em 24h.
+          <p className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+            Caminhão Munck, Retroescavadeira, Caminhão Basculante e equipamentos para obra com frota
+            própria, revisão preventiva e operadores certificados NR-12.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 items-stretch sm:items-center w-full sm:w-auto">
-            <div className="flex flex-col items-stretch sm:items-start w-full sm:w-auto">
-              <a
-                href={WA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-base sm:text-lg px-6 py-4 hover:brightness-110 transition shadow-[0_0_0_4px_rgba(245,168,0,0.15)] w-full sm:w-auto text-center"
-              >
-                <WhatsIcon className="h-5 w-5 shrink-0" />
-                Solicitar orçamento agora
-              </a>
-              <p className="mt-2.5 text-xs text-white/60 font-sans tracking-wide text-center sm:text-left sm:pl-1">
-                Resposta em até 24 horas • Sem compromisso
-              </p>
-            </div>
-            <a
-              href={TEL_URL}
-              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-6 py-4 hover:bg-white hover:text-black transition h-[56px] sm:h-[60px] w-full sm:w-auto text-center"
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <button
+              type="button"
+              onClick={onRequestQuote}
+              className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:brightness-110 transition font-bold cursor-pointer"
             >
-              <PhoneIcon className="h-5 w-5 shrink-0" />
+              <MessageSquare className="h-5 w-5 shrink-0" />
+              Solicitar Orçamento
+            </button>
+            <button
+              type="button"
+              onClick={onRequestCall}
+              className="inline-flex items-center justify-center gap-2 border border-white/35 bg-black/40 backdrop-blur-sm text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
+            >
+              <Phone className="h-5 w-5 shrink-0" />
               Ligar Agora
-            </a>
+            </button>
           </div>
-          <p className="mt-5 text-xs text-white/70">
-            Braço operacional da Nader Engenharia · Equipamentos revisados · Operadores certificados
+
+          <p className="mt-6 text-xs sm:text-sm text-white/70 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>Desde 2009</span>
+            <span aria-hidden>·</span>
+            <span>Frota própria segurada</span>
+            <span aria-hidden>·</span>
+            <span>Emissão de Nota Fiscal</span>
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
-            <Badge>Equipamentos revisados</Badge>
-            <Badge>Operadores certificados</Badge>
-            <Badge>Atendimento 24h</Badge>
-          </div>
-          
-          {/* Métricas de Credibilidade */}
-          <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-3 gap-2 sm:gap-6">
-            <div className="flex flex-col">
-              <span className="text-2xl sm:text-3xl font-display font-black text-brand">10+ Anos</span>
-              <span className="text-[10px] sm:text-xs text-white/70 uppercase font-display tracking-wider mt-1">De experiência</span>
-            </div>
-            <div className="border-l border-white/15 pl-3 sm:pl-6 flex flex-col">
-              <span className="text-2xl sm:text-3xl font-display font-black text-brand">Própria</span>
-              <span className="text-[10px] sm:text-xs text-white/70 uppercase font-display tracking-wider mt-1">Frota completa</span>
-            </div>
-            <div className="border-l border-white/15 pl-3 sm:pl-6 flex flex-col">
-              <span className="text-2xl sm:text-3xl font-display font-black text-brand">+10</span>
-              <span className="text-[10px] sm:text-xs text-white/70 uppercase font-display tracking-wider mt-1">Cidades atendidas</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function Badge({ children }: { children: React.ReactNode }) {
+function FrotaSection({ onSelectEquipment }: { onSelectEquipment: (nome: string) => void }) {
   return (
-    <span className="inline-flex items-center gap-2">
-      <span className="h-2 w-2 bg-brand" />
-      <span className="font-medium">{children}</span>
-    </span>
-  );
-}
-
-function TrustBar() {
-  const items = [
-    "Equipamentos com manutenção preventiva",
-    "Operadores com certificados e cursos em dia",
-    "Locação diária, semanal e mensal",
-    "Atendimento em Sorocaba e região",
-  ];
-  return (
-    <section className="bg-[#1c1c1c] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {items.map((t) => (
-          <div key={t} className="flex items-start gap-3">
-            <CheckIcon className="h-5 w-5 text-brand shrink-0 mt-0.5" />
-            <span className="text-sm sm:text-base">{t}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ImagePlaceholder({ label }: { label: string }) {
-  return (
-    <div className="w-full h-full bg-[#121212] flex flex-col items-center justify-center text-center p-6 min-h-[220px] border border-white/5 select-none aspect-[4/3]">
-      <span className="text-brand text-xs uppercase tracking-[0.2em] font-display font-medium mb-1.5 opacity-80">Nader Engenharia</span>
-      <span className="text-white text-base font-display uppercase tracking-wide font-bold max-w-[200px]">{label}</span>
-      <span className="text-white/40 text-[10px] uppercase tracking-widest mt-4 py-1 px-2.5 bg-white/5 rounded-full border border-white/5">Foto em breve</span>
-    </div>
-  );
-}
-
-function Equipamentos() {
-  return (
-    <section id="equipamentos" className="py-20 bg-white">
-      <div className="mx-auto max-w-7xl px-4">
-        <SectionHead
-          eyebrow="Frota completa"
-          title="O que você pode alugar"
-          desc="Equipamentos pesados e ferramentas para obras de todos os portes."
-        />
-
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {["Diária", "Semanal", "Mensal"].map((p) => (
-            <span
-              key={p}
-              className="inline-flex items-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-sm px-4 py-2"
-            >
-              <CheckIcon className="h-4 w-4" />
-              Locação {p}
-            </span>
-          ))}
+    <section id="frota" className="py-16 sm:py-20 bg-white">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="max-w-2xl">
+          <span className="font-display text-xs tracking-[0.2em] uppercase text-brand font-semibold">
+            Frota &amp; Equipamentos
+          </span>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl uppercase text-ink">
+            Máquinas Pesadas e Compactas
+          </h2>
+          <p className="mt-2.5 text-neutral-600 text-sm sm:text-base">
+            Fotos reais da nossa linha pesada em operação. Escolha o equipamento e solicite seu
+            orçamento em segundos.
+          </p>
         </div>
 
-        <h3 className="font-display text-2xl mt-12 mb-6 border-l-4 border-brand pl-3 text-ink">
-          Equipamentos Grandes
+        {/* Linha Pesada */}
+        <h3 className="font-display text-xl sm:text-2xl mt-10 mb-5 border-l-4 border-brand pl-3 text-ink">
+          Linha Pesada — Frota Própria
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {grandes.map((e) => (
+          {EQUIPAMENTOS_PESADOS.map((item) => (
             <article
-              key={e.nome}
-              className="group bg-black text-white border border-black overflow-hidden flex flex-col"
+              key={item.nome}
+              className="group bg-[#0e0e0e] text-white rounded-xl overflow-hidden border border-black/10 shadow-sm flex flex-col"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[#1c1c1c] flex items-center justify-center">
-                {e.img ? (
-                  <img
-                    src={e.img}
-                    alt={e.nome}
-                    loading="lazy"
-                    width={400}
-                    height={300}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <ImagePlaceholder label={e.nome} />
+              <div className="aspect-[4/3] overflow-hidden bg-[#1a1a1a] relative">
+                <img
+                  src={item.img}
+                  alt={item.alt}
+                  loading="lazy"
+                  width={720}
+                  height={510}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                {item.realFleetPhoto && (
+                  <span className="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">
+                    Foto Real da Frota
+                  </span>
                 )}
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <h4 className="font-display text-xl text-white">{e.nome}</h4>
-                <span className="inline-block bg-brand/10 text-brand border border-brand/20 text-[10px] px-2 py-0.5 rounded-full mt-1.5 font-sans font-semibold w-fit uppercase tracking-wider">
-                  Consulte o valor
-                </span>
-                <p className="mt-2.5 text-sm text-white/75 flex-1">{e.desc}</p>
-                <a
-                  href={waLink(e.nome)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition w-full"
+                <h4 className="font-display text-xl text-white">{item.nome}</h4>
+                <p className="mt-2 text-sm text-white/75 flex-1 leading-relaxed">{item.desc}</p>
+                <p className="mt-3 text-[11px] text-brand/90 font-medium">{item.condicao}</p>
+                <button
+                  type="button"
+                  onClick={() => onSelectEquipment(item.nome)}
+                  className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 rounded-lg hover:brightness-110 transition w-full font-bold cursor-pointer"
                 >
-                  Solicitar
-                  <ArrowIcon className="h-4 w-4" />
-                </a>
+                  Cotar {item.nome.split(" ")[0]}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
               </div>
             </article>
           ))}
         </div>
 
-        <h3 className="font-display text-2xl mt-14 mb-6 border-l-4 border-brand pl-3 text-ink">
-          Equipamentos Pequenos
+        {/* Linha Compacta */}
+        <h3 className="font-display text-xl sm:text-2xl mt-12 mb-5 border-l-4 border-brand pl-3 text-ink">
+          Equipamentos para Canteiro
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {pequenos.map((e) => {
-            const isEscoramento = e.nome === "Escoramentos";
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {EQUIPAMENTOS_COMPACTOS.map((item) => {
+            const isCover = item.nome === "Andaimes" || item.nome === "Escoramentos";
             return (
               <article
-                key={e.nome}
-                className="group bg-white text-ink border border-neutral-200/80 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow"
+                key={item.nome}
+                className="group bg-white border border-neutral-200 rounded-xl overflow-hidden flex flex-col hover:shadow-md transition-shadow"
               >
-                <div className={`aspect-[4/3] overflow-hidden bg-white flex items-center justify-center border-b border-neutral-100 ${isEscoramento ? "p-0" : "p-4"}`}>
-                  {e.img ? (
-                    <img
-                      src={e.img}
-                      alt={e.nome}
-                      loading="lazy"
-                      width={400}
-                      height={300}
-                      className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
-                        isEscoramento ? "object-cover" : "object-contain"
-                      }`}
-                    />
-                  ) : (
-                    <ImagePlaceholder label={e.nome} />
-                  )}
+                <div
+                  className={`aspect-[16/10] overflow-hidden bg-white border-b border-neutral-100 flex items-center justify-center ${
+                    isCover ? "p-0" : "p-4"
+                  }`}
+                >
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    loading="lazy"
+                    width={640}
+                    height={400}
+                    className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${
+                      isCover ? "object-cover" : "object-contain"
+                    }`}
+                  />
                 </div>
                 <div className="p-5 flex-1 flex flex-col">
-                  <h4 className="font-display text-xl text-ink font-bold">{e.nome}</h4>
-                  <span className="inline-block bg-brand/10 text-brand border border-brand/20 text-[10px] px-2 py-0.5 rounded-full mt-1.5 font-sans font-semibold w-fit uppercase tracking-wider">
-                    Consulte o valor
-                  </span>
-                  <p className="mt-2.5 text-sm text-ink-soft/85 flex-1">{e.desc}</p>
-                  <a
-                    href={waLink(e.nome)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wide text-sm px-4 py-2.5 hover:brightness-110 transition w-full"
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h4 className="font-display text-lg text-ink font-bold">{item.nome}</h4>
+                    <span className="text-[11px] font-medium text-neutral-500">Sob consulta</span>
+                  </div>
+                  <p className="mt-1.5 text-sm text-neutral-600 flex-1">{item.desc}</p>
+                  <p className="mt-2.5 text-[11px] text-neutral-500">{item.condicao}</p>
+                  <button
+                    type="button"
+                    onClick={() => onSelectEquipment(item.nome)}
+                    className="mt-4 inline-flex items-center justify-center gap-2 bg-neutral-900 text-white font-display uppercase tracking-wide text-xs px-4 py-2.5 rounded-lg hover:bg-brand hover:text-black transition w-full font-bold cursor-pointer"
                   >
-                    Solicitar
-                    <ArrowIcon className="h-4 w-4" />
-                  </a>
+                    Solicitar Orçamento
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </article>
             );
           })}
         </div>
-      </div>
-    </section>
-  );
-}
 
-function ComoFunciona() {
-  const passos = [
-    {
-      num: "01",
-      titulo: "Entre em contato",
-      desc: "Nos diga qual equipamento precisa e a data da obra.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-10 h-10 text-brand">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
-      )
-    },
-    {
-      num: "02",
-      titulo: "Receba o orçamento",
-      desc: "Retornamos em até 24 horas com valores e disponibilidade.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-10 h-10 text-brand">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-        </svg>
-      )
-    },
-    {
-      num: "03",
-      titulo: "Equipamento na obra",
-      desc: "Entregamos com operador certificado, no prazo combinado.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-10 h-10 text-brand">
-          <rect x="1" y="3" width="15" height="13" />
-          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-          <circle cx="5.5" cy="18.5" r="2.5" />
-          <circle cx="18.5" cy="18.5" r="2.5" />
-        </svg>
-      )
-    }
-  ];
-
-  return (
-    <section id="como-funciona" className="py-20 lg:py-24 bg-[#f9f9f9] border-y border-black/5">
-      <div className="mx-auto max-w-7xl px-4">
-        <SectionHead
-          eyebrow="Processo Simples"
-          title="Como Funciona"
-          desc="Locação sem burocracia do contato inicial até a entrega final na sua obra."
-        />
-        
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10">
-          {passos.map((p) => (
-            <div key={p.num} className="relative flex flex-col items-center md:items-start text-center md:text-left bg-white p-8 rounded-xl border border-black/5 shadow-sm hover:shadow-md transition">
-              {/* Número Indicador */}
-              <span className="absolute top-4 right-6 font-display text-4xl font-extrabold text-black/5">{p.num}</span>
-              
-              {/* Ícone */}
-              <div className="mb-6 p-4 bg-black rounded-lg inline-block">
-                {p.icon}
-              </div>
-              
-              {/* Conteúdo */}
-              <h3 className="font-display text-2xl uppercase mb-3 text-ink">{p.titulo}</h3>
-              <p className="text-ink-soft/85 text-sm sm:text-base leading-relaxed">{p.desc}</p>
-            </div>
-          ))}
+        {/* Transparência na Oferta */}
+        <div className="mt-10 rounded-xl bg-neutral-50 border border-neutral-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 text-xs sm:text-sm text-neutral-700">
+          <CheckCircle2 className="h-5 w-5 text-brand shrink-0" />
+          <p>
+            <strong>Transparência na Oferta:</strong> os valores variam conforme o equipamento,
+            modalidade (diária, semanal ou mensal), distância da obra e necessidade de operador
+            certificado. Todas as condições e fretes são detalhados na proposta antes do fechamento,
+            sem taxas ocultas.
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-function Diferenciais() {
-  return (
-    <section className="py-20 bg-[#0a0a0a] text-white relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `url(${equipImg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
-      <div className="relative mx-auto max-w-7xl px-4">
-        <SectionHead
-          eyebrow="Por que escolher"
-          title="Por que a Nader Engenharia?"
-          desc="Solidez, experiência e agilidade que sua obra precisa."
-          dark
-        />
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {diferenciais.map((d, i) => (
-            <div
-              key={d.titulo}
-              className="border border-white/15 bg-black/60 backdrop-blur-sm p-6 hover:border-brand transition"
-            >
-              <div className="h-10 w-10 bg-brand text-black font-display flex items-center justify-center text-lg mb-4">
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <h3 className="font-display text-xl text-white">{d.titulo}</h3>
-              <p className="mt-2 text-white/75 text-sm leading-relaxed">{d.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Cidades() {
-  return (
-    <section className="py-20 bg-white">
-      <div className="mx-auto max-w-7xl px-4">
-        <SectionHead
-          eyebrow="Cobertura"
-          title="Atendemos toda a região de Sorocaba"
-          desc="Entrega e suporte em todas as cidades abaixo."
-        />
-        <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {cidades.map((c) => (
-            <div
-              key={c}
-              className="group flex items-center gap-3 border-2 border-black/10 bg-white px-4 py-4 hover:border-brand hover:bg-black hover:text-white transition"
-            >
-              <span className="shrink-0 h-9 w-9 bg-brand text-black flex items-center justify-center group-hover:bg-white transition">
-                <PinIcon className="h-5 w-5" />
-              </span>
-              <span className="font-display uppercase tracking-wide text-sm">{c}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 text-center text-ink-soft/85">
-          Não encontrou sua cidade?{" "}
-          <a
-            href={WA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-display uppercase tracking-wide border-b-2 border-brand text-ink hover:text-brand transition"
-          >
-            Entre em contato — atendemos toda a região.
-          </a>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function FAQ() {
-  const [open, setOpen] = useState<number | null>(null);
-  return (
-    <section className="py-20 bg-[#f5f5f5]">
-      <div className="mx-auto max-w-4xl px-4">
-        <SectionHead
-          eyebrow="Dúvidas"
-          title="Perguntas Frequentes"
-        />
-        <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
-          {faqs.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={f.q}>
-                <button
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 py-5 text-left text-ink"
-                >
-                  <span className="font-display text-lg uppercase tracking-wide">
-                    {f.q}
-                  </span>
-                  <span
-                    className={`h-8 w-8 shrink-0 flex items-center justify-center bg-brand text-black font-bold transition ${
-                      isOpen ? "rotate-45" : ""
-                    }`}
-                  >
-                    +
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="pb-5 text-ink-soft/80 leading-relaxed">
-                    {f.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FinalCTA() {
-  return (
-    <section className="bg-black text-white py-20 relative">
-      <div className="mx-auto max-w-4xl px-4 text-center">
-        <h2 className="font-display text-3xl sm:text-5xl uppercase leading-tight text-white">
-          Precisa de equipamento para sua obra?{" "}
-          <span className="text-brand">Fale agora.</span>
-        </h2>
-        <p className="mt-4 text-lg text-white/80">
-          Orçamento rápido. Sem complicação. Atendemos Sorocaba e região.
-        </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center w-full max-w-md mx-auto sm:max-w-none">
-          <a
-            href={WA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-brand text-black font-display uppercase tracking-wider text-base sm:text-lg px-7 py-4 hover:brightness-110 transition w-full sm:w-auto text-center"
-          >
-            <WhatsIcon className="h-5 w-5 shrink-0" />
-            Chamar no WhatsApp
-          </a>
-          <a
-            href={TEL_URL}
-            className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-display uppercase tracking-wider px-7 py-4 hover:bg-white hover:text-black transition w-full sm:w-auto h-[56px] sm:h-[60px] text-center"
-          >
-            <PhoneIcon className="h-5 w-5 shrink-0" />
-            Ligar Agora
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FormOrcamento() {
-  const [nome, setNome] = useState("");
-  const [whats, setWhats] = useState("");
-  const [cidade, setCidade] = useState("");
-  const [equipamento, setEquipamento] = useState("Caminhão Munck");
-  const [periodo, setPeriodo] = useState("Diária");
-  const [mensagem, setMensagem] = useState("");
-
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, "");
-    if (value.length > 11) value = value.slice(0, 11);
-    
-    if (value.length > 6) {
-      value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
-    } else if (value.length > 2) {
-      value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
-    } else if (value.length > 0) {
-      value = `(${value}`;
-    }
-    setWhats(value);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!nome || !whats || !cidade) {
-      alert("Por favor, preencha todos os campos obrigatórios (*).");
-      return;
-    }
-    
-    const obs = mensagem.trim() ? mensagem : "Nenhuma";
-    const formattedMsg = `Olá! Gostaria de um orçamento. Nome: ${nome} | Cidade: ${cidade} | Equipamento: ${equipamento} | Período: ${periodo} | Obs: ${obs}`;
-    const waUrl = `https://wa.me/${PHONE}?text=${encodeURIComponent(formattedMsg)}`;
-    
-    window.open(waUrl, "_blank");
-  };
+function DiferenciaisCoberturaSection() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section id="solicite-seu-orcamento" className="py-20 lg:py-24 bg-white">
-      <div className="mx-auto max-w-3xl px-4">
-        <div className="bg-[#0a0a0a] text-white p-8 sm:p-12 rounded-2xl shadow-xl relative overflow-hidden border border-white/5">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-32 h-32 bg-brand/10 rounded-full blur-3xl" />
-          
-          <div className="relative text-center mb-10">
-            <span className="text-brand text-xs uppercase tracking-[0.2em] font-display font-semibold">Orçamento Rápido</span>
-            <h2 className="text-3xl sm:text-4xl font-display uppercase mt-2">Solicite seu Orçamento</h2>
-            <p className="text-white/60 text-sm mt-2 font-sans">Preencha os dados abaixo e envie a solicitação diretamente no nosso WhatsApp.</p>
+    <section
+      id="diferenciais"
+      className="py-16 sm:py-20 bg-neutral-50 border-y border-neutral-200/80"
+    >
+      <div className="mx-auto max-w-6xl px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        {/* Coluna Esquerda: Diferenciais + Cobertura */}
+        <div className="lg:col-span-6 space-y-6">
+          <div>
+            <span className="font-display text-xs tracking-[0.2em] uppercase text-brand font-semibold">
+              Segurança &amp; Agilidade
+            </span>
+            <h2 className="mt-2 font-display text-3xl uppercase text-ink">
+              Por que escolher a Nader
+            </h2>
           </div>
 
-          <form onSubmit={handleSubmit} className="relative space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Nome Completo *</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Seu nome completo"
-                  value={nome}
-                  onChange={(e) => setNome(e.target.value)}
-                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
-                />
-              </div>
-              <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Telefone / WhatsApp *</label>
-                <input
-                  type="tel"
-                  required
-                  placeholder="(15) 99999-9999"
-                  value={whats}
-                  onChange={handlePhoneChange}
-                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Cidade *</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Ex: Sorocaba - SP"
-                  value={cidade}
-                  onChange={(e) => setCidade(e.target.value)}
-                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans"
-                />
-              </div>
-              <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Equipamento desejado</label>
-                <div className="relative">
-                  <select
-                    value={equipamento}
-                    onChange={(e) => setEquipamento(e.target.value)}
-                    className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans appearance-none cursor-pointer"
-                  >
-                    <option value="Caminhão Munck">Caminhão Munck</option>
-                    <option value="Retroescavadeira">Retroescavadeira</option>
-                    <option value="Retroescavadeira com Picão">Retroescavadeira com Picão</option>
-                    <option value="Caminhão Basculante">Caminhão Basculante</option>
-                    <option value="Betoneiras">Betoneiras</option>
-                    <option value="Rompedores">Rompedores</option>
-                    <option value="Serra Clipper">Serra Clipper</option>
-                    <option value="Andaimes">Andaimes</option>
-                    <option value="Escoramentos">Escoramentos</option>
-                    <option value="Outro">Outro Equipamento</option>
-                  </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white/40">
-                    <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                      <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
-                    </svg>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {PILARES.map((p) => {
+              const Icon = p.icon;
+              return (
+                <div
+                  key={p.titulo}
+                  className="bg-white border border-neutral-200/90 rounded-xl p-4"
+                >
+                  <div className="h-9 w-9 rounded-lg bg-black text-brand flex items-center justify-center mb-3">
+                    <Icon className="h-4.5 w-4.5" />
                   </div>
+                  <h3 className="font-display text-base uppercase text-ink">{p.titulo}</h3>
+                  <p className="mt-1 text-xs text-neutral-600 leading-relaxed">{p.desc}</p>
                 </div>
-              </div>
-            </div>
+              );
+            })}
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Período estimado</label>
-                <div className="relative">
-                  <select
-                    value={periodo}
-                    onChange={(e) => setPeriodo(e.target.value)}
-                    className="w-full bg-[#121212] border border-white/10 rounded-lg py-3.5 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans appearance-none cursor-pointer"
+          <div className="pt-2">
+            <p className="text-xs font-display uppercase tracking-wider text-neutral-500 mb-2.5 flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-brand" />
+              Cidades Atendidas em Sorocaba e Região
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {CIDADES_ATENDIDAS.map((cidade) => (
+                <span
+                  key={cidade}
+                  className="text-xs bg-white border border-neutral-200 text-neutral-700 px-2.5 py-1 rounded-md"
+                >
+                  {cidade}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Coluna Direita: Dúvidas Essenciais & Garantias */}
+        <div className="lg:col-span-6">
+          <span className="font-display text-xs tracking-[0.2em] uppercase text-brand font-semibold">
+            Condições &amp; Garantias
+          </span>
+          <h2 className="mt-2 font-display text-3xl uppercase text-ink">Perguntas Frequentes</h2>
+
+          <div className="mt-6 bg-white border border-neutral-200 rounded-xl divide-y divide-neutral-200">
+            {FAQS_ESSENCIAIS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
                   >
-                    <option value="Diária">Diária</option>
-                    <option value="Semanal">Semanal</option>
-                    <option value="Mensal">Mensal</option>
-                    <option value="A definir">A definir</option>
-                  </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white/40">
-                    <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                      <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
-                    </svg>
-                  </div>
+                    <span className="font-display text-sm sm:text-base uppercase tracking-wide text-ink">
+                      {item.q}
+                    </span>
+                    <Plus
+                      className={`h-4 w-4 shrink-0 text-neutral-500 transition-transform ${
+                        isOpen ? "rotate-45 text-brand" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      {item.a}
+                    </div>
+                  )}
                 </div>
-              </div>
-              <div className="flex flex-col">
-                <label className="text-xs uppercase tracking-wider text-white/70 mb-2 font-semibold">Mensagem / Observação (Opcional)</label>
-                <textarea
-                  placeholder="Detalhes sobre a obra, local da entrega ou dúvidas"
-                  value={mensagem}
-                  onChange={(e) => setMensagem(e.target.value)}
-                  rows={1}
-                  className="w-full bg-[#121212] border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition font-sans resize-none h-[48px]"
-                />
-              </div>
-            </div>
-
-            <div className="pt-4">
-              <button
-                type="submit"
-                className="w-full bg-brand text-black font-display font-bold uppercase tracking-wider text-base py-4 px-6 rounded-lg hover:brightness-110 active:scale-[0.99] transition shadow-[0_4px_14px_rgba(245,168,0,0.2)] cursor-pointer"
-              >
-                Solicitar orçamento via WhatsApp
-              </button>
-            </div>
-          </form>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function Footer() {
+function OrcamentoInlineSection({ onOpenLegal }: { onOpenLegal: (doc: LegalDocType) => void }) {
+  const [nome, setNome] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [equipamento, setEquipamento] = useState("Caminhão Munck");
+  const [cidade, setCidade] = useState("");
+  const [consentimento, setConsentimento] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [successUrl, setSuccessUrl] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    const cleanName = nome.trim();
+    const digits = whatsapp.replace(/\D/g, "");
+
+    if (cleanName.length < 2) {
+      setErrorMsg("Informe seu nome completo.");
+      return;
+    }
+    if (digits.length < 10 || digits.length > 11) {
+      setErrorMsg("Informe um número de WhatsApp válido com DDD.");
+      return;
+    }
+    if (!consentimento) {
+      setErrorMsg("Marque a caixa de consentimento (LGPD) antes de enviar.");
+      return;
+    }
+
+    setSubmitting(true);
+
+    await saveLeadToSupabase({
+      nome: cleanName,
+      whatsapp,
+      equipamento,
+      cidade: cidade.trim() || "Não informada",
+      tipo_contato: "whatsapp",
+      origem: "formulario_pagina",
+      lgpd_consentimento: true,
+    });
+
+    const waUrl = buildWhatsAppUrl({
+      nome: cleanName,
+      whatsapp,
+      equipamento,
+      cidade: cidade.trim() || undefined,
+    });
+
+    setSubmitting(false);
+    setSuccessUrl(waUrl);
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <section id="orcamento" className="py-16 sm:py-20 bg-white">
+      <div className="mx-auto max-w-3xl px-4">
+        <div className="bg-[#0e0e0e] text-white rounded-2xl p-6 sm:p-10 shadow-xl border border-black/10">
+          <div className="text-center max-w-lg mx-auto">
+            <span className="text-brand text-xs uppercase tracking-[0.2em] font-display font-semibold">
+              Cotação Direta
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl uppercase">
+              Solicite seu Orçamento
+            </h2>
+            <p className="mt-2 text-sm text-white/70">
+              Preencha seu nome e WhatsApp abaixo para iniciar o atendimento imediato com nossa
+              equipe técnica.
+            </p>
+          </div>
+
+          {successUrl ? (
+            <div className="mt-8 bg-white/5 border border-white/10 rounded-xl p-6 text-center space-y-4">
+              <CheckCircle2 className="h-10 w-10 text-[#25D366] mx-auto" />
+              <p className="text-sm text-white/85">
+                Cadastro recebido, <strong>{nome}</strong>! Clique abaixo caso a janela do WhatsApp
+                não tenha aberto automaticamente.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a
+                  href={successUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#25D366] text-black font-display uppercase tracking-wider text-sm px-6 py-3 rounded-lg font-bold hover:brightness-110 transition"
+                >
+                  <MessageSquare className="h-4 w-4" />
+                  Abrir WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSuccessUrl(null);
+                    setConsentimento(false);
+                  }}
+                  className="inline-flex items-center gap-2 bg-white/10 text-white font-display uppercase tracking-wider text-xs px-4 py-3 rounded-lg hover:bg-white/20 transition cursor-pointer"
+                >
+                  Novo Orçamento
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+              {errorMsg && (
+                <div className="bg-red-500/15 border border-red-500/40 text-red-200 text-xs px-4 py-2.5 rounded-lg">
+                  {errorMsg}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="form-nome"
+                    className="block text-xs uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
+                  >
+                    Nome Completo *
+                  </label>
+                  <input
+                    id="form-nome"
+                    type="text"
+                    required
+                    maxLength={120}
+                    placeholder="Seu nome completo"
+                    value={nome}
+                    onChange={(e) => setNome(e.target.value)}
+                    className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="form-whatsapp"
+                    className="block text-xs uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
+                  >
+                    WhatsApp com DDD *
+                  </label>
+                  <input
+                    id="form-whatsapp"
+                    type="tel"
+                    required
+                    placeholder="(15) 99999-9999"
+                    value={whatsapp}
+                    onChange={(e) => setWhatsapp(formatPhoneBR(e.target.value))}
+                    className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="form-equip"
+                    className="block text-xs uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
+                  >
+                    Equipamento
+                  </label>
+                  <select
+                    id="form-equip"
+                    value={equipamento}
+                    onChange={(e) => setEquipamento(e.target.value)}
+                    className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition"
+                  >
+                    {ALL_EQUIPAMENTOS.map((item) => (
+                      <option key={item.nome} value={item.nome}>
+                        {item.nome}
+                      </option>
+                    ))}
+                    <option value="Orçamento Geral">Orçamento Geral</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    htmlFor="form-cidade"
+                    className="block text-xs uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
+                  >
+                    Cidade da Obra
+                  </label>
+                  <input
+                    id="form-cidade"
+                    type="text"
+                    maxLength={80}
+                    placeholder="Ex: Sorocaba - SP"
+                    value={cidade}
+                    onChange={(e) => setCidade(e.target.value)}
+                    className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-brand transition"
+                  />
+                </div>
+              </div>
+
+              {/* Checkbox obrigatório desmarcado por padrão */}
+              <label className="flex items-start gap-2.5 text-xs text-white/75 cursor-pointer select-none pt-1">
+                <input
+                  type="checkbox"
+                  checked={consentimento}
+                  onChange={(e) => setConsentimento(e.target.checked)}
+                  required
+                  className="mt-0.5 h-4 w-4 rounded border-white/30 bg-[#181818] accent-[#f5a800] shrink-0 cursor-pointer"
+                />
+                <span className="leading-relaxed">
+                  Li e aceito a{" "}
+                  <button
+                    type="button"
+                    onClick={() => onOpenLegal("privacidade")}
+                    className="text-brand underline hover:brightness-110 cursor-pointer"
+                  >
+                    Política de Privacidade
+                  </button>
+                  , os{" "}
+                  <button
+                    type="button"
+                    onClick={() => onOpenLegal("termos")}
+                    className="text-brand underline hover:brightness-110 cursor-pointer"
+                  >
+                    Termos de Uso
+                  </button>{" "}
+                  e a{" "}
+                  <button
+                    type="button"
+                    onClick={() => onOpenLegal("reembolso")}
+                    className="text-brand underline hover:brightness-110 cursor-pointer"
+                  >
+                    Política de Garantia e Cancelamento
+                  </button>
+                  , autorizando o contato comercial via WhatsApp (LGPD). *
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full inline-flex items-center justify-center gap-2 bg-brand text-black font-display font-bold uppercase tracking-wider text-sm sm:text-base py-4 px-6 rounded-lg hover:brightness-110 disabled:opacity-60 transition cursor-pointer"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Salvando e redirecionando...
+                  </>
+                ) : (
+                  <>
+                    <MessageSquare className="h-4 w-4" />
+                    Solicitar Orçamento no WhatsApp
+                  </>
+                )}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer({
+  onRequestQuote,
+  onOpenLegal,
+  onOpenCookies,
+}: {
+  onRequestQuote: (intent: "whatsapp" | "telefone") => void;
+  onOpenLegal: (doc: LegalDocType) => void;
+  onOpenCookies: () => void;
+}) {
   return (
     <footer className="bg-[#0a0a0a] text-white/80 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 py-12 grid gap-8 md:grid-cols-3">
+      <div className="mx-auto max-w-6xl px-4 py-12 grid gap-8 md:grid-cols-3">
+        {/* Coluna 1: Dados Oficiais da Empresa */}
         <div>
           <div className="flex items-center gap-3">
             <img
               src={logo}
               alt="Nader Engenharia"
-              width={60}
-              height={40}
-              className="h-10 w-auto invert"
+              width={52}
+              height={36}
+              className="h-9 w-auto invert"
             />
             <span className="font-display text-white text-lg">
               NADER <span className="text-brand">ENGENHARIA</span>
             </span>
           </div>
-          <p className="mt-4 text-sm text-white/80">
-            Locação de equipamentos para construção civil em Sorocaba e região.
-          </p>
-          <p className="mt-3 text-xs text-white/60">
-            CNPJ: 10.633.547/0001-88
-          </p>
-          
-          {/* Selos de Confiança */}
-          <div className="mt-6 flex flex-col gap-2 border-t border-white/5 pt-4">
-            <span className="inline-flex items-center gap-2 text-xs text-white/70">
-              <span className="h-1.5 w-1.5 bg-brand rounded-full shrink-0" />
-              Empresa com CNPJ ativo
-            </span>
-            <span className="inline-flex items-center gap-2 text-xs text-white/70">
-              <span className="h-1.5 w-1.5 bg-brand rounded-full shrink-0" />
-              Emitimos Nota Fiscal
-            </span>
-            <span className="inline-flex items-center gap-2 text-xs text-white/70">
-              <span className="h-1.5 w-1.5 bg-brand rounded-full shrink-0" />
-              Operadores com certificação NR-12
-            </span>
+          <div className="mt-4 space-y-1.5 text-xs text-white/70 leading-relaxed">
+            <p className="text-white/90 font-semibold">{COMPANY.razaoSocial}</p>
+            <p>
+              CNPJ: {COMPANY.cnpj} · Ativa desde {COMPANY.fundacao}
+            </p>
+            <p>{COMPANY.endereco}</p>
+            <p>{COMPANY.horario}</p>
+          </div>
+          <div className="mt-4 inline-flex items-center gap-2 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md">
+            <Lock className="h-3.5 w-3.5" />
+            Site Protegido SSL (HTTPS) · LGPD
           </div>
         </div>
+
+        {/* Coluna 2: Contatos Diretos */}
         <div>
-          <h3 className="font-display text-white text-base mb-3">Cidades atendidas</h3>
-          <p className="text-sm leading-relaxed text-white/80">{cidades.join(" · ")}</p>
-        </div>
-        <div>
-          <h3 className="font-display text-white text-base mb-3">Contato</h3>
-          <div className="flex flex-col gap-2.5 text-sm text-white/80">
-            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="hover:text-brand inline-flex items-center gap-2">
-              <WhatsIcon className="h-4 w-4" /> WhatsApp // WHATSAPP
+          <h3 className="font-display text-white text-base mb-3">Atendimento Direto</h3>
+          <div className="flex flex-col items-start gap-2.5 text-xs sm:text-sm text-white/80">
+            <button
+              type="button"
+              onClick={() => onRequestQuote("whatsapp")}
+              className="inline-flex items-center gap-2 hover:text-brand transition cursor-pointer"
+            >
+              <MessageSquare className="h-4 w-4 text-brand shrink-0" />
+              WhatsApp: {COMPANY.whatsappDisplay}
+            </button>
+            <button
+              type="button"
+              onClick={() => onRequestQuote("telefone")}
+              className="inline-flex items-center gap-2 hover:text-brand transition cursor-pointer"
+            >
+              <Phone className="h-4 w-4 text-brand shrink-0" />
+              Telefone: {COMPANY.phoneDisplay}
+            </button>
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="inline-flex items-center gap-2 hover:text-brand transition break-all"
+            >
+              <Mail className="h-4 w-4 text-brand shrink-0" />
+              {COMPANY.email}
             </a>
-            <div className="inline-flex items-center gap-2 text-white/80">
-              <PhoneIcon className="h-4 w-4 text-brand" /> Telefone // TELEFONE
-            </div>
-            <div className="inline-flex items-center gap-2 text-white/80">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-4 w-4 text-brand">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-              <span>E-mail // EMAIL</span>
-            </div>
-            <span className="inline-flex items-center gap-2">
-              <PinIcon className="h-4 w-4 text-brand" /> Sorocaba — SP
-            </span>
           </div>
+        </div>
+
+        {/* Coluna 3: Políticas e Segurança */}
+        <div>
+          <h3 className="font-display text-white text-base mb-3">Políticas e Transparência</h3>
+          <ul className="flex flex-col items-start gap-2 text-xs sm:text-sm text-white/75">
+            <li>
+              <button
+                type="button"
+                onClick={() => onOpenLegal("privacidade")}
+                className="hover:text-brand transition underline-offset-4 hover:underline cursor-pointer"
+              >
+                Política de Privacidade (LGPD)
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onOpenLegal("termos")}
+                className="hover:text-brand transition underline-offset-4 hover:underline cursor-pointer"
+              >
+                Termos de Uso e Locação
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onOpenLegal("reembolso")}
+                className="hover:text-brand transition underline-offset-4 hover:underline cursor-pointer"
+              >
+                Garantia, Cancelamento e Reembolso
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onOpenLegal("direitos")}
+                className="hover:text-brand transition underline-offset-4 hover:underline cursor-pointer"
+              >
+                Direitos de Imagem, Fontes e Marcas
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={onOpenCookies}
+                className="hover:text-brand transition underline-offset-4 hover:underline cursor-pointer"
+              >
+                Preferências de Cookies
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/70">
-        © 2026 Nader Engenharia — Todos os direitos reservados.
+
+      <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-white/55">
+        © {new Date().getFullYear()} {COMPANY.razaoSocial} — CNPJ {COMPANY.cnpj}. Todos os direitos
+        reservados.
       </div>
     </footer>
   );
 }
 
-function FloatingWhats() {
-  const [isVisible, setIsVisible] = useState(false);
+function FloatingWhatsButton({ onClick }: { onClick: () => void }) {
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    const onScroll = () => setVisible(window.scrollY > 280);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // NUMERO_WHATSAPP: Substitua pelo número do WhatsApp no formato DDI + DDD + número (ex: "5515999999999")
-  const NUMERO_WHATSAPP = ""; 
-  
-  const mensagem = "Olá! Acessei o site da Nader Engenharia e gostaria de tirar algumas dúvidas.";
-  const waUrl = NUMERO_WHATSAPP 
-    ? `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`
-    : `https://wa.me/5515999999999?text=${encodeURIComponent(mensagem)}`; // Placeholder temporário
-
-  if (!isVisible) return null;
+  if (!visible) return null;
 
   return (
-    <a
-      href={waUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chamar no WhatsApp"
-      className="fixed bottom-6 right-6 z-50 hidden sm:flex items-center gap-3 group cursor-pointer select-none transition-all duration-300 active:scale-95"
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Solicitar orçamento pelo WhatsApp"
+      className="fixed bottom-6 right-6 z-40 hidden sm:flex items-center gap-3 group cursor-pointer"
     >
-      {/* Tooltip elegante à esquerda (visível em desktop no hover) */}
-      <div className="hidden md:flex items-center bg-white text-neutral-800 font-bold text-sm px-4 py-2.5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.15)] border border-zinc-100 opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none relative">
-        <span>Falar com Atendente</span>
-        <div className="absolute top-1/2 right-[-5px] -translate-y-1/2 w-2.5 h-2.5 bg-white border-t border-r border-zinc-100 rotate-45"></div>
-      </div>
-
-      {/* Botão FAB Redondo Pulsante */}
-      <div className="relative flex items-center justify-center w-16 h-16 rounded-full text-white shadow-[0_12px_30px_-5px_rgba(37,211,102,0.5)] hover:shadow-[0_16px_40px_-2px_rgba(37,211,102,0.7)] transition-all duration-300 group-hover:scale-110 bg-[#25D366] bg-gradient-to-br from-[#2bf074] via-[#25d366] to-[#128c7e]">
-        <WhatsIcon className="w-8 h-8 fill-current drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]" />
-        
-        {/* Indicador Online pulsante */}
-        <div className="absolute top-1 right-1 flex h-4 w-4">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-4 w-4 bg-white border-4 border-[#25D366] shadow-sm"></span>
-        </div>
-      </div>
-
-      {/* Legenda mobile */}
-      <span className="md:hidden absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-[#25D366] text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-md whitespace-nowrap border border-[#128C7E]/20 scale-105">
-        WhatsApp
+      <span className="bg-white text-neutral-900 font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg border border-neutral-200 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none">
+        Orçamento no WhatsApp
       </span>
-    </a>
+      <span className="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition">
+        <MessageSquare className="h-6 w-6" />
+      </span>
+    </button>
   );
 }
 
-function MobileBottomBar() {
+function MobileBottomBar({ onCall, onWhats }: { onCall: () => void; onWhats: () => void }) {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0af2] backdrop-blur-md border-t border-white/10 p-3 flex gap-3 sm:hidden shadow-[0_-8px_30px_rgba(0,0,0,0.5)]">
-      <a
-        href={TEL_URL}
-        className="flex-1 flex items-center justify-center gap-2 bg-[#1c1c1c] text-white border border-white/15 font-display uppercase tracking-wider text-xs py-3.5 font-bold rounded-lg active:scale-95 transition-transform"
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-t border-white/10 p-3 flex gap-3 sm:hidden">
+      <button
+        type="button"
+        onClick={onCall}
+        className="flex-1 flex items-center justify-center gap-2 bg-[#1c1c1c] text-white border border-white/15 font-display uppercase tracking-wider text-xs py-3 font-bold rounded-lg cursor-pointer"
       >
-        <PhoneIcon className="h-4.5 w-4.5 text-brand shrink-0" />
+        <Phone className="h-4 w-4 text-brand shrink-0" />
         Ligar Agora
-      </a>
-      <a
-        href={WA_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex-1 flex items-center justify-center gap-2 bg-[#25D366] text-black font-display uppercase tracking-wider text-xs py-3.5 font-bold rounded-lg active:scale-95 transition-transform"
+      </button>
+      <button
+        type="button"
+        onClick={onWhats}
+        className="flex-1 flex items-center justify-center gap-2 bg-[#25D366] text-black font-display uppercase tracking-wider text-xs py-3 font-bold rounded-lg cursor-pointer"
       >
-        <WhatsIcon className="h-4.5 w-4.5 shrink-0" />
+        <MessageSquare className="h-4 w-4 shrink-0" />
         WhatsApp
-      </a>
+      </button>
     </div>
-  );
-}
-
-function SectionHead({
-  eyebrow,
-  title,
-  desc,
-  dark,
-}: {
-  eyebrow?: string;
-  title: string;
-  desc?: string;
-  dark?: boolean;
-}) {
-  return (
-    <div className="max-w-2xl">
-      {eyebrow && (
-        <span
-          className="inline-block font-display text-xs tracking-[0.2em] uppercase text-brand"
-        >
-          {eyebrow}
-        </span>
-      )}
-      <h2
-        className={`mt-2 font-display text-3xl sm:text-4xl uppercase ${
-          dark ? "text-white" : "text-ink"
-        }`}
-      >
-        {title}
-      </h2>
-      {desc && (
-        <p className={`mt-3 ${dark ? "text-white/75" : "text-ink-soft/85"}`}>
-          {desc}
-        </p>
-      )}
-    </div>
-  );
-}
-
-/* ---------- icons ---------- */
-function WhatsIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.81 11.81 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.554-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z" />
-    </svg>
-  );
-}
-function PhoneIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden>
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-    </svg>
-  );
-}
-function CheckIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className={className} aria-hidden>
-      <path d="M5 12l5 5L20 7" />
-    </svg>
-  );
-}
-function ArrowIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={className} aria-hidden>
-      <path d="M5 12h14M13 5l7 7-7 7" />
-    </svg>
-  );
-}
-function PinIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
-    </svg>
   );
 }
