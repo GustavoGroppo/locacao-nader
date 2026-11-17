@@ -255,17 +255,31 @@ function Hero({
           <div className="w-full max-w-[430px] rounded-2xl overflow-hidden bg-[#141414] border border-white/15 shadow-2xl">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
               {HERO_SLIDES.map((slide, idx) => (
-                <img
+                <div
                   key={slide.label}
-                  src={slide.src}
-                  alt={slide.alt}
-                  width={380}
-                  height={285}
-                  fetchPriority={idx === 0 ? "high" : "auto"}
-                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-                    idx === slideIdx ? "opacity-100" : "opacity-0"
+                  className={`absolute inset-0 transition-opacity duration-700 ${
+                    idx === slideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
                   }`}
-                />
+                >
+                  {slide.portrait && (
+                    <img
+                      src={slide.src}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110"
+                    />
+                  )}
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    width={380}
+                    height={285}
+                    fetchPriority={idx === 0 ? "high" : "auto"}
+                    className={`relative h-full w-full ${
+                      slide.portrait ? "object-contain" : "object-cover object-center"
+                    }`}
+                  />
+                </div>
               ))}
               <span className="absolute top-3 left-3 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">
                 Foto Real da Frota
@@ -326,13 +340,23 @@ function FrotaSection({ onSelectEquipment }: { onSelectEquipment: (nome: string)
               className="group bg-[#0e0e0e] text-white rounded-xl overflow-hidden border border-black/10 shadow-sm flex flex-col"
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#1a1a1a] relative">
+                {item.portrait && (
+                  <img
+                    src={item.img}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110"
+                  />
+                )}
                 <img
                   src={item.img}
                   alt={item.alt}
                   loading="lazy"
-                  width={720}
-                  height={510}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  width={380}
+                  height={285}
+                  className={`relative w-full h-full group-hover:scale-105 transition-transform duration-500 ${
+                    item.portrait ? "object-contain" : "object-cover object-center"
+                  }`}
                 />
                 {item.realFleetPhoto && (
                   <span className="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">
