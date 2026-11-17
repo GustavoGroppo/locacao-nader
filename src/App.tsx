@@ -207,34 +207,17 @@ function Hero({
   }, []);
 
   return (
-    <section className="relative bg-black text-white overflow-hidden">
-      <div className="absolute inset-0">
-        {HERO_SLIDES.map((slide, idx) => (
-          <img
-            key={slide.label}
-            src={slide.src}
-            alt={slide.alt}
-            width={1280}
-            height={720}
-            fetchPriority={idx === 0 ? "high" : "auto"}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
-              idx === slideIdx ? "opacity-85" : "opacity-0"
-            }`}
-          />
-        ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/72 to-black/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35" />
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-28 lg:py-32">
-        <div className="max-w-2xl">
+    <section className="bg-[#0a0a0a] text-white border-b border-white/10">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Texto e CTAs */}
+        <div className="lg:col-span-7">
           <p className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-brand font-semibold">
             Alumínio, Sorocaba e Região
           </p>
-          <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.06] uppercase">
+          <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] uppercase">
             Locação de Equipamentos para <span className="text-brand">Construção Civil</span>
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+          <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
             Caminhão Munck, Retroescavadeira, Caminhão Basculante e equipamentos para obra com frota
             própria, revisão preventiva e operadores certificados NR-12.
           </p>
@@ -251,14 +234,14 @@ function Hero({
             <button
               type="button"
               onClick={onRequestCall}
-              className="inline-flex items-center justify-center gap-2 border border-white/35 bg-black/40 backdrop-blur-sm text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 border border-white/25 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-lg hover:bg-white hover:text-black transition cursor-pointer"
             >
               <Phone className="h-5 w-5 shrink-0" />
               Ligar Agora
             </button>
           </div>
 
-          <p className="mt-6 text-xs sm:text-sm text-white/70 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <p className="mt-6 text-xs sm:text-sm text-white/65 flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>Desde 2009</span>
             <span aria-hidden>·</span>
             <span>Frota própria segurada</span>
@@ -267,24 +250,61 @@ function Hero({
           </p>
         </div>
 
-        {/* Indicador discreto das fotos reais da frota */}
-        <div className="mt-8 sm:mt-0 sm:absolute sm:bottom-6 sm:right-4 flex items-center gap-3">
-          <span className="text-[11px] uppercase tracking-wider text-white/75 font-medium">
-            {HERO_SLIDES[slideIdx].label}
-          </span>
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Fotos da frota">
-            {HERO_SLIDES.map((slide, idx) => (
-              <button
-                key={slide.label}
-                type="button"
-                aria-label={`Ver ${slide.label}`}
-                aria-selected={idx === slideIdx}
-                onClick={() => setSlideIdx(idx)}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  idx === slideIdx ? "w-6 bg-brand" : "w-2 bg-white/40 hover:bg-white/70"
-                }`}
-              />
-            ))}
+        {/* Vitrine da Frota Real (4 segundos) - evita esticar fotos originais em tela cheia */}
+        <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
+          <div className="w-full max-w-[430px] rounded-2xl overflow-hidden bg-[#141414] border border-white/15 shadow-2xl">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
+              {HERO_SLIDES.map((slide, idx) => (
+                <div
+                  key={slide.label}
+                  className={`absolute inset-0 transition-opacity duration-700 ${
+                    idx === slideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
+                  }`}
+                >
+                  {slide.portrait && (
+                    <img
+                      src={slide.src}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110"
+                    />
+                  )}
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    width={380}
+                    height={285}
+                    fetchPriority={idx === 0 ? "high" : "auto"}
+                    className={`relative h-full w-full ${
+                      slide.portrait ? "object-contain" : "object-cover object-center"
+                    }`}
+                  />
+                </div>
+              ))}
+              <span className="absolute top-3 left-3 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">
+                Foto Real da Frota
+              </span>
+            </div>
+
+            <div className="px-4 py-3 flex items-center justify-between gap-3 bg-[#121212] border-t border-white/10">
+              <span className="text-xs font-display uppercase tracking-wider text-white/90">
+                {HERO_SLIDES[slideIdx].label}
+              </span>
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Fotos da frota">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.label}
+                    type="button"
+                    aria-label={`Ver ${slide.label}`}
+                    aria-selected={idx === slideIdx}
+                    onClick={() => setSlideIdx(idx)}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === slideIdx ? "w-5 bg-brand" : "w-1.5 bg-white/35 hover:bg-white/65"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -320,13 +340,23 @@ function FrotaSection({ onSelectEquipment }: { onSelectEquipment: (nome: string)
               className="group bg-[#0e0e0e] text-white rounded-xl overflow-hidden border border-black/10 shadow-sm flex flex-col"
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#1a1a1a] relative">
+                {item.portrait && (
+                  <img
+                    src={item.img}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full object-cover blur-xl opacity-35 scale-110"
+                  />
+                )}
                 <img
                   src={item.img}
                   alt={item.alt}
                   loading="lazy"
-                  width={720}
-                  height={510}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  width={380}
+                  height={285}
+                  className={`relative w-full h-full group-hover:scale-105 transition-transform duration-500 ${
+                    item.portrait ? "object-contain" : "object-cover object-center"
+                  }`}
                 />
                 {item.realFleetPhoto && (
                   <span className="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-sm text-white/95 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/15">
