@@ -261,14 +261,10 @@ function DireitosContent() {
       </h4>
       <ul className="list-disc pl-5 space-y-2">
         <li>
-          <strong>Fotografias da Frota:</strong> As imagens dos caminhões munck, caminhão basculante
-          e retroescavadeira exibidas no catálogo principal são fotografias reais e originais da
-          frota própria da {COMPANY.razaoSocial}, autorizadas pela empresa para exibição comercial.
-        </li>
-        <li>
-          <strong>Imagens Ilustrativas e de Estúdio:</strong> Demais imagens de equipamentos
-          compactos e banner principal foram produzidas/licenciadas especificamente para uso
-          comercial livre de royalties e sem marcas d'água de terceiros.
+          <strong>Fotografias Originais da Frota e Equipamentos:</strong> As imagens dos caminhões
+          munck, caminhão basculante, retroescavadeira e demais equipamentos exibidas no banner
+          principal e no catálogo são fotografias originais da frota própria e dos equipamentos
+          oferecidos pela {COMPANY.razaoSocial}, autorizadas pela empresa para exibição comercial.
         </li>
         <li>
           <strong>Tipografia Livre:</strong> O site utiliza exclusivamente as famílias tipográficas{" "}
