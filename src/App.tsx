@@ -26,7 +26,8 @@ import {
 } from "@/data/company";
 import { LegalModal, type LegalDocType } from "@/components/LegalModals";
 import { CookieBanner } from "@/components/CookieBanner";
-import { captureAdParams, trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
+import { LeadCaptureModal, type LeadModalRequest } from "@/components/LeadCaptureModal";
+import { captureAdParams, trackPhoneClick } from "@/lib/tracking";
 
 function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -87,43 +88,81 @@ const PASSOS = [
   },
 ];
 
+type OpenWhatsAppFn = (equipamento: string, origem: string) => void;
+
 export default function App() {
   const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
   const [forceCookieBanner, setForceCookieBanner] = useState(false);
   const [heroVariant] = useState<HeroVariant>(() => resolveHeroVariant());
+  const [leadModal, setLeadModal] = useState<LeadModalRequest>({
+    open: false,
+    equipamento: "Caminhão Munck 8T",
+    intent: "whatsapp",
+    origem: "hero",
+  });
 
   useEffect(() => {
     captureAdParams();
     document.title = heroVariant.pageTitle;
   }, [heroVariant.pageTitle]);
 
+  const openWhatsAppModal: OpenWhatsAppFn = (equipamento, origem) => {
+    setLeadModal({
+      open: true,
+      equipamento,
+      intent: "whatsapp",
+      origem,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-white text-[#0F0F10] font-sans antialiased pb-20 md:pb-0">
-      <Header />
+      <Header onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "header")} />
 
       <main>
-        <Hero variant={heroVariant} />
+        <Hero
+          variant={heroVariant}
+          onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "hero")}
+        />
 
         <TrustBar />
 
-        <MainEquipmentSection />
+        <MainEquipmentSection onOpenWhatsApp={openWhatsAppModal} />
 
-        <CompactEquipmentSection />
+        <CompactEquipmentSection onOpenWhatsApp={openWhatsAppModal} />
 
         <WhyNaderSection />
 
-        <HowItWorksSection />
+        <HowItWorksSection
+          onOpenWhatsApp={() => openWhatsAppModal("Orçamento Geral", "como_funciona")}
+        />
 
         <FaqSection />
 
-        <FinalCtaSection />
+        <FinalCtaSection
+          onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "cta_final")}
+        />
       </main>
 
-      <Footer onOpenLegal={setLegalDoc} onOpenCookies={() => setForceCookieBanner(true)} />
+      <Footer
+        onOpenLegal={setLegalDoc}
+        onOpenCookies={() => setForceCookieBanner(true)}
+        onOpenWhatsApp={() => openWhatsAppModal("Orçamento Geral", "footer")}
+      />
 
-      <FloatingWhatsDesktop />
+      <FloatingWhatsDesktop
+        onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "floating_desktop")}
+      />
 
-      <MobileStickyBar />
+      <MobileStickyBar
+        onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "mobile_sticky_bar")}
+      />
+
+      <LeadCaptureModal
+        request={leadModal}
+        onClose={() => setLeadModal((prev) => ({ ...prev, open: false }))}
+        onOpenLegal={setLegalDoc}
+      />
 
       <LegalModal doc={legalDoc} onSelectDoc={setLegalDoc} onClose={() => setLegalDoc(null)} />
 
@@ -137,11 +176,7 @@ export default function App() {
 }
 
 /* 5.1 Header fixo (sticky), minimalista */
-function Header() {
-  const headerWaUrl = buildDirectWhatsAppUrl(
-    "Olá! Vi o site da Nader Engenharia e gostaria de pedir um orçamento grátis.",
-  );
-
+function Header({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
   return (
     <header className="sticky top-0 z-40 h-[60px] bg-[#0F0F10]/95 backdrop-blur-md border-b border-white/10">
       <div className="mx-auto max-w-6xl h-full px-4 flex items-center justify-between gap-4">
@@ -174,24 +209,20 @@ function Header() {
           </a>
         </nav>
 
-        <a
-          href={headerWaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick("Orçamento Geral", "header")}
-          className="inline-flex items-center justify-center min-h-[40px] md:min-h-[42px] bg-[#F5A800] text-[#0F0F10] font-display uppercase tracking-wider px-4 rounded-xl hover:brightness-110 transition text-xs sm:text-sm font-bold shrink-0"
+        <button
+          type="button"
+          onClick={onOpenWhatsApp}
+          className="inline-flex items-center justify-center min-h-[40px] md:min-h-[42px] bg-[#F5A800] text-[#0F0F10] font-display uppercase tracking-wider px-4 rounded-xl hover:brightness-110 transition text-xs sm:text-sm font-bold shrink-0 cursor-pointer"
         >
           Orçamento grátis
-        </a>
+        </button>
       </div>
     </header>
   );
 }
 
 /* 5.2 Hero (acima da dobra) */
-function Hero({ variant }: { variant: HeroVariant }) {
-  const heroWaUrl = buildDirectWhatsAppUrl(variant.whatsMessage);
-
+function Hero({ variant, onOpenWhatsApp }: { variant: HeroVariant; onOpenWhatsApp: () => void }) {
   return (
     <section className="bg-white text-[#0F0F10] border-b border-zinc-200">
       <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14 lg:py-16 text-center">
@@ -209,16 +240,14 @@ function Hero({ variant }: { variant: HeroVariant }) {
         </p>
 
         <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
-          <a
-            href={heroWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick(variant.whatsLabel, "hero", variant.key)}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-md"
+          <button
+            type="button"
+            onClick={onOpenWhatsApp}
+            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-md cursor-pointer"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             {variant.ctaLabel}
-          </a>
+          </button>
 
           <a
             href={COMPANY.telHref}
@@ -274,7 +303,7 @@ function TrustBar() {
 }
 
 /* 5.4 Equipamentos principais */
-function MainEquipmentSection() {
+function MainEquipmentSection({ onOpenWhatsApp }: { onOpenWhatsApp: OpenWhatsAppFn }) {
   return (
     <section id="equipamentos" className="py-14 sm:py-18 bg-white reveal-section">
       <div className="mx-auto max-w-6xl px-4">
@@ -324,16 +353,14 @@ function MainEquipmentSection() {
                 </div>
 
                 <div className="mt-5 pt-1 mt-auto">
-                  <a
-                    href={buildEquipmentWhatsAppUrl(item.whatsLabel)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackWhatsAppClick(item.nome, "card_principal")}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm font-bold px-5 py-3 rounded-xl hover:brightness-105 transition"
+                  <button
+                    type="button"
+                    onClick={() => onOpenWhatsApp(item.nome, "card_principal")}
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm font-bold px-5 py-3 rounded-xl hover:brightness-105 transition cursor-pointer"
                   >
                     <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
                     Orçamento deste equipamento
-                  </a>
+                  </button>
                 </div>
               </div>
             </article>
@@ -345,11 +372,7 @@ function MainEquipmentSection() {
 }
 
 /* 5.5 Equipamentos de canteiro */
-function CompactEquipmentSection() {
-  const notFoundUrl = buildDirectWhatsAppUrl(
-    "Olá! Vi o site da Nader Engenharia e preciso de um equipamento específico para minha obra. Podem me ajudar?",
-  );
-
+function CompactEquipmentSection({ onOpenWhatsApp }: { onOpenWhatsApp: OpenWhatsAppFn }) {
   return (
     <section className="py-14 sm:py-16 bg-[#F4F4F5] border-y border-zinc-200 reveal-section">
       <div className="mx-auto max-w-6xl px-4">
@@ -366,13 +389,11 @@ function CompactEquipmentSection() {
           {EQUIPAMENTOS_COMPACTOS.map((item) => {
             const isCover = item.nome === "Andaimes" || item.nome === "Escoramentos";
             return (
-              <a
+              <button
                 key={item.nome}
-                href={buildEquipmentWhatsAppUrl(item.nome)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick(item.nome, "card_canteiro")}
-                className="group bg-white border border-zinc-200 rounded-xl overflow-hidden flex flex-col hover:border-[#F5A800] hover:shadow-md transition"
+                type="button"
+                onClick={() => onOpenWhatsApp(item.nome, "card_canteiro")}
+                className="group bg-white border border-zinc-200 rounded-xl overflow-hidden flex flex-col text-left hover:border-[#F5A800] hover:shadow-md transition cursor-pointer"
               >
                 <div className="aspect-[16/10] w-full bg-[#FAFAFA] border-b border-zinc-100 p-2.5 flex items-center justify-center">
                   <img
@@ -386,7 +407,7 @@ function CompactEquipmentSection() {
                     }`}
                   />
                 </div>
-                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between w-full">
                   <div>
                     <h3 className="font-display text-base sm:text-lg text-[#0F0F10]">
                       {item.nome}
@@ -400,7 +421,7 @@ function CompactEquipmentSection() {
                     Orçar no WhatsApp
                   </span>
                 </div>
-              </a>
+              </button>
             );
           })}
         </div>
@@ -422,16 +443,14 @@ function CompactEquipmentSection() {
             </div>
           </div>
 
-          <a
-            href={notFoundUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick("Outro Equipamento / Consulta", "card_nao_achou")}
-            className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-xs sm:text-sm font-bold px-5 py-3 rounded-xl hover:brightness-105 transition shrink-0"
+          <button
+            type="button"
+            onClick={() => onOpenWhatsApp("Orçamento Geral", "card_nao_achou")}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-xs sm:text-sm font-bold px-5 py-3 rounded-xl hover:brightness-105 transition shrink-0 cursor-pointer"
           >
             <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
             Chamar no WhatsApp
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -477,11 +496,7 @@ function WhyNaderSection() {
 }
 
 /* 5.7 Como funciona (3 passos) */
-function HowItWorksSection() {
-  const howWaUrl = buildDirectWhatsAppUrl(
-    "Olá! Quero fazer um orçamento de locação. Equipamento: [informar] | Cidade: [informar].",
-  );
-
+function HowItWorksSection({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
   return (
     <section id="como-funciona" className="py-14 sm:py-18 bg-white reveal-section">
       <div className="mx-auto max-w-6xl px-4">
@@ -508,16 +523,14 @@ function HowItWorksSection() {
         </div>
 
         <div className="mt-8 text-center">
-          <a
-            href={howWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick("Orçamento 3 Passos", "como_funciona")}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-sm"
+          <button
+            type="button"
+            onClick={onOpenWhatsApp}
+            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-sm cursor-pointer"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             Pedir orçamento no WhatsApp
-          </a>
+          </button>
           <p className="mt-2 text-xs text-zinc-500">Resposta rápida • Sem compromisso</p>
         </div>
       </div>
@@ -577,11 +590,7 @@ function FaqSection() {
 }
 
 /* 5.11 CTA final */
-function FinalCtaSection() {
-  const finalWaUrl = buildDirectWhatsAppUrl(
-    "Olá! Preciso de um equipamento para minha obra e gostaria de solicitar um orçamento.",
-  );
-
+function FinalCtaSection({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
   return (
     <section className="py-14 sm:py-18 bg-[#0F0F10] text-white border-t border-white/10">
       <div className="mx-auto max-w-4xl px-4 text-center">
@@ -593,16 +602,14 @@ function FinalCtaSection() {
         </p>
 
         <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
-          <a
-            href={finalWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick("Orçamento Geral", "cta_final")}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold"
+          <button
+            type="button"
+            onClick={onOpenWhatsApp}
+            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold cursor-pointer"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             Pedir orçamento no WhatsApp
-          </a>
+          </button>
 
           <a
             href={COMPANY.telHref}
@@ -629,14 +636,12 @@ function FinalCtaSection() {
 function Footer({
   onOpenLegal,
   onOpenCookies,
+  onOpenWhatsApp,
 }: {
   onOpenLegal: (doc: LegalDocType) => void;
   onOpenCookies: () => void;
+  onOpenWhatsApp: () => void;
 }) {
-  const footerWaUrl = buildDirectWhatsAppUrl(
-    "Olá! Vi o site da Nader Engenharia e gostaria de falar com o atendimento.",
-  );
-
   return (
     <footer className="bg-[#09090A] text-white/80 border-t border-white/10">
       <div className="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
@@ -663,16 +668,14 @@ function Footer({
 
         <div>
           <h3 className="font-display text-white text-base mb-3">Atendimento</h3>
-          <a
-            href={footerWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick("Contato Rodapé", "footer")}
-            className="inline-flex items-center gap-2 text-sm text-white/90 hover:text-[#25D366] transition"
+          <button
+            type="button"
+            onClick={onOpenWhatsApp}
+            className="inline-flex items-center gap-2 text-sm text-white/90 hover:text-[#25D366] transition cursor-pointer"
           >
             <WhatsAppIcon className="h-4 w-4 text-[#25D366] shrink-0" />
             WhatsApp: {COMPANY.whatsappDisplay}
-          </a>
+          </button>
           <div className="mt-4 inline-flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg">
             <Lock className="h-3.5 w-3.5 shrink-0" />
             Site protegido (HTTPS) • LGPD
@@ -721,7 +724,7 @@ function Footer({
 }
 
 /* Botão flutuante apenas no desktop */
-function FloatingWhatsDesktop() {
+function FloatingWhatsDesktop({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -733,15 +736,11 @@ function FloatingWhatsDesktop() {
   if (!visible) return null;
 
   return (
-    <a
-      href={buildDirectWhatsAppUrl(
-        "Olá! Vi o site da Nader Engenharia e gostaria de solicitar um orçamento.",
-      )}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => trackWhatsAppClick("Orçamento Flutuante", "floating_desktop")}
+    <button
+      type="button"
+      onClick={onOpenWhatsApp}
       aria-label="Pedir orçamento no WhatsApp"
-      className="fixed bottom-6 right-6 z-40 hidden md:flex items-center gap-3 group"
+      className="fixed bottom-6 right-6 z-40 hidden md:flex items-center gap-3 group cursor-pointer"
     >
       <span className="bg-white text-[#0F0F10] font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg border border-zinc-200 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none">
         Orçamento no WhatsApp
@@ -749,12 +748,12 @@ function FloatingWhatsDesktop() {
       <span className="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-[#0F0F10] shadow-lg hover:scale-105 transition">
         <WhatsAppIcon className="h-6 w-6" />
       </span>
-    </a>
+    </button>
   );
 }
 
 /* Barra fixa inferior no mobile (aparece após rolar) */
-function MobileStickyBar() {
+function MobileStickyBar({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -775,18 +774,14 @@ function MobileStickyBar() {
         <Phone className="h-4 w-4 text-[#F5A800] shrink-0" />
         Ligar
       </a>
-      <a
-        href={buildDirectWhatsAppUrl(
-          "Olá! Vi o site da Nader Engenharia e gostaria de pedir um orçamento.",
-        )}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => trackWhatsAppClick("Orçamento Mobile Bar", "mobile_sticky_bar")}
-        className="flex-1 min-h-[48px] flex items-center justify-center gap-2 bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm font-bold rounded-xl"
+      <button
+        type="button"
+        onClick={onOpenWhatsApp}
+        className="flex-1 min-h-[48px] flex items-center justify-center gap-2 bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm font-bold rounded-xl cursor-pointer"
       >
         <WhatsAppIcon className="h-4 w-4 shrink-0" />
         WhatsApp
-      </a>
+      </button>
     </div>
   );
 }
