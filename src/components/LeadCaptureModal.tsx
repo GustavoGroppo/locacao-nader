@@ -3,7 +3,6 @@ import { ShieldCheck, X, CheckCircle2, Phone, Loader2 } from "lucide-react";
 import { buildWhatsAppUrl, COMPANY, formatPhoneBR } from "@/data/company";
 import { saveLeadToSupabase } from "@/lib/supabase";
 import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
-import type { LegalDocType } from "./LegalModals";
 
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -23,14 +22,12 @@ export interface LeadModalRequest {
 interface LeadCaptureModalProps {
   request: LeadModalRequest;
   onClose: () => void;
-  onOpenLegal: (doc: LegalDocType) => void;
 }
 
-export function LeadCaptureModal({ request, onClose, onOpenLegal }: LeadCaptureModalProps) {
+export function LeadCaptureModal({ request, onClose }: LeadCaptureModalProps) {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [cidade, setCidade] = useState("");
-  const [consentimento, setConsentimento] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [completedUrl, setCompletedUrl] = useState<string | null>(null);
@@ -39,7 +36,6 @@ export function LeadCaptureModal({ request, onClose, onOpenLegal }: LeadCaptureM
 
   useEffect(() => {
     if (request.open) {
-      setConsentimento(false);
       setErrorMsg(null);
       setCompletedUrl(null);
     }
@@ -60,12 +56,6 @@ export function LeadCaptureModal({ request, onClose, onOpenLegal }: LeadCaptureM
     }
     if (digits.length < 10 || digits.length > 11) {
       setErrorMsg("Informe um número de WhatsApp válido com DDD (ex: 15 99999-9999).");
-      return;
-    }
-    if (!consentimento) {
-      setErrorMsg(
-        "Você precisa aceitar a Política de Privacidade e os Termos de Uso antes de prosseguir.",
-      );
       return;
     }
 
@@ -252,36 +242,6 @@ export function LeadCaptureModal({ request, onClose, onOpenLegal }: LeadCaptureM
                 className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-3.5 text-white text-sm focus:outline-none focus:border-[#F5A800] transition"
               />
             </div>
-
-            {/* Checkbox obrigatório desmarcado por padrão (LGPD) */}
-            <label className="flex items-start gap-2.5 text-xs text-white/75 cursor-pointer select-none pt-1">
-              <input
-                type="checkbox"
-                checked={consentimento}
-                onChange={(e) => setConsentimento(e.target.checked)}
-                required
-                className="mt-0.5 h-4 w-4 rounded border-white/30 bg-[#181818] accent-[#f5a800] shrink-0 cursor-pointer"
-              />
-              <span className="leading-relaxed">
-                Li e concordo com a{" "}
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal("privacidade")}
-                  className="text-[#F5A800] underline hover:brightness-110 cursor-pointer"
-                >
-                  Política de Privacidade
-                </button>{" "}
-                e os{" "}
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal("termos")}
-                  className="text-[#F5A800] underline hover:brightness-110 cursor-pointer"
-                >
-                  Termos de Uso
-                </button>
-                , autorizando o contato da Nader Engenharia via WhatsApp/telefone (LGPD). *
-              </span>
-            </label>
 
             <button
               type="submit"

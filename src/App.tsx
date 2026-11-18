@@ -161,7 +161,6 @@ export default function App() {
       <LeadCaptureModal
         request={leadModal}
         onClose={() => setLeadModal((prev) => ({ ...prev, open: false }))}
-        onOpenLegal={setLegalDoc}
       />
 
       <LegalModal doc={legalDoc} onSelectDoc={setLegalDoc} onClose={() => setLegalDoc(null)} />
