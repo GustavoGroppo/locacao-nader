@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ShieldCheck, X, CheckCircle2, Phone, Loader2 } from "lucide-react";
-import { ALL_EQUIPAMENTOS, buildWhatsAppUrl, COMPANY, formatPhoneBR } from "@/data/company";
+import { buildWhatsAppUrl, COMPANY, formatPhoneBR } from "@/data/company";
 import { saveLeadToSupabase } from "@/lib/supabase";
 import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
 import type { LegalDocType } from "./LegalModals";
@@ -29,21 +29,21 @@ interface LeadCaptureModalProps {
 export function LeadCaptureModal({ request, onClose, onOpenLegal }: LeadCaptureModalProps) {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [equipamento, setEquipamento] = useState(request.equipamento || "Caminhão Munck 8T");
   const [cidade, setCidade] = useState("");
   const [consentimento, setConsentimento] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [completedUrl, setCompletedUrl] = useState<string | null>(null);
 
+  const equipamento = request.equipamento || "Orçamento Geral";
+
   useEffect(() => {
     if (request.open) {
-      setEquipamento(request.equipamento || "Caminhão Munck 8T");
       setConsentimento(false);
       setErrorMsg(null);
       setCompletedUrl(null);
     }
-  }, [request.open, request.equipamento, request.origem]);
+  }, [request.open, request.origem]);
 
   if (!request.open) return null;
 
@@ -235,45 +235,22 @@ export function LeadCaptureModal({ request, onClose, onOpenLegal }: LeadCaptureM
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label
-                  htmlFor="modal-equipamento"
-                  className="block text-[11px] uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
-                >
-                  Equipamento
-                </label>
-                <select
-                  id="modal-equipamento"
-                  value={equipamento}
-                  onChange={(e) => setEquipamento(e.target.value)}
-                  className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-3 text-white text-sm focus:outline-none focus:border-[#F5A800] transition"
-                >
-                  {ALL_EQUIPAMENTOS.map((item) => (
-                    <option key={item.nome} value={item.nome}>
-                      {item.nome}
-                    </option>
-                  ))}
-                  <option value="Orçamento Geral">Orçamento Geral</option>
-                </select>
-              </div>
-              <div>
-                <label
-                  htmlFor="modal-cidade"
-                  className="block text-[11px] uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
-                >
-                  Cidade da Obra
-                </label>
-                <input
-                  id="modal-cidade"
-                  type="text"
-                  maxLength={80}
-                  placeholder="Ex: Sorocaba"
-                  value={cidade}
-                  onChange={(e) => setCidade(e.target.value)}
-                  className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-3.5 text-white text-sm focus:outline-none focus:border-[#F5A800] transition"
-                />
-              </div>
+            <div>
+              <label
+                htmlFor="modal-cidade"
+                className="block text-[11px] uppercase tracking-wider text-white/75 mb-1.5 font-semibold"
+              >
+                Cidade da Obra
+              </label>
+              <input
+                id="modal-cidade"
+                type="text"
+                maxLength={80}
+                placeholder="Ex: Sorocaba"
+                value={cidade}
+                onChange={(e) => setCidade(e.target.value)}
+                className="w-full bg-[#181818] border border-white/15 rounded-lg py-3 px-3.5 text-white text-sm focus:outline-none focus:border-[#F5A800] transition"
+              />
             </div>
 
             {/* Checkbox obrigatório desmarcado por padrão (LGPD) */}
