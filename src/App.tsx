@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   Award,
   CheckCircle2,
@@ -15,8 +15,6 @@ import {
 } from "lucide-react";
 import logo from "@/assets/logo.webp";
 import {
-  buildDirectWhatsAppUrl,
-  buildEquipmentWhatsAppUrl,
   COMPANY,
   EQUIPAMENTOS_COMPACTOS,
   EQUIPAMENTOS_PESADOS,
@@ -24,10 +22,17 @@ import {
   resolveHeroVariant,
   type HeroVariant,
 } from "@/data/company";
-import { LegalModal, type LegalDocType } from "@/components/LegalModals";
+import type { LegalDocType } from "@/components/LegalModals";
 import { CookieBanner } from "@/components/CookieBanner";
-import { LeadCaptureModal, type LeadModalRequest } from "@/components/LeadCaptureModal";
+import type { LeadModalRequest } from "@/components/LeadCaptureModal";
 import { captureAdParams, trackPhoneClick } from "@/lib/tracking";
+
+const LeadCaptureModal = lazy(() =>
+  import("@/components/LeadCaptureModal").then((m) => ({ default: m.LeadCaptureModal })),
+);
+const LegalModal = lazy(() =>
+  import("@/components/LegalModals").then((m) => ({ default: m.LegalModal })),
+);
 
 function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -158,12 +163,20 @@ export default function App() {
         onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "mobile_sticky_bar")}
       />
 
-      <LeadCaptureModal
-        request={leadModal}
-        onClose={() => setLeadModal((prev) => ({ ...prev, open: false }))}
-      />
+      {leadModal.open && (
+        <Suspense fallback={null}>
+          <LeadCaptureModal
+            request={leadModal}
+            onClose={() => setLeadModal((prev) => ({ ...prev, open: false }))}
+          />
+        </Suspense>
+      )}
 
-      <LegalModal doc={legalDoc} onSelectDoc={setLegalDoc} onClose={() => setLegalDoc(null)} />
+      {legalDoc && (
+        <Suspense fallback={null}>
+          <LegalModal doc={legalDoc} onSelectDoc={setLegalDoc} onClose={() => setLegalDoc(null)} />
+        </Suspense>
+      )}
 
       <CookieBanner
         forceOpen={forceCookieBanner}
@@ -223,26 +236,32 @@ function Header({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
 /* 5.2 Hero (acima da dobra) */
 function Hero({ variant, onOpenWhatsApp }: { variant: HeroVariant; onOpenWhatsApp: () => void }) {
   return (
-    <section className="bg-white text-[#0F0F10] border-b border-zinc-200">
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14 lg:py-16 text-center">
-        <span className="inline-flex items-center gap-1.5 bg-[#F5A800]/15 border border-[#F5A800]/45 text-[#0F0F10] font-display text-xs sm:text-sm uppercase tracking-[0.16em] px-3.5 py-1 rounded-lg font-semibold">
-          <MapPin className="h-3.5 w-3.5 text-[#D98A00] shrink-0" />
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#0A0A0C] via-[#111115] to-[#0F0F10] text-white border-b border-white/10">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,168,0,0.16),transparent_60%)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl px-4 py-9 sm:py-14 lg:py-18 text-center">
+        <span className="inline-flex items-center gap-2 bg-white/8 border border-white/15 text-white font-display text-xs sm:text-sm uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-full">
+          <span className="h-2 w-2 rounded-full bg-[#25D366] animate-pulse" aria-hidden="true" />
+          <MapPin className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
           Sorocaba e Região
         </span>
 
-        <h1 className="mt-4 font-display text-[28px] sm:text-5xl lg:text-[52px] leading-[1.08] uppercase text-[#0F0F10]">
-          {variant.h1Main} <span className="text-[#D98A00]">{variant.h1Highlight}</span>
+        <h1 className="mt-4 font-display text-[28px] sm:text-5xl lg:text-[54px] leading-[1.06] uppercase text-white tracking-tight">
+          {variant.h1Main} <span className="text-[#F5A800]">{variant.h1Highlight}</span>
         </h1>
 
-        <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl mx-auto">
+        <p className="mt-3.5 text-sm sm:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
           {variant.subtitle}
         </p>
 
-        <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
+        <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row justify-center gap-3 sm:gap-3.5 max-w-xl mx-auto">
           <button
             type="button"
             onClick={onOpenWhatsApp}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-md cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[54px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-[0_8px_30px_rgba(37,211,102,0.28)] cursor-pointer"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             {variant.ctaLabel}
@@ -251,18 +270,29 @@ function Hero({ variant, onOpenWhatsApp }: { variant: HeroVariant; onOpenWhatsAp
           <a
             href={COMPANY.telHref}
             onClick={() => trackPhoneClick("hero", variant.key)}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] border-2 border-[#0F0F10] bg-white text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-[#0F0F10] hover:text-white transition font-bold"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[54px] border border-white/25 bg-white/8 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
           >
-            <Phone className="h-5 w-5 shrink-0" />
-            Ligar agora: {COMPANY.phoneDisplay}
+            <Phone className="h-5 w-5 text-[#F5A800] shrink-0" />
+            Ligar: {COMPANY.phoneDisplay}
           </a>
         </div>
 
-        <p className="mt-2.5 text-xs text-zinc-500">Resposta rápida • Sem compromisso</p>
+        <p className="mt-2.5 text-xs text-white/60">Resposta rápida • Sem compromisso</p>
 
-        <p className="mt-6 pt-5 border-t border-zinc-200 text-sm text-zinc-700 font-medium">
-          +17 anos de mercado • Frota própria • Operadores NR-12
-        </p>
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm text-white/85 font-medium">
+          <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
+            <Award className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
+            +17 anos de mercado
+          </span>
+          <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
+            <Truck className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
+            Frota própria
+          </span>
+          <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
+            Operadores NR-12
+          </span>
+        </div>
       </div>
     </section>
   );
@@ -330,6 +360,7 @@ function MainEquipmentSection({ onOpenWhatsApp }: { onOpenWhatsApp: OpenWhatsApp
                   src={item.img}
                   alt={item.alt}
                   loading="lazy"
+                  decoding="async"
                   width={640}
                   height={400}
                   className="h-full w-full object-cover object-center hover:scale-105 transition-transform duration-500"
@@ -399,6 +430,7 @@ function CompactEquipmentSection({ onOpenWhatsApp }: { onOpenWhatsApp: OpenWhats
                     src={item.img}
                     alt={item.alt}
                     loading="lazy"
+                    decoding="async"
                     width={360}
                     height={225}
                     className={`h-full w-full rounded-lg group-hover:scale-105 transition-transform duration-500 ${
