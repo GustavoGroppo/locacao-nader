@@ -15,21 +15,21 @@
   --color-border: var(--border);
   --font-display: "Oswald", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
 }
 
 :root {
   color-scheme: light;
   supported-color-schemes: light;
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #0f0f10;
   --brand: #f5a800;
-  --brand-foreground: #0a0a0a;
-  --ink: #0a0a0a;
-  --ink-soft: #1c1c1c;
-  --border: #e5e5e5;
+  --brand-foreground: #0f0f10;
+  --ink: #0f0f10;
+  --ink-soft: #1a1a1d;
+  --border: #e4e4e7;
 }
 
 @layer base {
@@ -38,11 +38,14 @@
   }
   html {
     scroll-behavior: smooth;
+    font-size: 16px;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   h1,
@@ -53,6 +56,26 @@
     letter-spacing: -0.01em;
     text-transform: uppercase;
   }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #f5a800;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-section {
+  animation: fadeSlideUp 0.45s ease-out both;
 }
 
 /* Ocultar completamente o badge do Lovable */
