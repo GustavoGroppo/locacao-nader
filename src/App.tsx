@@ -193,76 +193,48 @@ function Hero({ variant }: { variant: HeroVariant }) {
   const heroWaUrl = buildDirectWhatsAppUrl(variant.whatsMessage);
 
   return (
-    <section className="relative bg-[#0F0F10] text-white overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,168,0,0.12),transparent_55%)]"
-        aria-hidden="true"
-      />
+    <section className="bg-white text-[#0F0F10] border-b border-zinc-200">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14 lg:py-16 text-center">
+        <span className="inline-flex items-center gap-1.5 bg-[#F5A800]/15 border border-[#F5A800]/45 text-[#0F0F10] font-display text-xs sm:text-sm uppercase tracking-[0.16em] px-3.5 py-1 rounded-lg font-semibold">
+          <MapPin className="h-3.5 w-3.5 text-[#D98A00] shrink-0" />
+          Sorocaba e Região
+        </span>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:py-14 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 bg-[#F5A800]/15 border border-[#F5A800]/30 text-[#F5A800] font-display text-xs sm:text-sm uppercase tracking-[0.16em] px-3 py-1 rounded-lg">
-              <MapPin className="h-3.5 w-3.5 shrink-0" />
-              Sorocaba e Região
-            </span>
+        <h1 className="mt-4 font-display text-[28px] sm:text-5xl lg:text-[52px] leading-[1.08] uppercase text-[#0F0F10]">
+          {variant.h1Main} <span className="text-[#D98A00]">{variant.h1Highlight}</span>
+        </h1>
 
-            <h1 className="mt-4 font-display text-[30px] sm:text-5xl lg:text-[50px] leading-[1.08] uppercase text-white">
-              {variant.h1Main} <span className="text-[#F5A800]">{variant.h1Highlight}</span>
-            </h1>
+        <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl mx-auto">
+          {variant.subtitle}
+        </p>
 
-            <p className="mt-4 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
-              {variant.subtitle}
-            </p>
+        <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
+          <a
+            href={heroWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick(variant.whatsLabel, "hero", variant.key)}
+            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-md"
+          >
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
+            {variant.ctaLabel}
+          </a>
 
-            <div className="mt-7 flex flex-col sm:flex-row gap-3.5">
-              <a
-                href={heroWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick(variant.whatsLabel, "hero", variant.key)}
-                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-lg"
-              >
-                <WhatsAppIcon className="h-5 w-5 shrink-0" />
-                {variant.ctaLabel}
-              </a>
-
-              <a
-                href={COMPANY.telHref}
-                onClick={() => trackPhoneClick("hero", variant.key)}
-                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] border border-white/30 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
-              >
-                <Phone className="h-5 w-5 shrink-0" />
-                Ligar agora
-              </a>
-            </div>
-
-            <p className="mt-2.5 text-xs text-white/60">Resposta rápida • Sem compromisso</p>
-
-            <p className="mt-6 pt-5 border-t border-white/10 text-sm text-white/80 font-medium">
-              +17 anos de mercado • Frota própria • Operadores NR-12
-            </p>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="relative">
-              <div
-                className="pointer-events-none absolute -inset-2 rounded-2xl bg-[#F5A800]/15 blur-2xl opacity-60"
-                aria-hidden="true"
-              />
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#18181B] shadow-2xl aspect-[16/11] sm:aspect-[4/3]">
-                <img
-                  src={variant.img}
-                  alt={variant.alt}
-                  width={950}
-                  height={655}
-                  fetchPriority="high"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-            </div>
-          </div>
+          <a
+            href={COMPANY.telHref}
+            onClick={() => trackPhoneClick("hero", variant.key)}
+            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] border-2 border-[#0F0F10] bg-white text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-[#0F0F10] hover:text-white transition font-bold"
+          >
+            <Phone className="h-5 w-5 shrink-0" />
+            Ligar agora: {COMPANY.phoneDisplay}
+          </a>
         </div>
+
+        <p className="mt-2.5 text-xs text-zinc-500">Resposta rápida • Sem compromisso</p>
+
+        <p className="mt-6 pt-5 border-t border-zinc-200 text-sm text-zinc-700 font-medium">
+          +17 anos de mercado • Frota própria • Operadores NR-12
+        </p>
       </div>
     </section>
   );
