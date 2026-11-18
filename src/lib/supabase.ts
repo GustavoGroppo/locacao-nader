@@ -58,7 +58,7 @@ export async function saveLeadToSupabase(payload: LeadPayload): Promise<{
   const sanitizedObs = payload.observacoes?.trim().slice(0, 500) || null;
   const sanitizedCidade = payload.cidade?.trim().slice(0, 80) || "Não informada";
 
-  const { error } = await supabase.from("leads_orcamento").insert([
+  const { error } = await supabase.from("clientes_nader").insert([
     {
       nome: sanitizedNome,
       whatsapp: sanitizedWhats,
