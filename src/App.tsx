@@ -10,7 +10,6 @@ import {
   Phone,
   Plus,
   ShieldCheck,
-  Star,
   Truck,
   Wrench,
   Zap,
@@ -20,9 +19,7 @@ import munckHeroImg from "@/assets/caminhao-munck-locacao-sorocaba-frota-real.we
 import {
   buildDirectWhatsAppUrl,
   buildEquipmentWhatsAppUrl,
-  CIDADES_ATENDIDAS,
   COMPANY,
-  DEPOIMENTOS_PLACEHOLDERS,
   EQUIPAMENTOS_COMPACTOS,
   EQUIPAMENTOS_PESADOS,
   FAQ_ITEMS,
@@ -44,8 +41,8 @@ const DIFERENCIAIS = [
   },
   {
     icon: MapPin,
-    titulo: "Atendimento em toda a região",
-    desc: "Base em Alumínio atendendo Sorocaba, Votorantim, São Roque, Itu e entorno.",
+    titulo: "Atendimento em Sorocaba e Região",
+    desc: "Logística ágil com frota própria para atender sua obra com pontualidade.",
   },
   {
     icon: Zap,
@@ -102,10 +99,6 @@ export default function App() {
         <WhyNaderSection />
 
         <HowItWorksSection />
-
-        <SocialProofSection />
-
-        <RegionsSection />
 
         <FaqSection />
 
@@ -189,63 +182,76 @@ function Hero() {
 
   return (
     <section className="relative bg-[#0F0F10] text-white overflow-hidden">
-      {/* Imagem de fundo do caminhão munck com overlay escuro para legibilidade */}
-      <img
-        src={munckHeroImg}
-        alt="Caminhão Munck 8T vermelho da frota própria Nader Engenharia com lança de 17m"
-        width={950}
-        height={655}
-        fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-45"
-      />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0F0F10] via-[#0F0F10]/85 to-[#0F0F10]/55"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,168,0,0.12),transparent_55%)]"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:py-16 lg:py-20">
-        <div className="max-w-2xl">
-          <span className="inline-block bg-white/10 border border-white/15 text-[#F5A800] font-display text-xs sm:text-sm uppercase tracking-[0.18em] px-3 py-1 rounded-lg">
-            Alumínio, Sorocaba e região
-          </span>
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 bg-[#F5A800]/15 border border-[#F5A800]/30 text-[#F5A800] font-display text-xs sm:text-sm uppercase tracking-[0.16em] px-3 py-1 rounded-lg">
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              Sorocaba e Região
+            </span>
 
-          <h1 className="mt-4 font-display text-[30px] sm:text-5xl lg:text-[52px] leading-[1.08] uppercase text-white">
-            Locação de caminhão munck, retroescavadeira e caminhão basculante{" "}
-            <span className="text-[#F5A800]">com operador</span>
-          </h1>
+            <h1 className="mt-4 font-display text-[30px] sm:text-5xl lg:text-[50px] leading-[1.08] uppercase text-white">
+              Locação de caminhão munck, retroescavadeira e basculante{" "}
+              <span className="text-[#F5A800]">com operador</span>
+            </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
-            Frota própria, operadores com NR-12, nota fiscal e atendimento rápido. Peça seu
-            orçamento em minutos.
-          </p>
+            <p className="mt-4 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
+              Frota própria, operadores com NR-12, nota fiscal e atendimento rápido. Peça seu
+              orçamento em minutos.
+            </p>
 
-          <div className="mt-7 flex flex-col sm:flex-row gap-3.5">
-            <a
-              href={heroWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick("Orçamento Geral", "hero")}
-              className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-lg"
-            >
-              <MessageSquare className="h-5 w-5 shrink-0" />
-              Pedir orçamento no WhatsApp
-            </a>
+            <div className="mt-7 flex flex-col sm:flex-row gap-3.5">
+              <a
+                href={heroWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("Orçamento Geral", "hero")}
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-lg"
+              >
+                <MessageSquare className="h-5 w-5 shrink-0" />
+                Pedir orçamento no WhatsApp
+              </a>
 
-            <a
-              href={COMPANY.telHref}
-              onClick={() => trackPhoneClick("hero")}
-              className="inline-flex items-center justify-center gap-2.5 min-h-[52px] border border-white/35 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
-            >
-              <Phone className="h-5 w-5 shrink-0" />
-              Ligar agora
-            </a>
+              <a
+                href={COMPANY.telHref}
+                onClick={() => trackPhoneClick("hero")}
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] border border-white/30 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
+              >
+                <Phone className="h-5 w-5 shrink-0" />
+                Ligar agora
+              </a>
+            </div>
+
+            <p className="mt-2.5 text-xs text-white/60">Resposta rápida • Sem compromisso</p>
+
+            <p className="mt-6 pt-5 border-t border-white/10 text-sm text-white/80 font-medium">
+              +17 anos de mercado • Frota própria • Operadores NR-12
+            </p>
           </div>
 
-          <p className="mt-2.5 text-xs text-white/65">Resposta rápida • Sem compromisso</p>
-
-          <p className="mt-6 pt-5 border-t border-white/15 text-sm text-white/85 font-medium">
-            +17 anos de mercado • Frota própria • Operadores NR-12
-          </p>
+          <div className="lg:col-span-5">
+            <div className="relative">
+              <div
+                className="pointer-events-none absolute -inset-2 rounded-2xl bg-[#F5A800]/15 blur-2xl opacity-60"
+                aria-hidden="true"
+              />
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#18181B] shadow-2xl aspect-[16/11] sm:aspect-[4/3]">
+                <img
+                  src={munckHeroImg}
+                  alt="Caminhão Munck 8T vermelho da frota própria Nader Engenharia com lança de 17m"
+                  width={950}
+                  height={655}
+                  fetchPriority="high"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -527,105 +533,6 @@ function HowItWorksSection() {
             Pedir orçamento no WhatsApp
           </a>
           <p className="mt-2 text-xs text-zinc-500">Resposta rápida • Sem compromisso</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 5.8 Prova social (placeholders marcados) */
-function SocialProofSection() {
-  return (
-    <section className="py-14 sm:py-16 bg-[#F4F4F5] border-y border-zinc-200 reveal-section">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span className="font-display text-xs uppercase tracking-[0.2em] text-[#F5A800] font-semibold">
-              Avaliações de Clientes
-            </span>
-            <h2 className="mt-1.5 font-display text-3xl uppercase text-[#0F0F10]">
-              Quem já locou com a Nader
-            </h2>
-          </div>
-
-          {/* Bloco pronto para nota e link do Google */}
-          <div className="bg-white border border-zinc-200 rounded-xl px-4 py-3 flex items-center gap-3">
-            <div className="flex items-center gap-1 text-[#F5A800]">
-              <Star className="h-4.5 w-4.5 fill-current" />
-              <Star className="h-4.5 w-4.5 fill-current" />
-              <Star className="h-4.5 w-4.5 fill-current" />
-              <Star className="h-4.5 w-4.5 fill-current" />
-              <Star className="h-4.5 w-4.5 fill-current" />
-            </div>
-            <div className="text-xs sm:text-sm text-zinc-700">
-              <strong className="text-[#0F0F10]">[SUBSTITUIR: Nota Google]</strong> •{" "}
-              <span className="underline">[SUBSTITUIR: Link Google Avaliações]</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {DEPOIMENTOS_PLACEHOLDERS.map((dep, idx) => (
-            <blockquote
-              key={idx}
-              className="bg-white border border-zinc-200 rounded-xl p-5 flex flex-col justify-between shadow-xs"
-            >
-              <p className="text-base text-zinc-700 leading-relaxed">{dep.texto}</p>
-              <footer className="mt-4 pt-3 border-t border-zinc-100">
-                <p className="font-bold text-sm text-[#0F0F10]">{dep.nome}</p>
-                <p className="text-xs text-zinc-500">{dep.empresaOuCidade}</p>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 5.9 Regiões atendidas + mapa lazy-load */
-function RegionsSection() {
-  return (
-    <section className="py-14 sm:py-16 bg-white reveal-section">
-      <div className="mx-auto max-w-6xl px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-6">
-          <span className="font-display text-xs uppercase tracking-[0.2em] text-[#F5A800] font-semibold">
-            Área de Atendimento
-          </span>
-          <h2 className="mt-1.5 font-display text-3xl uppercase text-[#0F0F10]">
-            Base em Alumínio atendendo toda a região
-          </h2>
-          <p className="mt-3 text-base text-zinc-600 leading-relaxed">
-            Logística ágil a partir da nossa sede em Alumínio/SP para levar os equipamentos até a
-            sua obra com pontualidade.
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {CIDADES_ATENDIDAS.map((cidade) => (
-              <span
-                key={cidade}
-                className="inline-flex items-center gap-1.5 text-sm font-medium bg-[#F4F4F5] border border-zinc-200 text-[#0F0F10] px-3 py-1.5 rounded-xl"
-              >
-                <MapPin className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
-                {cidade}
-              </span>
-            ))}
-          </div>
-
-          <p className="mt-5 text-sm text-zinc-500">{COMPANY.endereco}</p>
-        </div>
-
-        <div className="lg:col-span-6">
-          <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 shadow-xs">
-            <iframe
-              title="Localização da sede Nader Engenharia em Alumínio/SP"
-              src={COMPANY.mapsEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-full w-full border-0"
-              allowFullScreen
-            />
-          </div>
         </div>
       </div>
     </section>
