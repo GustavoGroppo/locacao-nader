@@ -199,3 +199,120 @@ export const FAQ_ITEMS: FaqItem[] = [
     a: "[CONFIRMAR COM O CLIENTE: informar se há locação por hora avulsa com mínimo de horas ou somente diária fechada]. Chame no WhatsApp para avaliarmos o seu serviço.",
   },
 ];
+
+export type HeroVariantKey = "default" | "munck" | "retroescavadeira" | "picao" | "basculante";
+
+export interface HeroVariant {
+  key: HeroVariantKey;
+  pageTitle: string;
+  h1Main: string;
+  h1Highlight: string;
+  subtitle: string;
+  ctaLabel: string;
+  whatsLabel: string;
+  whatsMessage: string;
+  img: string;
+  alt: string;
+}
+
+export const HERO_VARIANTS: Record<HeroVariantKey, HeroVariant> = {
+  default: {
+    key: "default",
+    pageTitle:
+      "Locação de Caminhão Munck, Retroescavadeira e Basculante em Sorocaba e Região | Nader Engenharia",
+    h1Main: "Locação de caminhão munck, retroescavadeira e basculante",
+    h1Highlight: "com operador",
+    subtitle:
+      "Frota própria, operadores com NR-12, nota fiscal e atendimento rápido. Peça seu orçamento em minutos.",
+    ctaLabel: "Pedir orçamento no WhatsApp",
+    whatsLabel: "Orçamento Geral",
+    whatsMessage:
+      "Olá! Vi o site da Nader Engenharia e gostaria de pedir um orçamento de locação de equipamentos.",
+    img: munckImg,
+    alt: "Caminhão Munck 8T vermelho da frota própria Nader Engenharia com lança de 17m",
+  },
+  munck: {
+    key: "munck",
+    pageTitle: "Locação de Caminhão Munck 8T com Lança 17m em Sorocaba e Região | Nader Engenharia",
+    h1Main: "Locação de caminhão munck 8T (lança 17m e cesto aéreo)",
+    h1Highlight: "com operador NR-12",
+    subtitle:
+      "Içamento de cargas, estruturas metálicas e trabalho em altura com frota própria e Nota Fiscal em Sorocaba e Região.",
+    ctaLabel: "Orçamento de Munck no WhatsApp",
+    whatsLabel: "Caminhão Munck 8T",
+    whatsMessage:
+      "Olá! Vi o site e quero um orçamento de locação do Caminhão Munck 8T. Minha obra fica em [cidade].",
+    img: munckImg,
+    alt: "Caminhão Munck 8T vermelho da frota própria Nader Engenharia com lança de 17m e cesto aéreo",
+  },
+  retroescavadeira: {
+    key: "retroescavadeira",
+    pageTitle: "Aluguel de Retroescavadeira com Operador em Sorocaba e Região | Nader Engenharia",
+    h1Main: "Aluguel de retroescavadeira para escavação e terraplenagem",
+    h1Highlight: "com operador NR-12",
+    subtitle:
+      "Máquina revisada com concha e picão para abertura de valas, carregamento e obra civil em Sorocaba e Região.",
+    ctaLabel: "Orçamento de Retroescavadeira",
+    whatsLabel: "Retroescavadeira",
+    whatsMessage:
+      "Olá! Vi o site e quero um orçamento de locação de Retroescavadeira. Minha obra fica em [cidade].",
+    img: retroImg,
+    alt: "Retroescavadeira amarela CAT com concha e picão da frota Nader Engenharia",
+  },
+  picao: {
+    key: "picao",
+    pageTitle:
+      "Locação de Retroescavadeira com Picão Hidráulico em Sorocaba e Região | Nader Engenharia",
+    h1Main: "Retroescavadeira com picão demolidor hidráulico",
+    h1Highlight: "com operador NR-12",
+    subtitle:
+      "Alta força de impacto para rompimento de concreto, pisos industriais, rochas e fundações com Nota Fiscal.",
+    ctaLabel: "Orçamento com Picão no WhatsApp",
+    whatsLabel: "Retroescavadeira com picão hidráulico",
+    whatsMessage:
+      "Olá! Vi o site e quero um orçamento da Retroescavadeira com picão hidráulico. Minha obra fica em [cidade].",
+    img: picaoImg,
+    alt: "Retroescavadeira equipada com picão demolidor hidráulico da frota Nader Engenharia",
+  },
+  basculante: {
+    key: "basculante",
+    pageTitle:
+      "Locação de Caminhão Basculante 12m³ com Motorista em Sorocaba e Região | Nader Engenharia",
+    h1Main: "Locação de caminhão basculante 12m³ para obra e entulho",
+    h1Highlight: "com motorista",
+    subtitle:
+      "Transporte ágil de terra, pedra, areia e retirada de entulho com frota própria e Nota Fiscal em Sorocaba e Região.",
+    ctaLabel: "Orçamento de Basculante no WhatsApp",
+    whatsLabel: "Caminhão Basculante 12m³",
+    whatsMessage:
+      "Olá! Vi o site e quero um orçamento de locação do Caminhão Basculante 12m³. Minha obra fica em [cidade].",
+    img: basculanteImg,
+    alt: "Caminhão Basculante 12m³ da frota Nader Engenharia",
+  },
+};
+
+export function resolveHeroVariant(): HeroVariant {
+  if (typeof window === "undefined") return HERO_VARIANTS.default;
+
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  const rawToken = (
+    params.get("equipamento") ||
+    params.get("eq") ||
+    params.get("utm_term") ||
+    path
+  ).toLowerCase();
+
+  if (rawToken.includes("munck") || rawToken.includes("cesto")) return HERO_VARIANTS.munck;
+  if (rawToken.includes("picao") || rawToken.includes("picão") || rawToken.includes("rompedor"))
+    return HERO_VARIANTS.picao;
+  if (rawToken.includes("retro")) return HERO_VARIANTS.retroescavadeira;
+  if (
+    rawToken.includes("basculante") ||
+    rawToken.includes("cacamba") ||
+    rawToken.includes("entulho")
+  )
+    return HERO_VARIANTS.basculante;
+
+  return HERO_VARIANTS.default;
+}

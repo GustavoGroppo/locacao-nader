@@ -1,4 +1,10 @@
 {
+  "rewrites": [
+    {
+      "source": "/(munck|retroescavadeira|picao|basculante)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

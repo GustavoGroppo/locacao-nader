@@ -15,7 +15,6 @@ import {
   Zap,
 } from "lucide-react";
 import logo from "@/assets/logo.webp";
-import munckHeroImg from "@/assets/caminhao-munck-locacao-sorocaba-frota-real.webp";
 import {
   buildDirectWhatsAppUrl,
   buildEquipmentWhatsAppUrl,
@@ -23,10 +22,12 @@ import {
   EQUIPAMENTOS_COMPACTOS,
   EQUIPAMENTOS_PESADOS,
   FAQ_ITEMS,
+  resolveHeroVariant,
+  type HeroVariant,
 } from "@/data/company";
 import { LegalModal, type LegalDocType } from "@/components/LegalModals";
 import { CookieBanner } from "@/components/CookieBanner";
-import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
+import { captureAdParams, trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
 
 const DIFERENCIAIS = [
   {
@@ -82,13 +83,19 @@ const PASSOS = [
 export default function App() {
   const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
   const [forceCookieBanner, setForceCookieBanner] = useState(false);
+  const [heroVariant] = useState<HeroVariant>(() => resolveHeroVariant());
+
+  useEffect(() => {
+    captureAdParams();
+    document.title = heroVariant.pageTitle;
+  }, [heroVariant.pageTitle]);
 
   return (
     <div className="min-h-screen bg-white text-[#0F0F10] font-sans antialiased pb-20 md:pb-0">
       <Header />
 
       <main>
-        <Hero />
+        <Hero variant={heroVariant} />
 
         <TrustBar />
 
@@ -175,10 +182,8 @@ function Header() {
 }
 
 /* 5.2 Hero (acima da dobra) */
-function Hero() {
-  const heroWaUrl = buildDirectWhatsAppUrl(
-    "Olá! Vi o site da Nader Engenharia e gostaria de pedir um orçamento de locação de equipamentos.",
-  );
+function Hero({ variant }: { variant: HeroVariant }) {
+  const heroWaUrl = buildDirectWhatsAppUrl(variant.whatsMessage);
 
   return (
     <section className="relative bg-[#0F0F10] text-white overflow-hidden">
@@ -196,13 +201,11 @@ function Hero() {
             </span>
 
             <h1 className="mt-4 font-display text-[30px] sm:text-5xl lg:text-[50px] leading-[1.08] uppercase text-white">
-              Locação de caminhão munck, retroescavadeira e basculante{" "}
-              <span className="text-[#F5A800]">com operador</span>
+              {variant.h1Main} <span className="text-[#F5A800]">{variant.h1Highlight}</span>
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
-              Frota própria, operadores com NR-12, nota fiscal e atendimento rápido. Peça seu
-              orçamento em minutos.
+              {variant.subtitle}
             </p>
 
             <div className="mt-7 flex flex-col sm:flex-row gap-3.5">
@@ -210,16 +213,16 @@ function Hero() {
                 href={heroWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick("Orçamento Geral", "hero")}
+                onClick={() => trackWhatsAppClick(variant.whatsLabel, "hero", variant.key)}
                 className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-lg"
               >
                 <MessageSquare className="h-5 w-5 shrink-0" />
-                Pedir orçamento no WhatsApp
+                {variant.ctaLabel}
               </a>
 
               <a
                 href={COMPANY.telHref}
-                onClick={() => trackPhoneClick("hero")}
+                onClick={() => trackPhoneClick("hero", variant.key)}
                 className="inline-flex items-center justify-center gap-2.5 min-h-[52px] border border-white/30 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
               >
                 <Phone className="h-5 w-5 shrink-0" />
@@ -242,8 +245,8 @@ function Hero() {
               />
               <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#18181B] shadow-2xl aspect-[16/11] sm:aspect-[4/3]">
                 <img
-                  src={munckHeroImg}
-                  alt="Caminhão Munck 8T vermelho da frota própria Nader Engenharia com lança de 17m"
+                  src={variant.img}
+                  alt={variant.alt}
                   width={950}
                   height={655}
                   fetchPriority="high"
