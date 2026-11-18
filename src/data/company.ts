@@ -164,46 +164,6 @@ export const EQUIPAMENTOS_COMPACTOS: CompactEquipmentItem[] = [
 
 export const ALL_EQUIPAMENTOS = [...EQUIPAMENTOS_PESADOS, ...EQUIPAMENTOS_COMPACTOS];
 
-export const CIDADES_ATENDIDAS = [
-  "Alumínio",
-  "Sorocaba",
-  "Votorantim",
-  "São Roque",
-  "Itu e região",
-  "Mairinque",
-  "Boituva",
-  "Porto Feliz",
-  "Araçoiaba da Serra",
-  "Salto de Pirapora",
-];
-
-export interface TestimonialPlaceholder {
-  nome: string;
-  empresaOuCidade: string;
-  texto: string;
-}
-
-export const DEPOIMENTOS_PLACEHOLDERS: TestimonialPlaceholder[] = [
-  {
-    nome: "[SUBSTITUIR: Nome do cliente 1]",
-    empresaOuCidade: "[SUBSTITUIR: Construtora / Cidade]",
-    texto:
-      "[SUBSTITUIR: Depoimento real do cliente sobre pontualidade, qualidade do equipamento e operador.]",
-  },
-  {
-    nome: "[SUBSTITUIR: Nome do cliente 2]",
-    empresaOuCidade: "[SUBSTITUIR: Empresa / Cidade]",
-    texto:
-      "[SUBSTITUIR: Depoimento real do cliente sobre atendimento no WhatsApp e execução do serviço.]",
-  },
-  {
-    nome: "[SUBSTITUIR: Nome do cliente 3]",
-    empresaOuCidade: "[SUBSTITUIR: Obra / Cidade]",
-    texto:
-      "[SUBSTITUIR: Depoimento real do cliente sobre segurança na operação e emissão de Nota Fiscal.]",
-  },
-];
-
 export interface FaqItem {
   q: string;
   a: string;
@@ -227,8 +187,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     a: "Sim. Emitimos Nota Fiscal em todas as locações pela Nader Engenharia e Construção Ltda (CNPJ 10.633.547/0001-88), ativa desde 2009.",
   },
   {
-    q: "Quais cidades vocês atendem?",
-    a: "Nossa base fica em Alumínio/SP e atendemos toda a região: Sorocaba, Votorantim, São Roque, Itu, Mairinque, Boituva, Porto Feliz, Araçoiaba da Serra e cidades vizinhas.",
+    q: "Qual região vocês atendem?",
+    a: "Atendemos Sorocaba e Região com frota própria e logística ágil a partir da nossa base.",
   },
   {
     q: "Precisa de documento ou cadastro prévio para alugar?",
