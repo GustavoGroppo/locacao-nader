@@ -6,7 +6,6 @@ import {
   FileCheck2,
   Lock,
   MapPin,
-  MessageSquare,
   Phone,
   Plus,
   ShieldCheck,
@@ -28,6 +27,14 @@ import {
 import { LegalModal, type LegalDocType } from "@/components/LegalModals";
 import { CookieBanner } from "@/components/CookieBanner";
 import { captureAdParams, trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
+
+function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.96 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.04.9 2.19.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.07.13.07.73-.17 1.41z" />
+    </svg>
+  );
+}
 
 const DIFERENCIAIS = [
   {
@@ -216,7 +223,7 @@ function Hero({ variant }: { variant: HeroVariant }) {
                 onClick={() => trackWhatsAppClick(variant.whatsLabel, "hero", variant.key)}
                 className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-lg"
               >
-                <MessageSquare className="h-5 w-5 shrink-0" />
+                <WhatsAppIcon className="h-5 w-5 shrink-0" />
                 {variant.ctaLabel}
               </a>
 
@@ -267,7 +274,7 @@ function TrustBar() {
     { icon: Truck, label: "Frota própria" },
     { icon: ShieldCheck, label: "Operador habilitado NR-12" },
     { icon: FileCheck2, label: "Nota Fiscal" },
-    { icon: MessageSquare, label: "Resposta rápida no WhatsApp" },
+    { icon: WhatsAppIcon, label: "Resposta rápida no WhatsApp" },
   ];
 
   return (
@@ -352,7 +359,7 @@ function MainEquipmentSection() {
                     onClick={() => trackWhatsAppClick(item.nome, "card_principal")}
                     className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm font-bold px-5 py-3 rounded-xl hover:brightness-105 transition"
                   >
-                    <MessageSquare className="h-4.5 w-4.5 shrink-0" />
+                    <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
                     Orçamento deste equipamento
                   </a>
                 </div>
@@ -383,7 +390,7 @@ function CompactEquipmentSection() {
           </h2>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div className="mt-7 grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5">
           {EQUIPAMENTOS_COMPACTOS.map((item) => {
             const isCover = item.nome === "Andaimes" || item.nome === "Escoramentos";
             return (
@@ -395,59 +402,63 @@ function CompactEquipmentSection() {
                 onClick={() => trackWhatsAppClick(item.nome, "card_canteiro")}
                 className="group bg-white border border-zinc-200 rounded-xl overflow-hidden flex flex-col hover:border-[#F5A800] hover:shadow-md transition"
               >
-                <div
-                  className={`aspect-[16/10] w-full overflow-hidden bg-white border-b border-zinc-100 flex items-center justify-center ${
-                    isCover ? "p-0" : "p-3"
-                  }`}
-                >
+                <div className="aspect-[16/10] w-full bg-[#FAFAFA] border-b border-zinc-100 p-2.5 flex items-center justify-center">
                   <img
                     src={item.img}
                     alt={item.alt}
                     loading="lazy"
                     width={360}
                     height={225}
-                    className={`h-full w-full group-hover:scale-105 transition-transform duration-500 ${
+                    className={`h-full w-full rounded-lg group-hover:scale-105 transition-transform duration-500 ${
                       isCover ? "object-cover" : "object-contain"
                     }`}
                   />
                 </div>
-                <div className="p-3.5 flex-1 flex flex-col justify-between">
+                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-display text-base text-[#0F0F10]">{item.nome}</h3>
+                    <h3 className="font-display text-base sm:text-lg text-[#0F0F10]">
+                      {item.nome}
+                    </h3>
                     <p className="mt-1 text-xs sm:text-sm text-zinc-600 leading-snug">
                       {item.desc}
                     </p>
                   </div>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F0F10] group-hover:text-[#F5A800] transition-colors">
-                    <MessageSquare className="h-3.5 w-3.5 text-[#25D366]" />
+                  <span className="mt-3.5 inline-flex items-center justify-center gap-1.5 min-h-[40px] w-full bg-[#25D366]/12 border border-[#25D366]/35 group-hover:bg-[#25D366] text-[#0F0F10] font-display text-xs uppercase tracking-wider font-bold px-3 py-2 rounded-lg transition-colors">
+                    <WhatsAppIcon className="h-4 w-4 text-[#16A34A] group-hover:text-[#0F0F10] shrink-0 transition-colors" />
                     Orçar no WhatsApp
                   </span>
                 </div>
               </a>
             );
           })}
+        </div>
 
-          {/* Card final "Não achou? Fale com a gente" */}
+        {/* Banner horizontal "Não achou? Fale com a gente" */}
+        <div className="mt-5 bg-[#0F0F10] text-white rounded-xl p-5 sm:p-6 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="h-11 w-11 rounded-xl bg-[#F5A800] text-[#0F0F10] flex items-center justify-center shrink-0">
+              <Wrench className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="font-display text-lg sm:text-xl text-white">
+                Não achou o equipamento que precisa?
+              </h3>
+              <p className="mt-0.5 text-sm text-white/75">
+                Consulte nossa equipe no WhatsApp para outros equipamentos de obra e prazos
+                especiais.
+              </p>
+            </div>
+          </div>
+
           <a
             href={notFoundUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick("Outro Equipamento / Consulta", "card_nao_achou")}
-            className="col-span-2 sm:col-span-1 lg:col-span-2 bg-[#0F0F10] text-white rounded-xl p-5 flex flex-col justify-between border border-white/10 hover:border-[#F5A800] transition"
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-xs sm:text-sm font-bold px-5 py-3 rounded-xl hover:brightness-105 transition shrink-0"
           >
-            <div>
-              <div className="h-10 w-10 rounded-xl bg-[#F5A800] text-[#0F0F10] flex items-center justify-center">
-                <Wrench className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-display text-xl text-white">Não achou? Fale com a gente</h3>
-              <p className="mt-1.5 text-sm text-white/75">
-                Consulte nossa equipe para outros equipamentos de obra e prazos especiais.
-              </p>
-            </div>
-            <span className="mt-5 inline-flex items-center justify-center gap-2 min-h-[48px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-xs sm:text-sm font-bold px-4 py-3 rounded-xl">
-              <MessageSquare className="h-4 w-4 shrink-0" />
-              Chamar no WhatsApp
-            </span>
+            <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
+            Chamar no WhatsApp
           </a>
         </div>
       </div>
@@ -532,7 +543,7 @@ function HowItWorksSection() {
             onClick={() => trackWhatsAppClick("Orçamento 3 Passos", "como_funciona")}
             className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-sm"
           >
-            <MessageSquare className="h-5 w-5 shrink-0" />
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
             Pedir orçamento no WhatsApp
           </a>
           <p className="mt-2 text-xs text-zinc-500">Resposta rápida • Sem compromisso</p>
@@ -617,7 +628,7 @@ function FinalCtaSection() {
             onClick={() => trackWhatsAppClick("Orçamento Geral", "cta_final")}
             className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold"
           >
-            <MessageSquare className="h-5 w-5 shrink-0" />
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
             Pedir orçamento no WhatsApp
           </a>
 
@@ -687,7 +698,7 @@ function Footer({
             onClick={() => trackWhatsAppClick("Contato Rodapé", "footer")}
             className="inline-flex items-center gap-2 text-sm text-white/90 hover:text-[#25D366] transition"
           >
-            <MessageSquare className="h-4 w-4 text-[#25D366] shrink-0" />
+            <WhatsAppIcon className="h-4 w-4 text-[#25D366] shrink-0" />
             WhatsApp: {COMPANY.whatsappDisplay}
           </a>
           <div className="mt-4 inline-flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg">
@@ -764,7 +775,7 @@ function FloatingWhatsDesktop() {
         Orçamento no WhatsApp
       </span>
       <span className="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-[#0F0F10] shadow-lg hover:scale-105 transition">
-        <MessageSquare className="h-6 w-6" />
+        <WhatsAppIcon className="h-6 w-6" />
       </span>
     </a>
   );
@@ -801,7 +812,7 @@ function MobileStickyBar() {
         onClick={() => trackWhatsAppClick("Orçamento Mobile Bar", "mobile_sticky_bar")}
         className="flex-1 min-h-[48px] flex items-center justify-center gap-2 bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm font-bold rounded-xl"
       >
-        <MessageSquare className="h-4 w-4 shrink-0" />
+        <WhatsAppIcon className="h-4 w-4 shrink-0" />
         WhatsApp
       </a>
     </div>
