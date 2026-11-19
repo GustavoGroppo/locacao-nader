@@ -219,12 +219,7 @@ function Hero({
   onOpenWhatsApp: () => void;
   onSelectEquipment: (equipamento: string) => void;
 }) {
-  const quickEquipments = [
-    "Caminhão Munck 8T",
-    "Retroescavadeira",
-    "Picão Hidráulico",
-    "Basculante 12m³",
-  ];
+  const quickEquipments = ["Caminhão Munck 8T", "Retroescavadeira", "Caminhão Basculante 12m³"];
 
   return (
     <section className="relative overflow-hidden bg-[#0A0A0C] text-white border-b border-white/10">
@@ -352,8 +347,8 @@ function MainEquipmentSection({ onOpenWhatsApp }: { onOpenWhatsApp: OpenWhatsApp
           </p>
         </div>
 
-        {/* Mobile: carrossel horizontal com snap; Desktop: grid 2x2 */}
-        <div className="mt-8 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible">
+        {/* Mobile: carrossel horizontal com snap; Desktop: grid 3 colunas */}
+        <div className="mt-8 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
           {EQUIPAMENTOS_PESADOS.map((item) => (
             <article
               key={item.nome}

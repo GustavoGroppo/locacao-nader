@@ -98,20 +98,12 @@ export const EQUIPAMENTOS_PESADOS: MainEquipmentItem[] = [
     alt: "Caminhão Munck 8T vermelho da Nader Engenharia com lança de 17m e cesto aéreo",
   },
   {
-    nome: "Retroescavadeira com concha/picão",
+    nome: "Retroescavadeira com concha / picão",
     whatsLabel: "Retroescavadeira",
     desc: "Versátil para escavação, terraplenagem, valas e demolição em obra.",
-    idealPara: ["Terraplenagem", "Abertura de valas", "Carregamento"],
+    idealPara: ["Terraplenagem", "Abertura de valas", "Picão demolidor"],
     img: retroImg,
     alt: "Retroescavadeira amarela CAT com concha e picão da frota Nader Engenharia",
-  },
-  {
-    nome: "Retroescavadeira com picão hidráulico",
-    whatsLabel: "Retroescavadeira com picão hidráulico",
-    desc: "Alta força de impacto para rompimento de concreto, pisos e rochas.",
-    idealPara: ["Quebra de concreto", "Pisos industriais", "Rochas e fundações"],
-    img: picaoImg,
-    alt: "Retroescavadeira equipada com picão demolidor hidráulico em obra",
   },
   {
     nome: "Caminhão Basculante 12m³",
