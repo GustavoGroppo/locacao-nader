@@ -75,24 +75,6 @@ const DIFERENCIAIS = [
   },
 ];
 
-const PASSOS = [
-  {
-    num: "01",
-    titulo: "Chame no WhatsApp",
-    desc: "Informe o equipamento desejado, a cidade da obra e o período de locação.",
-  },
-  {
-    num: "02",
-    titulo: "Receba o orçamento rápido",
-    desc: "Nossa equipe envia as condições claras diretamente no seu WhatsApp.",
-  },
-  {
-    num: "03",
-    titulo: "Equipamento na obra",
-    desc: "Levamos a máquina com operador habilitado NR-12 até o seu canteiro.",
-  },
-];
-
 type OpenWhatsAppFn = (equipamento: string, origem: string) => void;
 
 export default function App() {
@@ -137,10 +119,6 @@ export default function App() {
         <CompactEquipmentSection onOpenWhatsApp={openWhatsAppModal} />
 
         <WhyNaderSection />
-
-        <HowItWorksSection
-          onOpenWhatsApp={() => openWhatsAppModal("Orçamento Geral", "como_funciona")}
-        />
 
         <FaqSection />
 
@@ -212,9 +190,6 @@ function Header({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
         <nav className="hidden md:flex items-center gap-7 text-sm text-white/80 font-medium">
           <a href="#equipamentos" className="hover:text-[#F5A800] transition-colors">
             Equipamentos
-          </a>
-          <a href="#como-funciona" className="hover:text-[#F5A800] transition-colors">
-            Como funciona
           </a>
           <a href="#duvidas" className="hover:text-[#F5A800] transition-colors">
             Dúvidas
@@ -520,49 +495,6 @@ function WhyNaderSection() {
               </div>
             );
           })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 5.7 Como funciona (3 passos) */
-function HowItWorksSection({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
-  return (
-    <section id="como-funciona" className="py-14 sm:py-18 bg-white reveal-section">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="font-display text-xs uppercase tracking-[0.2em] text-[#F5A800] font-semibold">
-            Sem burocracia
-          </span>
-          <h2 className="mt-1.5 font-display text-3xl sm:text-4xl uppercase text-[#0F0F10]">
-            Como funciona a locação em 3 passos
-          </h2>
-        </div>
-
-        <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {PASSOS.map((step) => (
-            <div
-              key={step.num}
-              className="bg-[#F4F4F5] border border-zinc-200 rounded-xl p-6 flex flex-col"
-            >
-              <span className="font-display text-3xl font-bold text-[#F5A800]">{step.num}</span>
-              <h3 className="mt-2 font-display text-xl text-[#0F0F10]">{step.titulo}</h3>
-              <p className="mt-2 text-base text-zinc-600 leading-relaxed">{step.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <button
-            type="button"
-            onClick={onOpenWhatsApp}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-sm cursor-pointer"
-          >
-            <WhatsAppIcon className="h-5 w-5 shrink-0" />
-            Pedir orçamento no WhatsApp
-          </button>
-          <p className="mt-2 text-xs text-zinc-500">Resposta rápida • Sem compromisso</p>
         </div>
       </div>
     </section>
