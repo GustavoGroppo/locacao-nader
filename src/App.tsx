@@ -110,6 +110,7 @@ export default function App() {
         <Hero
           variant={heroVariant}
           onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "hero")}
+          onSelectEquipment={(eq) => openWhatsAppModal(eq, "hero_atalho")}
         />
 
         <TrustBar />
@@ -209,22 +210,42 @@ function Header({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
 }
 
 /* 5.2 Hero (acima da dobra) */
-function Hero({ variant, onOpenWhatsApp }: { variant: HeroVariant; onOpenWhatsApp: () => void }) {
+function Hero({
+  variant,
+  onOpenWhatsApp,
+  onSelectEquipment,
+}: {
+  variant: HeroVariant;
+  onOpenWhatsApp: () => void;
+  onSelectEquipment: (equipamento: string) => void;
+}) {
+  const quickEquipments = [
+    "Caminhão Munck 8T",
+    "Retroescavadeira",
+    "Picão Hidráulico",
+    "Basculante 12m³",
+  ];
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#0A0A0C] via-[#111115] to-[#0F0F10] text-white border-b border-white/10">
+    <section className="relative overflow-hidden bg-[#0A0A0C] text-white border-b border-white/10">
+      {/* Textura industrial leve em CSS puro (0 KB) + brilho âmbar sutil */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,168,0,0.16),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,168,0,0.16),transparent_62%)]"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 py-9 sm:py-14 lg:py-18 text-center">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 py-9 sm:py-14 lg:py-16 text-center">
         <span className="inline-flex items-center gap-2 bg-white/8 border border-white/15 text-white font-display text-xs sm:text-sm uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-full">
           <span className="h-2 w-2 rounded-full bg-[#25D366] animate-pulse" aria-hidden="true" />
           <MapPin className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
-          Sorocaba e Região
+          Sorocaba e Região • Frota Própria
         </span>
 
-        <h1 className="mt-4 font-display text-[28px] sm:text-5xl lg:text-[54px] leading-[1.06] uppercase text-white tracking-tight">
+        <h1 className="mt-4 font-display text-[26px] sm:text-[42px] lg:text-[48px] leading-[1.08] uppercase text-white tracking-tight max-w-4xl mx-auto">
           {variant.h1Main} <span className="text-[#F5A800]">{variant.h1Highlight}</span>
         </h1>
 
@@ -232,11 +253,12 @@ function Hero({ variant, onOpenWhatsApp }: { variant: HeroVariant; onOpenWhatsAp
           {variant.subtitle}
         </p>
 
-        <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row justify-center gap-3 sm:gap-3.5 max-w-xl mx-auto">
+        {/* CTAs principais sem quebra de linha */}
+        <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
           <button
             type="button"
             onClick={onOpenWhatsApp}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[54px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-[0_8px_30px_rgba(37,211,102,0.28)] cursor-pointer"
+            className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2.5 min-h-[54px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold shadow-[0_8px_30px_rgba(37,211,102,0.28)] cursor-pointer"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             {variant.ctaLabel}
@@ -245,28 +267,35 @@ function Hero({ variant, onOpenWhatsApp }: { variant: HeroVariant; onOpenWhatsAp
           <a
             href={COMPANY.telHref}
             onClick={() => trackPhoneClick("hero", variant.key)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[54px] border border-white/25 bg-white/8 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
+            className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2.5 min-h-[54px] border border-white/25 bg-white/8 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
           >
             <Phone className="h-5 w-5 text-[#F5A800] shrink-0" />
             Ligar: {COMPANY.phoneDisplay}
           </a>
         </div>
 
-        <p className="mt-2.5 text-xs text-white/60">Resposta rápida • Sem compromisso</p>
+        <p className="mt-2.5 text-xs text-white/60">
+          Resposta rápida no WhatsApp • Orçamento sem compromisso
+        </p>
 
-        <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm text-white/85 font-medium">
-          <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
-            <Award className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
-            +17 anos de mercado
-          </span>
-          <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
-            <Truck className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
-            Frota própria
-          </span>
-          <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#F5A800] shrink-0" />
-            Operadores NR-12
-          </span>
+        {/* Atalhos de 1 clique por equipamento (alta conversão Google Ads) */}
+        <div className="mt-6 pt-5 border-t border-white/10">
+          <p className="text-[11px] uppercase tracking-[0.16em] text-white/55 font-semibold mb-2.5">
+            Orçamento direto por equipamento:
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {quickEquipments.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => onSelectEquipment(item)}
+                className="inline-flex items-center gap-1.5 bg-white/6 hover:bg-[#F5A800] hover:text-[#0F0F10] border border-white/12 hover:border-[#F5A800] text-white/90 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition cursor-pointer"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366] shrink-0" />
+                {item}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -564,11 +593,11 @@ function FinalCtaSection({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
           Fale direto com nossa equipe pelo WhatsApp ou telefone e receba seu orçamento rápido.
         </p>
 
-        <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
+        <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
           <button
             type="button"
             onClick={onOpenWhatsApp}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold cursor-pointer"
+            className="whitespace-nowrap inline-flex items-center justify-center gap-2.5 min-h-[52px] bg-[#25D366] text-[#0F0F10] font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:brightness-105 transition font-bold cursor-pointer"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             Pedir orçamento no WhatsApp
@@ -577,7 +606,7 @@ function FinalCtaSection({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
           <a
             href={COMPANY.telHref}
             onClick={() => trackPhoneClick("cta_final")}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] border border-white/30 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
+            className="whitespace-nowrap inline-flex items-center justify-center gap-2.5 min-h-[52px] border border-white/30 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
           >
             <Phone className="h-5 w-5 shrink-0" />
             Ligar agora: {COMPANY.phoneDisplay}
