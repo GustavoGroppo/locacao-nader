@@ -335,7 +335,7 @@ function MainEquipmentSection({ onOpenWhatsApp }: { onOpenWhatsApp: OpenWhatsApp
   return (
     <section id="equipamentos" className="py-14 sm:py-18 bg-white reveal-section">
       <div className="mx-auto max-w-6xl px-4">
-        <div className="max-w-2xl">
+        <div className="max-w-2xl mx-auto text-center">
           <span className="font-display text-xs uppercase tracking-[0.2em] text-[#F5A800] font-semibold">
             Linha Pesada — Frota Própria
           </span>
@@ -366,11 +366,11 @@ function MainEquipmentSection({ onOpenWhatsApp }: { onOpenWhatsApp: OpenWhatsApp
                 />
               </div>
 
-              <div className="p-5 flex-1 flex flex-col">
+              <div className="p-5 flex-1 flex flex-col items-center text-center">
                 <h3 className="font-display text-xl sm:text-2xl text-[#0F0F10]">{item.nome}</h3>
                 <p className="mt-1.5 text-base text-zinc-600 leading-snug">{item.desc}</p>
 
-                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                <div className="mt-3.5 flex flex-wrap justify-center gap-1.5">
                   {item.idealPara.map((tag) => (
                     <span
                       key={tag}
@@ -381,7 +381,7 @@ function MainEquipmentSection({ onOpenWhatsApp }: { onOpenWhatsApp: OpenWhatsApp
                   ))}
                 </div>
 
-                <div className="mt-5 pt-1 mt-auto">
+                <div className="mt-5 pt-1 mt-auto w-full">
                   <button
                     type="button"
                     onClick={() => onOpenWhatsApp(item.nome, "card_principal")}
