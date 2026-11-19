@@ -25,7 +25,7 @@ import {
 import type { LegalDocType } from "@/components/LegalModals";
 import { CookieBanner } from "@/components/CookieBanner";
 import type { LeadModalRequest } from "@/components/LeadCaptureModal";
-import { captureAdParams, trackPhoneClick } from "@/lib/tracking";
+import { captureAdParams } from "@/lib/tracking";
 
 const LeadCaptureModal = lazy(() =>
   import("@/components/LeadCaptureModal").then((m) => ({ default: m.LeadCaptureModal })),
@@ -102,6 +102,15 @@ export default function App() {
     });
   };
 
+  const openPhoneModal: OpenWhatsAppFn = (equipamento, origem) => {
+    setLeadModal({
+      open: true,
+      equipamento,
+      intent: "telefone",
+      origem,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-white text-[#0F0F10] font-sans antialiased pb-20 md:pb-0">
       <Header onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "header")} />
@@ -110,6 +119,7 @@ export default function App() {
         <Hero
           variant={heroVariant}
           onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "hero")}
+          onOpenPhone={() => openPhoneModal(heroVariant.whatsLabel, "hero")}
           onSelectEquipment={(eq) => openWhatsAppModal(eq, "hero_atalho")}
         />
 
@@ -125,6 +135,7 @@ export default function App() {
 
         <FinalCtaSection
           onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "cta_final")}
+          onOpenPhone={() => openPhoneModal(heroVariant.whatsLabel, "cta_final")}
         />
       </main>
 
@@ -140,6 +151,7 @@ export default function App() {
 
       <MobileStickyBar
         onOpenWhatsApp={() => openWhatsAppModal(heroVariant.whatsLabel, "mobile_sticky_bar")}
+        onOpenPhone={() => openPhoneModal(heroVariant.whatsLabel, "mobile_sticky_bar")}
       />
 
       {leadModal.open && (
@@ -213,10 +225,12 @@ function Header({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
 function Hero({
   variant,
   onOpenWhatsApp,
+  onOpenPhone,
   onSelectEquipment,
 }: {
   variant: HeroVariant;
   onOpenWhatsApp: () => void;
+  onOpenPhone: () => void;
   onSelectEquipment: (equipamento: string) => void;
 }) {
   const quickEquipments = ["Caminhão Munck 8T", "Retroescavadeira", "Caminhão Basculante 12m³"];
@@ -259,14 +273,14 @@ function Hero({
             {variant.ctaLabel}
           </button>
 
-          <a
-            href={COMPANY.telHref}
-            onClick={() => trackPhoneClick("hero", variant.key)}
-            className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2.5 min-h-[54px] border border-white/25 bg-white/8 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
+          <button
+            type="button"
+            onClick={onOpenPhone}
+            className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2.5 min-h-[54px] border border-white/25 bg-white/8 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold cursor-pointer"
           >
             <Phone className="h-5 w-5 text-[#F5A800] shrink-0" />
             Ligar: {COMPANY.phoneDisplay}
-          </a>
+          </button>
         </div>
 
         <p className="mt-2.5 text-xs text-white/60">
@@ -577,7 +591,13 @@ function FaqSection() {
 }
 
 /* 5.11 CTA final */
-function FinalCtaSection({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
+function FinalCtaSection({
+  onOpenWhatsApp,
+  onOpenPhone,
+}: {
+  onOpenWhatsApp: () => void;
+  onOpenPhone: () => void;
+}) {
   return (
     <section className="py-14 sm:py-18 bg-[#0F0F10] text-white border-t border-white/10">
       <div className="mx-auto max-w-4xl px-4 text-center">
@@ -598,14 +618,14 @@ function FinalCtaSection({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
             Pedir orçamento no WhatsApp
           </button>
 
-          <a
-            href={COMPANY.telHref}
-            onClick={() => trackPhoneClick("cta_final")}
-            className="whitespace-nowrap inline-flex items-center justify-center gap-2.5 min-h-[52px] border border-white/30 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold"
+          <button
+            type="button"
+            onClick={onOpenPhone}
+            className="whitespace-nowrap inline-flex items-center justify-center gap-2.5 min-h-[52px] border border-white/30 bg-white/5 text-white font-display uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#0F0F10] transition font-bold cursor-pointer"
           >
             <Phone className="h-5 w-5 shrink-0" />
             Ligar agora: {COMPANY.phoneDisplay}
-          </a>
+          </button>
         </div>
 
         <p className="mt-3 text-xs text-white/65">Resposta rápida • Sem compromisso</p>
@@ -740,7 +760,13 @@ function FloatingWhatsDesktop({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }
 }
 
 /* Barra fixa inferior no mobile (aparece após rolar) */
-function MobileStickyBar({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
+function MobileStickyBar({
+  onOpenWhatsApp,
+  onOpenPhone,
+}: {
+  onOpenWhatsApp: () => void;
+  onOpenPhone: () => void;
+}) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -753,14 +779,14 @@ function MobileStickyBar({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#0F0F10]/95 backdrop-blur-md border-t border-white/15 p-2.5 flex gap-2.5 md:hidden">
-      <a
-        href={COMPANY.telHref}
-        onClick={() => trackPhoneClick("mobile_sticky_bar")}
-        className="flex-1 min-h-[48px] flex items-center justify-center gap-2 bg-[#1A1A1D] text-white border border-white/20 font-display uppercase tracking-wider text-sm font-bold rounded-xl"
+      <button
+        type="button"
+        onClick={onOpenPhone}
+        className="flex-1 min-h-[48px] flex items-center justify-center gap-2 bg-[#1A1A1D] text-white border border-white/20 font-display uppercase tracking-wider text-sm font-bold rounded-xl cursor-pointer"
       >
         <Phone className="h-4 w-4 text-[#F5A800] shrink-0" />
         Ligar
-      </a>
+      </button>
       <button
         type="button"
         onClick={onOpenWhatsApp}
