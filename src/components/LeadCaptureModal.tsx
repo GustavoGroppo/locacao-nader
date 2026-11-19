@@ -134,7 +134,7 @@ export function LeadCaptureModal({ request, onClose }: LeadCaptureModalProps) {
                   className="w-full inline-flex items-center justify-center gap-2 bg-[#F5A800] text-black font-display uppercase tracking-wider text-sm py-3.5 px-5 rounded-lg hover:brightness-110 transition"
                 >
                   <Phone className="h-4 w-4" />
-                  Ligar Fixo: {COMPANY.phoneDisplay}
+                  Ligar Agora: {COMPANY.phoneDisplay}
                 </a>
                 <a
                   href={buildWhatsAppUrl({ nome, whatsapp, equipamento, cidade })}
