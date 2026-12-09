@@ -1,0 +1,334 @@
+/* ==========================================================================
+   SISTEMA DE ANIMAÇÕES PROGRESSIVAS — NADER ENGENHARIA
+   Prioridade 1: CSS Scroll-Driven Animations nativas (zero JS)
+   Prioridade 2: Fallback leve via IntersectionObserver (html.js-reveal-fallback)
+   Apenas transform, opacity e clip-path pontual.
+   ========================================================================== */
+
+/* Microinterações táteis em botões, links e fichas (GPU-only) */
+.btn-tech {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    filter 180ms ease;
+}
+
+.btn-tech:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.btn-tech:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.btn-tech svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-tech:hover .icon-arrow {
+  transform: translate3d(2px, -2px, 0);
+}
+
+.card-tech {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.card-tech:hover {
+  border-color: rgba(245, 168, 0, 0.55);
+}
+
+.faq-plus {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+details.faq-item[open] .faq-plus {
+  border-color: #f5a800;
+  background-color: #f5a800;
+}
+
+/* Entrada sutil do Hero mantendo visibilidade imediata (zero impacto no LCP) */
+@keyframes heroLineRise {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-line] {
+    animation: heroLineRise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  [data-hero-line="1"] {
+    animation-delay: 40ms;
+  }
+
+  [data-hero-line="2"] {
+    animation-delay: 100ms;
+  }
+
+  [data-hero-line="3"] {
+    animation-delay: 160ms;
+  }
+}
+
+/* Prioridade 1: CSS Scroll-Driven Animations nativas */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes scrollProgress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes heroParallaxPhoto {
+      from {
+        transform: translate3d(0, 0, 0) scale(1.06);
+      }
+      to {
+        transform: translate3d(0, 12%, 0) scale(1.06);
+      }
+    }
+
+    @keyframes heroParallaxGrid {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(0, 6%, 0);
+      }
+    }
+
+    @keyframes blueprintReveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes drawProcessLine {
+      from {
+        stroke-dashoffset: 100;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes stepActivate {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    [data-scroll-progress] {
+      animation: scrollProgress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    [data-hero-media] {
+      animation: heroParallaxPhoto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100vh;
+    }
+
+    [data-hero-grid] {
+      animation: heroParallaxGrid linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100vh;
+    }
+
+    [data-reveal] {
+      animation: blueprintReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+
+    [data-reveal-delay="1"] {
+      animation-range: entry 4% entry 80%;
+    }
+
+    [data-reveal-delay="2"] {
+      animation-range: entry 10% entry 88%;
+    }
+
+    [data-reveal-delay="3"] {
+      animation-range: entry 14% entry 94%;
+    }
+
+    [data-process-line] {
+      animation: drawProcessLine linear both;
+      animation-timeline: view();
+      animation-range: entry 12% cover 52%;
+    }
+
+    [data-process-step="0"] {
+      animation: stepActivate linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 30%;
+    }
+
+    [data-process-step="1"] {
+      animation: stepActivate linear both;
+      animation-timeline: view();
+      animation-range: entry 18% cover 44%;
+    }
+
+    [data-process-step="2"] {
+      animation: stepActivate linear both;
+      animation-timeline: view();
+      animation-range: entry 28% cover 56%;
+    }
+  }
+}
+
+/* Fallback leve via IntersectionObserver para navegadores sem animation-timeline */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-reveal-fallback [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.js-reveal-fallback [data-reveal-delay="1"] {
+    transition-delay: 80ms;
+  }
+
+  html.js-reveal-fallback [data-reveal-delay="2"] {
+    transition-delay: 160ms;
+  }
+
+  html.js-reveal-fallback [data-reveal-delay="3"] {
+    transition-delay: 240ms;
+  }
+
+  html.js-reveal-fallback [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  html.js-reveal-fallback [data-process-line] {
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.js-reveal-fallback [data-process-section].is-visible [data-process-line] {
+    stroke-dashoffset: 0;
+  }
+
+  html.js-reveal-fallback [data-process-step] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.js-reveal-fallback [data-process-section].is-visible [data-process-step="0"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 80ms;
+  }
+
+  html.js-reveal-fallback [data-process-section].is-visible [data-process-step="1"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 260ms;
+  }
+
+  html.js-reveal-fallback [data-process-section].is-visible [data-process-step="2"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 440ms;
+  }
+}
+
+/* Estágio de Equipamentos pinado no desktop (zero CLS; vertical simples no mobile e reduced-motion) */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  [data-equipment-stage] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  [data-equipment-stage] > [data-equipment-panel] {
+    grid-area: 1 / 1;
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 360ms linear;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  [data-equipment-stage] > [data-equipment-panel][data-active="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+  }
+
+  [data-equipment-panel] [data-equipment-media] {
+    clip-path: inset(0 0 10% 0);
+    transition: clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-equipment-panel][data-active="true"] [data-equipment-media] {
+    clip-path: inset(0 0 0 0);
+  }
+
+  [data-equipment-panel][data-active="true"] [data-spec-value] {
+    animation: heroLineRise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Respeito estrito a prefers-reduced-motion: tudo estático e legível */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  [data-scroll-progress] {
+    display: none;
+  }
+
+  [data-equipment-tabs] {
+    display: none;
+  }
+}

@@ -1,0 +1,88 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BrandLogo from "@/components/BrandLogo.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { COMPANY } from "@/data/company";
+---
+
+<BaseLayout
+  title="Política de Privacidade (LGPD) | Nader Engenharia"
+  description="Política de Privacidade e Proteção de Dados (LGPD) da Nader Engenharia e Construção Ltda."
+  canonicalPath="/privacidade"
+>
+  <header class="border-b border-white/10 bg-graphite">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="/" class="inline-flex min-h-12 items-center gap-3 text-paper no-underline">
+        <BrandLogo class="h-7 w-auto text-machine" />
+        <span class="font-display text-base font-semibold tracking-wider uppercase">
+          {COMPANY.nomeFantasia}
+        </span>
+      </a>
+      <a href="/" class="inline-flex min-h-12 items-center text-sm text-machine underline">
+        Voltar ao início
+      </a>
+    </div>
+  </header>
+
+  <main
+    class="mx-auto max-w-4xl space-y-6 px-4 py-14 text-sm leading-relaxed text-paper/85 sm:px-6"
+  >
+    <h1 class="font-display text-3xl font-bold text-paper uppercase">
+      Política de Privacidade e Proteção de Dados (LGPD)
+    </h1>
+    <p>
+      A <strong>{COMPANY.razaoSocial}</strong> (CNPJ <strong>{COMPANY.cnpj}</strong>), sediada na{
+        " "
+      }
+      {COMPANY.endereco}, atua como <strong>Controladora</strong> dos dados pessoais coletados neste site,
+      em conformidade com a Lei nº 13.709/2018 (LGPD).
+    </p>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">1. Dados Coletados e Finalidade</h2>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>
+          <strong>Dados fornecidos voluntariamente:</strong> nome, número de WhatsApp/telefone, equipamento
+          de interesse e cidade da obra — utilizados exclusivamente para elaborar orçamentos, verificar
+          disponibilidade de frota e prestar atendimento comercial.
+        </li>
+        <li>
+          <strong>Dados técnicos e de campanha:</strong> parâmetros de origem de navegação (como
+          <code>utm_source</code>, <code>utm_campaign</code>, <code>gclid</code>) armazenados em
+          <code>sessionStorage</code> e preferências de consentimento de cookies para mensuração de campanhas
+          no Google Ads e Google Analytics.
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">2. Base Legal e Consentimento</h2>
+      <p>
+        O tratamento de dados ocorre mediante <strong>consentimento expresso</strong> do titular (Art.
+        7º, I da LGPD), registrado no envio do formulário, e para execução de procedimentos preliminares
+        relacionados a contrato de locação (Art. 7º, V).
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">
+        3. Armazenamento, Segurança e Compartilhamento
+      </h2>
+      <p>
+        Os dados trafegam sob criptografia <strong>SSL/TLS (HTTPS)</strong> e são armazenados em banco
+        de dados protegido por políticas de acesso (Row Level Security). A {COMPANY.nomeFantasia} não
+        vende ou comercializa dados pessoais com terceiros.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">4. Direitos do Titular e Contato</h2>
+      <p>
+        Você pode solicitar confirmação de tratamento, acesso, correção, revogação de consentimento
+        ou eliminação dos seus dados pelo WhatsApp <strong>{COMPANY.whatsappDisplay}</strong>.
+      </p>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,83 @@
+---
+import BrandLogo from "@/components/BrandLogo.astro";
+import { COMPANY } from "@/data/company";
+---
+
+<footer class="border-t border-white/10 bg-graphite pt-14 pb-24 text-paper md:pb-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 border-b border-white/10 pb-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <a
+          href="/"
+          class="inline-flex items-center gap-3 text-paper no-underline"
+          aria-label={`${COMPANY.nomeFantasia} — Página inicial`}
+        >
+          <BrandLogo class="h-6 w-auto text-machine" />
+          <span class="font-display text-lg font-bold tracking-[0.08em] uppercase">
+            {COMPANY.nomeFantasia}
+          </span>
+        </a>
+        <p class="mt-4 text-xs leading-relaxed text-steel-light">
+          <strong class="font-semibold text-paper">{COMPANY.razaoSocial}</strong>
+          <br />
+          CNPJ: <span class="tabular-nums">{COMPANY.cnpj}</span> · Ativa desde{" "}
+          <span class="tabular-nums">{COMPANY.anoFundacao}</span>
+          <br />
+          {COMPANY.endereco}
+          <br />
+          Atendimento: <span class="tabular-nums">{COMPANY.horario}</span>
+        </p>
+      </div>
+
+      <div class="lg:col-span-4">
+        <p class="tech-label text-machine">Rotas por equipamento</p>
+        <nav aria-label="Equipamentos" class="mt-4 grid grid-cols-2 gap-y-2 text-xs text-paper/80">
+          <a href="/munck" class="inline-flex min-h-9 items-center hover:text-machine">
+            Caminhão Munck 8T
+          </a>
+          <a href="/retroescavadeira" class="inline-flex min-h-9 items-center hover:text-machine">
+            Retroescavadeira
+          </a>
+          <a href="/basculante" class="inline-flex min-h-9 items-center hover:text-machine">
+            Basculante 12m³
+          </a>
+          <a href="/picao" class="inline-flex min-h-9 items-center hover:text-machine">
+            Picão Hidráulico
+          </a>
+        </nav>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="tech-label text-machine">Conformidade</p>
+        <nav aria-label="Links legais" class="mt-4 flex flex-col gap-1 text-xs text-paper/80">
+          <a href="/privacidade" class="inline-flex min-h-9 items-center hover:text-machine">
+            Política de Privacidade (LGPD)
+          </a>
+          <a href="/termos" class="inline-flex min-h-9 items-center hover:text-machine">
+            Termos de Uso e Locação
+          </a>
+          <a href="/cookies" class="inline-flex min-h-9 items-center hover:text-machine">
+            Política de Cookies
+          </a>
+          <button
+            type="button"
+            data-manage-cookies
+            class="inline-flex min-h-9 cursor-pointer items-center text-left text-steel-light underline hover:text-machine"
+          >
+            Gerenciar cookies
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div
+      class="mt-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-steel-light"
+    >
+      <p>
+        © <span class="tabular-nums">{new Date().getFullYear()}</span>
+        {COMPANY.razaoSocial}. Todos os direitos reservados.
+      </p>
+      <p class="font-mono uppercase">WhatsApp e Telefone: {COMPANY.whatsappDisplay}</p>
+    </div>
+  </div>
+</footer>

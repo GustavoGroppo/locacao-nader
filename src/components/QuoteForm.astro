@@ -1,0 +1,212 @@
+---
+import Icons from "@/components/Icons.astro";
+import { ALL_EQUIPAMENTOS, COMPANY, buildDirectWhatsAppUrl } from "@/data/company";
+
+interface Props {
+  idPrefix: "hero" | "final";
+  defaultEquipment: string;
+  whatsMessage: string;
+  whatsLabel: string;
+  ctaLabel?: string;
+  routeKey: string;
+  compact?: boolean;
+}
+
+const {
+  idPrefix,
+  defaultEquipment,
+  whatsMessage,
+  whatsLabel,
+  ctaLabel = "Solicitar orçamento no WhatsApp",
+  routeKey,
+  compact = false,
+} = Astro.props;
+
+const formId = `orcamento-${idPrefix}`;
+const whatsappDirectUrl = buildDirectWhatsAppUrl(whatsMessage);
+const equipmentOptions = [
+  ...ALL_EQUIPAMENTOS.map((item) => item.nome),
+  "Retroescavadeira com picão hidráulico",
+];
+---
+
+<div
+  id={formId}
+  class:list={[
+    "tech-frame scroll-mt-24 border border-white/15 bg-graphite-panel/95",
+    compact ? "p-5 sm:p-6" : "p-6 sm:p-8",
+  ]}
+>
+  <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+    <p class="tech-label text-machine">Solicitação técnica</p>
+    <span class="font-mono text-[11px] text-steel-light tabular-nums">
+      {COMPANY.whatsappDisplay}
+    </span>
+  </div>
+
+  <form
+    data-lead-form
+    data-origem={idPrefix === "hero" ? "hero" : "cta_final"}
+    data-route-key={routeKey}
+    class="space-y-3.5"
+    novalidate
+  >
+    <!-- Campo honeypot oculto contra bots (validado na Etapa 5) -->
+    <div class="sr-only" aria-hidden="true">
+      <label for={`${idPrefix}-website`}>Não preencha este campo</label>
+      <input
+        id={`${idPrefix}-website`}
+        name="website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div>
+        <label
+          for={`${idPrefix}-nome`}
+          class="mb-1 block font-mono text-[11px] tracking-[0.12em] text-steel-light uppercase"
+        >
+          Seu nome *
+        </label>
+        <input
+          id={`${idPrefix}-nome`}
+          name="nome"
+          type="text"
+          required
+          autocomplete="name"
+          placeholder="Nome ou empresa"
+          class="min-h-12 w-full border border-white/15 bg-graphite px-3.5 text-sm text-paper placeholder:text-steel-light/60 focus:border-machine focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label
+          for={`${idPrefix}-whatsapp`}
+          class="mb-1 block font-mono text-[11px] tracking-[0.12em] text-steel-light uppercase"
+        >
+          WhatsApp *
+        </label>
+        <input
+          id={`${idPrefix}-whatsapp`}
+          name="whatsapp"
+          type="tel"
+          inputmode="tel"
+          required
+          autocomplete="tel"
+          placeholder="(15) 99999-9999"
+          maxlength="15"
+          class="min-h-12 w-full border border-white/15 bg-graphite px-3.5 text-sm text-paper tabular-nums placeholder:text-steel-light/60 focus:border-machine focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div>
+        <label
+          for={`${idPrefix}-equipamento`}
+          class="mb-1 block font-mono text-[11px] tracking-[0.12em] text-steel-light uppercase"
+        >
+          Equipamento *
+        </label>
+        <select
+          id={`${idPrefix}-equipamento`}
+          name="equipamento"
+          data-equipment-select
+          required
+          class="min-h-12 w-full border border-white/15 bg-graphite px-3 text-sm text-paper focus:border-machine focus:outline-none"
+        >
+          {
+            equipmentOptions.map((option) => (
+              <option value={option} selected={option === defaultEquipment}>
+                {option}
+              </option>
+            ))
+          }
+        </select>
+      </div>
+
+      <div>
+        <label
+          for={`${idPrefix}-cidade`}
+          class="mb-1 block font-mono text-[11px] tracking-[0.12em] text-steel-light uppercase"
+        >
+          Cidade da obra
+        </label>
+        <input
+          id={`${idPrefix}-cidade`}
+          name="cidade"
+          type="text"
+          autocomplete="address-level2"
+          placeholder="Ex.: Sorocaba, Alumínio"
+          class="min-h-12 w-full border border-white/15 bg-graphite px-3.5 text-sm text-paper placeholder:text-steel-light/60 focus:border-machine focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="pt-0.5">
+      <label
+        for={`${idPrefix}-lgpd`}
+        class="flex min-h-12 cursor-pointer items-center gap-3 text-xs leading-snug text-steel-light"
+      >
+        <input
+          id={`${idPrefix}-lgpd`}
+          name="lgpd"
+          type="checkbox"
+          required
+          class="h-5 w-5 shrink-0 cursor-pointer accent-machine"
+        />
+        <span>
+          Autorizo o contato para orçamento conforme a{" "}
+          <a href="/privacidade" class="text-paper underline hover:text-machine">
+            Política de Privacidade (LGPD)
+          </a>
+          .
+        </span>
+      </label>
+    </div>
+
+    <p
+      data-form-feedback
+      role="status"
+      aria-live="polite"
+      class="hidden text-xs font-medium text-machine"
+    >
+    </p>
+
+    <button
+      type="submit"
+      data-submit-btn
+      class="btn-tech flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 bg-machine px-5 py-3 font-display text-sm font-bold tracking-[0.08em] text-graphite uppercase hover:brightness-105"
+    >
+      <span>{ctaLabel}</span>
+      <Icons name="arrow" class="icon-arrow h-4 w-4" />
+    </button>
+  </form>
+
+  <div class="mt-3 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3">
+    <a
+      data-track-whatsapp
+      data-equipamento={whatsLabel}
+      data-origem={idPrefix === "hero" ? "hero" : "cta_final"}
+      href={whatsappDirectUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-tech inline-flex min-h-12 items-center justify-center gap-2 bg-whatsapp px-3 font-display text-xs font-bold tracking-[0.06em] text-graphite uppercase hover:brightness-105"
+    >
+      <Icons name="whatsapp" class="h-4 w-4 shrink-0" />
+      <span>WhatsApp direto</span>
+    </a>
+    <a
+      data-track-phone
+      data-origem={idPrefix === "hero" ? "hero" : "cta_final"}
+      href={COMPANY.telHref}
+      class="btn-tech inline-flex min-h-12 items-center justify-center gap-2 border border-white/20 bg-transparent px-3 font-display text-xs font-semibold tracking-[0.06em] text-paper uppercase hover:border-machine hover:text-machine"
+    >
+      <Icons name="phone" class="h-4 w-4 shrink-0" />
+      <span>Ligar agora</span>
+    </a>
+  </div>
+</div>

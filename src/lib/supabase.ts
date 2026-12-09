@@ -1,24 +1,3 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-
-const DEFAULT_SUPABASE_URL = "https://ylbmupbvppwttfeuhfbc.supabase.co";
-const DEFAULT_SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlsYm11cGJ2cHB3dHRmZXVoZmJjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1OTUzMTQsImV4cCI6MjEwODE3MTMxNH0.BijtgtlYFo_ItK1WOXYPKLZIFRjlrL9xwHbxEH0Lkrc";
-
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim() || DEFAULT_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || DEFAULT_SUPABASE_ANON_KEY;
-
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
-
-export const supabase: SupabaseClient | null =
-  supabaseUrl && supabaseAnonKey
-    ? createClient(supabaseUrl, supabaseAnonKey, {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-        },
-      })
-    : null;
-
 export interface LeadPayload {
   nome: string;
   whatsapp: string;
@@ -31,17 +10,38 @@ export interface LeadPayload {
   lgpd_consentimento: boolean;
 }
 
+const supabaseUrl = (import.meta.env.PUBLIC_SUPABASE_URL as string | undefined)
+  ?.trim()
+  .replace(/\/+$/, "");
+const supabaseAnonKey = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined)?.trim();
+
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+
+const AD_STORAGE_KEY = "nader_ad_params";
+const REQUEST_TIMEOUT_MS = 3500;
+
+function getStoredAdParams(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = sessionStorage.getItem(AD_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
 function getAttributionParams() {
   if (typeof window === "undefined") return {};
   const params = new URLSearchParams(window.location.search);
+  const stored = getStoredAdParams();
   return {
     pagina_url: window.location.href.slice(0, 500),
-    utm_source: params.get("utm_source") || null,
-    utm_medium: params.get("utm_medium") || null,
-    utm_campaign: params.get("utm_campaign") || null,
-    utm_term: params.get("utm_term") || null,
-    utm_content: params.get("utm_content") || null,
-    gclid: params.get("gclid") || null,
+    utm_source: params.get("utm_source") || stored.utm_source || null,
+    utm_medium: params.get("utm_medium") || stored.utm_medium || null,
+    utm_campaign: params.get("utm_campaign") || stored.utm_campaign || null,
+    utm_term: params.get("utm_term") || stored.utm_term || null,
+    utm_content: params.get("utm_content") || stored.utm_content || null,
+    gclid: params.get("gclid") || stored.gclid || null,
   };
 }
 
@@ -49,11 +49,11 @@ export async function saveLeadToSupabase(payload: LeadPayload): Promise<{
   saved: boolean;
   error?: string;
 }> {
-  if (!supabase) {
+  if (!supabaseUrl || !supabaseAnonKey) {
     return {
       saved: false,
       error:
-        "Supabase não configurado (variáveis VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY ausentes).",
+        "Supabase não configurado (variáveis PUBLIC_SUPABASE_URL e PUBLIC_SUPABASE_ANON_KEY ausentes).",
     };
   }
 
@@ -62,25 +62,48 @@ export async function saveLeadToSupabase(payload: LeadPayload): Promise<{
   const sanitizedObs = payload.observacoes?.trim().slice(0, 500) || null;
   const sanitizedCidade = payload.cidade?.trim().slice(0, 80) || "Não informada";
 
-  const { error } = await supabase.from("clientes_nader").insert([
-    {
-      nome: sanitizedNome,
-      whatsapp: sanitizedWhats,
-      equipamento: payload.equipamento,
-      periodo: payload.periodo || "A definir",
-      cidade: sanitizedCidade,
-      observacoes: sanitizedObs,
-      tipo_contato: payload.tipo_contato,
-      origem: payload.origem,
-      lgpd_consentimento: payload.lgpd_consentimento,
-      ...getAttributionParams(),
-    },
-  ]);
+  const body = {
+    nome: sanitizedNome,
+    whatsapp: sanitizedWhats,
+    equipamento: payload.equipamento.trim().slice(0, 120) || "Não especificado",
+    periodo: payload.periodo || "A definir",
+    cidade: sanitizedCidade,
+    observacoes: sanitizedObs,
+    tipo_contato: payload.tipo_contato,
+    origem: payload.origem,
+    lgpd_consentimento: payload.lgpd_consentimento,
+    ...getAttributionParams(),
+  };
 
-  if (error) {
-    console.error("[Nader] Erro ao salvar lead no Supabase:", error.message);
-    return { saved: false, error: error.message };
+  const controller = new AbortController();
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(`${supabaseUrl}/rest/v1/clientes_nader`, {
+      method: "POST",
+      keepalive: true,
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        apikey: supabaseAnonKey,
+        Authorization: `Bearer ${supabaseAnonKey}`,
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => `HTTP ${response.status}`);
+      console.error("[Nader] Erro ao salvar lead no Supabase:", errorText);
+      return { saved: false, error: errorText };
+    }
+
+    return { saved: true };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Erro de rede ao enviar lead";
+    console.error("[Nader] Erro ao salvar lead no Supabase:", message);
+    return { saved: false, error: message };
+  } finally {
+    globalThis.clearTimeout(timeoutId);
   }
-
-  return { saved: true };
 }

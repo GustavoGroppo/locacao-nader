@@ -1,0 +1,133 @@
+---
+import { Picture } from "astro:assets";
+import QuoteForm from "@/components/QuoteForm.astro";
+import { COMPANY } from "@/data/company";
+import type { RouteConfig } from "@/data/routes";
+
+interface Props {
+  route: RouteConfig;
+}
+
+const { route } = Astro.props;
+---
+
+<section
+  id="hero"
+  data-route-key={route.key}
+  class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-graphite pt-20 pb-14 sm:pt-24 lg:py-28"
+>
+  <!-- Foto real da frota em tela cheia com fetchpriority="high" para LCP imediato -->
+  <div data-hero-media class="pointer-events-none absolute inset-0 -z-20">
+    <Picture
+      src={route.heroImage}
+      alt={route.heroAlt}
+      formats={["avif", "webp"]}
+      fallbackFormat="webp"
+      widths={[480, 768, 950]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+      class="h-full w-full object-cover object-center"
+    />
+  </div>
+
+  <!-- Escurecimento direcional + grade técnica sutil -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10"
+    style="background: linear-gradient(105deg, rgba(15,15,16,0.92) 0%, rgba(15,15,16,0.78) 52%, rgba(15,15,16,0.88) 100%);"
+  >
+  </div>
+  <div
+    data-hero-grid
+    aria-hidden="true"
+    class="blueprint-grid-dark pointer-events-none absolute inset-0 -z-10 opacity-75"
+  >
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Coluna esquerda: proposta direta + 3 provas -->
+      <div class="lg:col-span-7">
+        <div data-hero-line="1" class="flex items-center gap-3">
+          <span class="h-[2px] w-8 bg-machine" aria-hidden="true"></span>
+          <p class="tech-label text-machine">
+            Alumínio · Sorocaba · Região — Frota própria desde {COMPANY.anoFundacao}
+          </p>
+        </div>
+
+        <h1
+          data-hero-h1
+          data-hero-line="2"
+          class="mt-5 max-w-2xl font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.09] font-bold tracking-[0.015em] text-paper uppercase"
+        >
+          {route.h1}
+        </h1>
+
+        <p
+          data-hero-subtitle
+          data-hero-line="3"
+          class="mt-5 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg"
+        >
+          {route.subtitle}
+        </p>
+
+        <!-- Três provas em linha, sem cards nem badges genéricos -->
+        <dl
+          class="mt-8 grid max-w-xl grid-cols-3 divide-x divide-white/15 border-y border-white/15 py-4"
+        >
+          <div class="pr-2.5 sm:pr-5">
+            <dt
+              class="font-mono text-[10px] tracking-[0.1em] text-steel-light uppercase sm:text-[11px]"
+            >
+              01 · Frota
+            </dt>
+            <dd
+              class="mt-1 font-display text-sm font-semibold tracking-wide text-paper uppercase sm:text-base"
+            >
+              Frota própria
+            </dd>
+          </div>
+          <div class="px-2.5 sm:px-5">
+            <dt
+              class="font-mono text-[10px] tracking-[0.1em] text-steel-light uppercase sm:text-[11px]"
+            >
+              02 · Norma
+            </dt>
+            <dd
+              class="mt-1 font-display text-sm font-semibold tracking-wide text-paper uppercase sm:text-base"
+            >
+              Operador NR-12
+            </dd>
+          </div>
+          <div class="pl-2.5 sm:pl-5">
+            <dt
+              class="font-mono text-[10px] tracking-[0.1em] text-steel-light uppercase sm:text-[11px]"
+            >
+              03 · Fiscal
+            </dt>
+            <dd
+              class="mt-1 font-display text-sm font-semibold tracking-wide text-paper uppercase sm:text-base"
+            >
+              Nota Fiscal
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Coluna direita: formulário compacto visível acima da dobra -->
+      <div class="lg:col-span-5">
+        <QuoteForm
+          idPrefix="hero"
+          defaultEquipment={route.defaultEquipment}
+          whatsMessage={route.whatsMessage}
+          whatsLabel={route.whatsLabel}
+          ctaLabel={route.ctaLabel}
+          routeKey={route.key}
+          compact={true}
+        />
+      </div>
+    </div>
+  </div>
+</section>

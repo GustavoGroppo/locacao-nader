@@ -1,3 +1,5 @@
+import type { ImageMetadata } from "astro";
+
 import munckImg from "@/assets/caminhao-munck-locacao-sorocaba-frota-real.webp";
 import retroImg from "@/assets/retroescavadeira-locacao-sorocaba-frota-real.webp";
 import picaoImg from "@/assets/picao.webp";
@@ -10,105 +12,124 @@ import andaimeImg from "@/assets/andaime.webp";
 import escoramentoImg from "@/assets/escoramentos-para-locar.webp";
 import outrosImg from "@/assets/geral-locacao.webp";
 
+export const SITE_URL = (import.meta.env.PUBLIC_SITE_URL || "https://www.naderengenharia.com.br")
+  .trim()
+  .replace(/\/+$/, "");
+
 export const COMPANY = {
   razaoSocial: "Nader Engenharia e Construção Ltda",
   nomeFantasia: "Nader Engenharia",
   cnpj: "10.633.547/0001-88",
   fundacao: "05/02/2009",
-  endereco: "Rua Goiás, nº 67 — Vila Pedágio — Alumínio/SP — CEP 18.125-000",
+  anoFundacao: 2009,
+  endereco: "Rua Goiás, 67 — Vila Pedágio — Alumínio/SP — CEP 18125-000",
+  logradouro: "Rua Goiás, 67 - Vila Pedágio",
+  cidadeSede: "Alumínio",
+  estado: "SP",
+  cep: "18125-000",
   whatsapp: "5515997559787",
   whatsappDisplay: "(15) 99755-9787",
   phone: "5515997559787",
   phoneDisplay: "(15) 99755-9787",
   telHref: "tel:+5515997559787",
-  horario: "Segunda a Sexta 7h às 18h | Sábado 7h às 12h",
+  horario: "Seg a Sex 7h às 18h | Sáb 7h às 12h",
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=Rua+Goi%C3%A1s,+67,+Vila+Ped%C3%A1gio,+Alum%C3%ADnio,+SP,+18125-000&t=&z=15&ie=UTF8&iwloc=&output=embed",
 };
 
-export function buildDirectWhatsAppUrl(message: string): string {
-  return `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(message)}`;
-}
+export const CIDADES_ATENDIDAS = [
+  "Alumínio",
+  "Sorocaba",
+  "Votorantim",
+  "São Roque",
+  "Itu",
+  "Mairinque",
+  "Boituva",
+  "Porto Feliz",
+  "Araçoiaba da Serra",
+  "Salto de Pirapora",
+] as const;
 
-export function buildEquipmentWhatsAppUrl(equipamentoLabel: string): string {
-  return buildDirectWhatsAppUrl(
-    `Olá! Vi o site e quero um orçamento de locação do ${equipamentoLabel}. Minha obra fica em [cidade].`,
-  );
-}
+export {
+  buildDirectWhatsAppUrl,
+  buildEquipmentWhatsAppUrl,
+  buildWhatsAppUrl,
+  formatPhoneBR,
+} from "@/lib/contact";
 
-export function buildWhatsAppUrl(params: {
-  nome?: string;
-  whatsapp?: string;
-  equipamento?: string;
-  periodo?: string;
-  cidade?: string;
-  observacoes?: string;
-}) {
-  const lines = ["Olá! Acessei o site da Nader Engenharia e gostaria de solicitar um orçamento."];
-  if (params.nome) lines.push(`*Nome:* ${params.nome}`);
-  if (params.whatsapp) lines.push(`*WhatsApp:* ${params.whatsapp}`);
-  if (params.equipamento) lines.push(`*Equipamento:* ${params.equipamento}`);
-  if (params.periodo) lines.push(`*Modalidade:* ${params.periodo}`);
-  if (params.cidade) lines.push(`*Cidade da obra:* ${params.cidade}`);
-  if (params.observacoes) lines.push(`*Observações:* ${params.observacoes}`);
-
-  return `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
-}
-
-export function formatPhoneBR(raw: string): string {
-  const digits = raw.replace(/\D/g, "").slice(0, 11);
-  if (digits.length > 10) {
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-  }
-  if (digits.length > 6) {
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-  }
-  if (digits.length > 2) {
-    return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  }
-  if (digits.length > 0) {
-    return `(${digits}`;
-  }
-  return "";
+export interface EquipmentSpec {
+  label: string;
+  value: string;
 }
 
 export interface MainEquipmentItem {
+  id: "munck" | "retroescavadeira" | "basculante";
+  slug: string;
+  codigo: string;
   nome: string;
   whatsLabel: string;
   desc: string;
+  specs: EquipmentSpec[];
   idealPara: string[];
-  img: string;
+  img: ImageMetadata;
   alt: string;
 }
 
 export interface CompactEquipmentItem {
   nome: string;
   desc: string;
-  img: string;
+  img: ImageMetadata;
   alt: string;
 }
 
 export const EQUIPAMENTOS_PESADOS: MainEquipmentItem[] = [
   {
+    id: "munck",
+    slug: "/munck",
+    codigo: "EQ-01",
     nome: "Caminhão Munck 8T",
     whatsLabel: "Caminhão Munck 8T",
     desc: "Lança de 17m e cesto aéreo para içamento, transporte e trabalho em altura.",
+    specs: [
+      { label: "Capacidade", value: "8 toneladas" },
+      { label: "Alcance da lança", value: "17 metros" },
+      { label: "Acessório", value: "Cesto aéreo" },
+      { label: "Operação", value: "Operador NR-12" },
+    ],
     idealPara: ["Içamento de cargas", "Estruturas metálicas", "Trabalho em altura"],
     img: munckImg,
     alt: "Caminhão Munck 8T vermelho da Nader Engenharia com lança de 17m e cesto aéreo",
   },
   {
+    id: "retroescavadeira",
+    slug: "/retroescavadeira",
+    codigo: "EQ-02",
     nome: "Retroescavadeira com concha / picão",
     whatsLabel: "Retroescavadeira",
     desc: "Versátil para escavação, terraplenagem, valas e demolição em obra.",
+    specs: [
+      { label: "Implementos", value: "Concha e picão" },
+      { label: "Aplicação", value: "Escavação e demolição" },
+      { label: "Manutenção", value: "Frota própria revisada" },
+      { label: "Operação", value: "Operador NR-12" },
+    ],
     idealPara: ["Terraplenagem", "Abertura de valas", "Picão demolidor"],
     img: retroImg,
     alt: "Retroescavadeira amarela CAT com concha e picão da frota Nader Engenharia",
   },
   {
+    id: "basculante",
+    slug: "/basculante",
+    codigo: "EQ-03",
     nome: "Caminhão Basculante 12m³",
     whatsLabel: "Caminhão Basculante 12m³",
     desc: "Transporte ágil de terra, pedra, areia e retirada de entulho de obra.",
+    specs: [
+      { label: "Volume de caçamba", value: "12 m³" },
+      { label: "Carga", value: "Terra, pedra e areia" },
+      { label: "Retirada", value: "Entulho de obra" },
+      { label: "Operação", value: "Com motorista" },
+    ],
     idealPara: ["Retirada de entulho", "Transporte de terra", "Areia e brita"],
     img: basculanteImg,
     alt: "Caminhão Basculante 12m³ da frota Nader Engenharia",
@@ -167,28 +188,24 @@ export const FAQ_ITEMS: FaqItem[] = [
     a: "Sim. Os equipamentos pesados são locados com operador habilitado e certificado NR-12 para garantir segurança e produtividade na sua obra.",
   },
   {
-    q: "Qual o prazo para atendimento após fechar o orçamento?",
-    a: "O prazo varia conforme a disponibilidade na agenda e a cidade da obra. [CONFIRMAR COM O CLIENTE: prazo médio de mobilização / atendimento no mesmo dia ou em até X horas].",
-  },
-  {
-    q: "Como é cobrado o aluguel (por hora, diária ou mensal)?",
-    a: "Trabalhamos com locação por diária, semana ou mês, de acordo com a necessidade da obra. [CONFIRMAR COM O CLIENTE: se há cobrança por hora / franquia mínima de horas e regra de deslocamento].",
-  },
-  {
     q: "Vocês emitem Nota Fiscal?",
     a: "Sim. Emitimos Nota Fiscal em todas as locações pela Nader Engenharia e Construção Ltda (CNPJ 10.633.547/0001-88), ativa desde 2009.",
   },
   {
-    q: "Qual região vocês atendem?",
-    a: "Atendemos Sorocaba e Região com frota própria e logística ágil a partir da nossa base.",
+    q: "Quais cidades vocês atendem?",
+    a: "Nossa base fica em Alumínio/SP e atendemos Sorocaba, Votorantim, São Roque, Itu, Mairinque, Boituva, Porto Feliz, Araçoiaba da Serra, Salto de Pirapora e região.",
   },
   {
-    q: "Precisa de documento ou cadastro prévio para alugar?",
-    a: "Atendemos empresas, construtoras, condomínios e pessoas físicas. [CONFIRMAR COM O CLIENTE: documentos exigidos para cadastro/contrato de pessoa física e jurídica].",
+    q: "Como funciona a contratação e o cálculo do orçamento?",
+    a: "Trabalhamos com locação por diária, semana ou mês, conforme o equipamento, a necessidade da obra e a cidade de atendimento. Envie os dados pelo formulário ou WhatsApp para receber a proposta.",
   },
   {
-    q: "Posso alugar por poucas horas ou apenas por diária fechada?",
-    a: "[CONFIRMAR COM O CLIENTE: informar se há locação por hora avulsa com mínimo de horas ou somente diária fechada]. Chame no WhatsApp para avaliarmos o seu serviço.",
+    q: "Qual o prazo de mobilização após aprovar o orçamento?",
+    a: "A mobilização é agendada conforme a disponibilidade imediata da frota própria e a localização da obra. Consulte a agenda pelo WhatsApp (15) 99755-9787.",
+  },
+  {
+    q: "Vocês atendem empresas, construtoras e pessoa física?",
+    a: "Sim. Atendemos construtoras, indústrias, condomínios e obras residenciais, com documentação regularizada e contrato transparente.",
   },
 ];
 
@@ -203,19 +220,18 @@ export interface HeroVariant {
   ctaLabel: string;
   whatsLabel: string;
   whatsMessage: string;
-  img: string;
+  img: ImageMetadata;
   alt: string;
 }
 
 export const HERO_VARIANTS: Record<HeroVariantKey, HeroVariant> = {
   default: {
     key: "default",
-    pageTitle:
-      "Locação de Caminhão Munck, Retroescavadeira e Basculante em Sorocaba e Região | Nader Engenharia",
-    h1Main: "Locação de caminhão munck, retroescavadeira e basculante",
-    h1Highlight: "com operador",
+    pageTitle: "Locação de Munck, Retroescavadeira e Basculante | Nader",
+    h1Main: "Locação de caminhão munck, retroescavadeira e basculante em Alumínio e Sorocaba",
+    h1Highlight: "com operador NR-12",
     subtitle:
-      "Frota própria, operadores com NR-12, nota fiscal e atendimento rápido. Peça seu orçamento em minutos.",
+      "Frota própria desde 2009, operadores certificados NR-12 e emissão de Nota Fiscal. Solicite seu orçamento direto com nossa equipe.",
     ctaLabel: "Pedir orçamento no WhatsApp",
     whatsLabel: "Orçamento Geral",
     whatsMessage:
@@ -225,11 +241,11 @@ export const HERO_VARIANTS: Record<HeroVariantKey, HeroVariant> = {
   },
   munck: {
     key: "munck",
-    pageTitle: "Locação de Caminhão Munck 8T com Lança 17m em Sorocaba e Região | Nader Engenharia",
+    pageTitle: "Locação de Caminhão Munck 8T em Sorocaba | Nader Engenharia",
     h1Main: "Locação de caminhão munck 8T (lança 17m e cesto aéreo)",
     h1Highlight: "com operador NR-12",
     subtitle:
-      "Içamento de cargas, estruturas metálicas e trabalho em altura com frota própria e Nota Fiscal em Sorocaba e Região.",
+      "Içamento de cargas, estruturas metálicas e trabalho em altura com frota própria e Nota Fiscal em Alumínio, Sorocaba e região.",
     ctaLabel: "Orçamento de Munck no WhatsApp",
     whatsLabel: "Caminhão Munck 8T",
     whatsMessage:
@@ -239,11 +255,11 @@ export const HERO_VARIANTS: Record<HeroVariantKey, HeroVariant> = {
   },
   retroescavadeira: {
     key: "retroescavadeira",
-    pageTitle: "Aluguel de Retroescavadeira com Operador em Sorocaba e Região | Nader Engenharia",
+    pageTitle: "Aluguel de Retroescavadeira em Sorocaba | Nader Engenharia",
     h1Main: "Aluguel de retroescavadeira para escavação e terraplenagem",
     h1Highlight: "com operador NR-12",
     subtitle:
-      "Máquina revisada com concha e picão para abertura de valas, carregamento e obra civil em Sorocaba e Região.",
+      "Máquina revisada com concha e picão para abertura de valas, carregamento e obra civil em Alumínio, Sorocaba e região.",
     ctaLabel: "Orçamento de Retroescavadeira",
     whatsLabel: "Retroescavadeira",
     whatsMessage:
@@ -253,12 +269,11 @@ export const HERO_VARIANTS: Record<HeroVariantKey, HeroVariant> = {
   },
   picao: {
     key: "picao",
-    pageTitle:
-      "Locação de Retroescavadeira com Picão Hidráulico em Sorocaba e Região | Nader Engenharia",
+    pageTitle: "Retroescavadeira com Picão Hidráulico | Nader Engenharia",
     h1Main: "Retroescavadeira com picão demolidor hidráulico",
     h1Highlight: "com operador NR-12",
     subtitle:
-      "Alta força de impacto para rompimento de concreto, pisos industriais, rochas e fundações com Nota Fiscal.",
+      "Alta força de impacto para rompimento de concreto, pisos industriais, rochas e fundações com Nota Fiscal em Alumínio e Sorocaba.",
     ctaLabel: "Orçamento com Picão no WhatsApp",
     whatsLabel: "Retroescavadeira com picão hidráulico",
     whatsMessage:
@@ -268,12 +283,11 @@ export const HERO_VARIANTS: Record<HeroVariantKey, HeroVariant> = {
   },
   basculante: {
     key: "basculante",
-    pageTitle:
-      "Locação de Caminhão Basculante 12m³ com Motorista em Sorocaba e Região | Nader Engenharia",
+    pageTitle: "Locação de Caminhão Basculante 12m³ | Nader Engenharia",
     h1Main: "Locação de caminhão basculante 12m³ para obra e entulho",
     h1Highlight: "com motorista",
     subtitle:
-      "Transporte ágil de terra, pedra, areia e retirada de entulho com frota própria e Nota Fiscal em Sorocaba e Região.",
+      "Transporte ágil de terra, pedra, areia e retirada de entulho com frota própria e Nota Fiscal em Alumínio, Sorocaba e região.",
     ctaLabel: "Orçamento de Basculante no WhatsApp",
     whatsLabel: "Caminhão Basculante 12m³",
     whatsMessage:
@@ -283,11 +297,9 @@ export const HERO_VARIANTS: Record<HeroVariantKey, HeroVariant> = {
   },
 };
 
-export function resolveHeroVariant(): HeroVariant {
-  if (typeof window === "undefined") return HERO_VARIANTS.default;
-
-  const path = window.location.pathname.toLowerCase();
-  const params = new URLSearchParams(window.location.search);
+export function resolveHeroVariantKey(pathname: string, search: string): HeroVariantKey {
+  const path = pathname.toLowerCase();
+  const params = new URLSearchParams(search);
   const rawToken = (
     params.get("equipamento") ||
     params.get("eq") ||
@@ -295,16 +307,24 @@ export function resolveHeroVariant(): HeroVariant {
     path
   ).toLowerCase();
 
-  if (rawToken.includes("munck") || rawToken.includes("cesto")) return HERO_VARIANTS.munck;
-  if (rawToken.includes("picao") || rawToken.includes("picão") || rawToken.includes("rompedor"))
-    return HERO_VARIANTS.picao;
-  if (rawToken.includes("retro")) return HERO_VARIANTS.retroescavadeira;
+  if (rawToken.includes("munck") || rawToken.includes("cesto")) return "munck";
+  if (rawToken.includes("picao") || rawToken.includes("picão") || rawToken.includes("rompedor")) {
+    return "picao";
+  }
+  if (rawToken.includes("retro")) return "retroescavadeira";
   if (
     rawToken.includes("basculante") ||
     rawToken.includes("cacamba") ||
+    rawToken.includes("caçamba") ||
     rawToken.includes("entulho")
-  )
-    return HERO_VARIANTS.basculante;
+  ) {
+    return "basculante";
+  }
 
-  return HERO_VARIANTS.default;
+  return "default";
+}
+
+export function resolveHeroVariant(): HeroVariant {
+  if (typeof window === "undefined") return HERO_VARIANTS.default;
+  return HERO_VARIANTS[resolveHeroVariantKey(window.location.pathname, window.location.search)];
 }
