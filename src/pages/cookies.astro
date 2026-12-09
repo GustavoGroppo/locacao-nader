@@ -1,0 +1,67 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BrandLogo from "@/components/BrandLogo.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { COMPANY } from "@/data/company";
+---
+
+<BaseLayout
+  title="Política de Cookies | Nader Engenharia"
+  description="Informações sobre cookies essenciais, Consent Mode v2 e mensuração no site da Nader Engenharia."
+  canonicalPath="/cookies"
+>
+  <header class="border-b border-white/10 bg-graphite">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="/" class="inline-flex min-h-12 items-center gap-3 text-paper no-underline">
+        <BrandLogo class="h-7 w-auto text-machine" />
+        <span class="font-display text-base font-semibold tracking-wider uppercase">
+          {COMPANY.nomeFantasia}
+        </span>
+      </a>
+      <a href="/" class="inline-flex min-h-12 items-center text-sm text-machine underline">
+        Voltar ao início
+      </a>
+    </div>
+  </header>
+
+  <main
+    class="mx-auto max-w-4xl space-y-6 px-4 py-14 text-sm leading-relaxed text-paper/85 sm:px-6"
+  >
+    <h1 class="font-display text-3xl font-bold text-paper uppercase">Política de Cookies</h1>
+    <p>
+      Este site utiliza cookies estritamente necessários para operação básica e, mediante seu
+      consentimento expresso (Google Consent Mode v2), cookies de mensuração de desempenho e
+      campanhas de mídia.
+    </p>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">Categorias Utilizadas</h2>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>
+          <strong>Essenciais:</strong> registram sua escolha de consentimento no cookie
+          <code>nader_cookie_consent</code> e mantêm parâmetros temporários de campanha (
+          <code>sessionStorage</code>) durante a navegação.
+        </li>
+        <li>
+          <strong>Desempenho e Anúncios (opcionais):</strong> ativados apenas após sua autorização no
+          banner de cookies para mensuração no Google Analytics 4 e Google Ads (
+          <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>,
+          <code>ad_personalization</code>).
+        </li>
+      </ul>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-4 pt-2">
+      <button
+        type="button"
+        data-manage-cookies
+        class="btn-tech inline-flex min-h-12 cursor-pointer items-center bg-machine px-5 font-display text-xs font-bold tracking-[0.08em] text-graphite uppercase"
+      >
+        Gerenciar preferências de cookies
+      </button>
+      <a href="/privacidade" class="text-sm text-machine underline">Política de Privacidade</a>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

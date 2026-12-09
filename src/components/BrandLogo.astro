@@ -1,0 +1,12 @@
+---
+import logoRaw from "@/assets/logo-nader.svg?raw";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "h-7 w-auto" } = Astro.props;
+const svgMarkup = logoRaw.replace("<svg ", `<svg class="${className}" `);
+---
+
+<Fragment set:html={svgMarkup} />

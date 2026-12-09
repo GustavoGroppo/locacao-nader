@@ -1,0 +1,48 @@
+---
+import { CIDADES_ATENDIDAS, COMPANY } from "@/data/company";
+
+const anosExperiencia = new Date().getFullYear() - COMPANY.anoFundacao;
+---
+
+<section
+  id="numeros"
+  aria-label="Indicadores operacionais da Nader Engenharia"
+  class="border-y border-white/10 bg-graphite"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <dl class="grid grid-cols-2 divide-y divide-white/10 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+      <div class="py-7 pr-4 sm:py-9 lg:px-6 lg:first:pl-0">
+        <dt class="tech-label text-steel-light">Desde {COMPANY.anoFundacao}</dt>
+        <dd class="mt-2 font-display text-3xl font-bold text-paper tabular-nums sm:text-4xl">
+          <span data-counter={anosExperiencia} data-suffix=" anos">{anosExperiencia} anos</span>
+        </dd>
+        <dd class="mt-1 text-xs text-steel-light">Experiência contínua em obra</dd>
+      </div>
+
+      <div class="border-l border-white/10 py-7 pl-4 sm:py-9 lg:border-l-0 lg:px-6">
+        <dt class="tech-label text-steel-light">Equipamentos</dt>
+        <dd class="mt-2 font-display text-3xl font-bold text-machine tabular-nums sm:text-4xl">
+          <span data-counter="100" data-suffix="%">100%</span>
+        </dd>
+        <dd class="mt-1 text-xs text-steel-light">Frota própria revisada</dd>
+      </div>
+
+      <div class="py-7 pr-4 sm:py-9 lg:px-6">
+        <dt class="tech-label text-steel-light">Cobertura regional</dt>
+        <dd class="mt-2 font-display text-3xl font-bold text-paper tabular-nums sm:text-4xl">
+          <span data-counter={CIDADES_ATENDIDAS.length}>{CIDADES_ATENDIDAS.length}</span>
+          <span class="ml-1 text-lg font-medium text-steel-light">cidades</span>
+        </dd>
+        <dd class="mt-1 text-xs text-steel-light">Base em Alumínio/SP</dd>
+      </div>
+
+      <div class="border-l border-white/10 py-7 pl-4 sm:py-9 lg:border-l-0 lg:pl-6">
+        <dt class="tech-label text-steel-light">Atendimento</dt>
+        <dd class="mt-2 font-display text-xl font-bold text-paper tabular-nums sm:text-2xl">
+          Seg–Sex · 7h às 18h
+        </dd>
+        <dd class="mt-1 text-xs text-steel-light tabular-nums">Sábado 7h às 12h</dd>
+      </div>
+    </dl>
+  </div>
+</section>

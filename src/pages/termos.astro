@@ -1,0 +1,89 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BrandLogo from "@/components/BrandLogo.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { COMPANY } from "@/data/company";
+---
+
+<BaseLayout
+  title="Termos de Uso e Locação | Nader Engenharia"
+  description="Termos de Uso, condições gerais de locação, garantia operacional e direitos autorais da Nader Engenharia."
+  canonicalPath="/termos"
+>
+  <header class="border-b border-white/10 bg-graphite">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="/" class="inline-flex min-h-12 items-center gap-3 text-paper no-underline">
+        <BrandLogo class="h-7 w-auto text-machine" />
+        <span class="font-display text-base font-semibold tracking-wider uppercase">
+          {COMPANY.nomeFantasia}
+        </span>
+      </a>
+      <a href="/" class="inline-flex min-h-12 items-center text-sm text-machine underline">
+        Voltar ao início
+      </a>
+    </div>
+  </header>
+
+  <main
+    class="mx-auto max-w-4xl space-y-6 px-4 py-14 text-sm leading-relaxed text-paper/85 sm:px-6"
+  >
+    <h1 class="font-display text-3xl font-bold text-paper uppercase">
+      Termos de Uso e Condições Gerais de Locação
+    </h1>
+    <p>
+      Ao navegar neste site ou solicitar uma cotação com a <strong>{COMPANY.razaoSocial}</strong>{
+        " "
+      }
+      (CNPJ <strong>{COMPANY.cnpj}</strong>), o usuário concorda com as condições abaixo.
+    </p>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">1. Orçamentos e Proposta Formal</h2>
+      <p>
+        As solicitações enviadas pelo site configuram pedido de orçamento sem compromisso. Os
+        valores finais dependem do equipamento, modalidade (diária, semanal ou mensal), local de
+        entrega/frete e inclusão de operador certificado, sempre informados previamente na proposta
+        com emissão de Nota Fiscal.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">2. Reserva e Segurança Operacional</h2>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>
+          A reserva é confirmada após aprovação do orçamento, checagem de agenda e contrato de
+          locação.
+        </li>
+        <li>
+          Equipamentos pesados (Caminhão Munck e Retroescavadeira) são disponibilizados com
+          operadores certificados conforme norma <strong>NR-12</strong>.
+        </li>
+        <li>
+          O locatário é responsável pelas condições de acesso, solo estabilizado e guarda dos
+          equipamentos no canteiro durante o período locado.
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">3. Garantia Técnica e Cancelamento</h2>
+      <p>
+        Todos os equipamentos passam por manutenção preventiva periódica. Em caso de falha técnica
+        não decorrente de mau uso, garantimos assistência prioritária ou substituição ágil.
+        Cancelamentos comunicados antes da mobilização da máquina a partir de Alumínio/SP são
+        gratuitos.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="font-display text-xl text-paper uppercase">4. Imagens e Propriedade</h2>
+      <p>
+        As fotografias dos caminhões e máquinas exibidas neste site são registros reais da frota
+        própria da {COMPANY.razaoSocial}. As fontes tipográficas Oswald e Inter seguem a licença SIL
+        OFL 1.1.
+      </p>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

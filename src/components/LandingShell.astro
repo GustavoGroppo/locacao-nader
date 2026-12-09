@@ -1,0 +1,178 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import NumbersStrip from "@/components/NumbersStrip.astro";
+import EquipmentSection from "@/components/EquipmentSection.astro";
+import ProcessSection from "@/components/ProcessSection.astro";
+import AreaSafetySection from "@/components/AreaSafetySection.astro";
+import FaqCtaSection from "@/components/FaqCtaSection.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import FloatingContactBar from "@/components/FloatingContactBar.astro";
+import { HERO_VARIANTS, buildDirectWhatsAppUrl } from "@/data/company";
+import {
+  buildFaqSchema,
+  buildLocalBusinessSchema,
+  buildServiceSchema,
+  type RouteConfig,
+} from "@/data/routes";
+
+interface Props {
+  route: RouteConfig;
+  enableDynamicHero?: boolean;
+}
+
+const { route, enableDynamicHero = false } = Astro.props;
+
+const jsonLd = [buildLocalBusinessSchema(), buildFaqSchema(route.faq), buildServiceSchema(route)];
+
+const heroVariantsPayload = enableDynamicHero
+  ? Object.fromEntries(
+      Object.entries(HERO_VARIANTS).map(([key, v]) => [
+        key,
+        {
+          h1: v.h1Main,
+          subtitle: v.subtitle,
+          ctaLabel: v.ctaLabel,
+          whatsUrl: buildDirectWhatsAppUrl(v.whatsMessage),
+          equipment: v.whatsLabel,
+        },
+      ]),
+    )
+  : null;
+---
+
+<BaseLayout
+  title={route.title}
+  description={route.description}
+  canonicalPath={route.path}
+  jsonLd={jsonLd}
+>
+  <SiteHeader />
+
+  <main id="conteudo-principal">
+    <HeroSection route={route} />
+    <NumbersStrip />
+    <EquipmentSection initialEquipmentKey={route.key} />
+    <ProcessSection />
+    <AreaSafetySection />
+    <FaqCtaSection route={route} />
+  </main>
+
+  <SiteFooter />
+  <FloatingContactBar whatsMessage={route.whatsMessage} whatsLabel={route.whatsLabel} />
+
+  {
+    enableDynamicHero && heroVariantsPayload && (
+      <script
+        is:inline
+        id="hero-variants-data"
+        type="application/json"
+        set:html={JSON.stringify(heroVariantsPayload)}
+      />
+    )
+  }
+
+  <script>
+    import { initLeadConversion } from "@/lib/forms";
+    import { initMotion } from "@/lib/motion";
+    import { initTracking } from "@/lib/tracking";
+
+    initTracking();
+    initMotion();
+    initLeadConversion();
+
+    // Melhoria progressiva da variante do hero na home (sem layout shift no carregamento inicial)
+    const dataEl = document.getElementById("hero-variants-data");
+    if (dataEl?.textContent) {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = (
+          params.get("equipamento") ||
+          params.get("eq") ||
+          params.get("utm_term") ||
+          ""
+        ).toLowerCase();
+        if (raw) {
+          let key = "default";
+          if (raw.includes("munck") || raw.includes("cesto")) key = "munck";
+          else if (raw.includes("picao") || raw.includes("picão") || raw.includes("rompedor"))
+            key = "picao";
+          else if (raw.includes("retro")) key = "retroescavadeira";
+          else if (
+            raw.includes("basculante") ||
+            raw.includes("cacamba") ||
+            raw.includes("caçamba") ||
+            raw.includes("entulho")
+          )
+            key = "basculante";
+
+          if (key !== "default") {
+            const variants = JSON.parse(dataEl.textContent) as Record<
+              string,
+              {
+                h1: string;
+                subtitle: string;
+                ctaLabel: string;
+                whatsUrl: string;
+                equipment: string;
+              }
+            >;
+            const v = variants[key];
+            if (v) {
+              const h1 = document.querySelector("[data-hero-h1]");
+              const sub = document.querySelector("[data-hero-subtitle]");
+              const hero = document.getElementById("hero");
+              if (h1) h1.textContent = v.h1;
+              if (sub) sub.textContent = v.subtitle;
+              if (hero) hero.setAttribute("data-route-key", key);
+
+              // Pré-seleciona o equipamento correspondente no select do formulário
+              const eqMap: Record<string, string> = {
+                munck: "Caminhão Munck 8T",
+                retroescavadeira: "Retroescavadeira com concha / picão",
+                basculante: "Caminhão Basculante 12m³",
+                picao: "Retroescavadeira com picão hidráulico",
+              };
+              const targetEq = eqMap[key];
+              if (targetEq) {
+                document
+                  .querySelectorAll<HTMLSelectElement>("[data-equipment-select]")
+                  .forEach((select) => {
+                    select.value = targetEq;
+                  });
+              }
+            }
+          }
+        }
+      } catch {
+        // fallback estático permanece intacto
+      }
+    }
+
+    // Carrega o iframe do Google Maps exclusivamente sob demanda ao clicar
+    const mapBtn = document.querySelector<HTMLButtonElement>("[data-load-map-btn]");
+    const mapContainer = document.querySelector<HTMLElement>("[data-map-container]");
+    const mapViewport = document.querySelector<HTMLElement>("[data-map-viewport]");
+    if (mapBtn && mapContainer && mapViewport) {
+      mapBtn.addEventListener(
+        "click",
+        () => {
+          const src = mapContainer.dataset.mapsUrl;
+          if (!src) return;
+          const iframe = document.createElement("iframe");
+          iframe.src = src;
+          iframe.title = "Mapa da sede Nader Engenharia em Alumínio/SP";
+          iframe.loading = "lazy";
+          iframe.referrerPolicy = "no-referrer-when-downgrade";
+          iframe.className = "h-full w-full border-0";
+          mapViewport.replaceChildren(iframe);
+          mapBtn.textContent = "Google Maps carregado";
+          mapBtn.disabled = true;
+          mapBtn.classList.add("opacity-60");
+        },
+        { once: true },
+      );
+    }
+  </script>
+</BaseLayout>
